@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070d">
+<title>k777-break — 777万分の1で永久に破壊されるサイト</title>
+<meta name="description" content="1 / 7,770,000 の確率でこのサイトは永久に破壊される。壊した者の名は、一生ここに残る。">
+<style>
+  :root {
+    --bg: #04070d;
+    --bg2: #070d18;
+    --panel: rgba(9, 18, 32, .78);
+    --panel-border: rgba(80, 160, 220, .22);
+    --text: #d7e3ee;
+    --dim: #7d94ab;
+    --cyan: #4fd6ff;
+    --green: #46f08a;
+    --amber: #ffb347;
+    --red: #ff4d5e;
+    --gold: #ffd76a;
+    --font: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(1100px 560px at 50% -12%, rgba(40, 120, 200, .16), transparent 62%),
+      radial-gradient(900px 520px at 105% 108%, rgba(255, 77, 94, .07), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .hidden { display: none !important; }
+  button { font-family: inherit; }
+  a { color: var(--cyan); }
+
+  /* ---------- CRT overlay ---------- */
+  #scanlines {
+    position: fixed; inset: 0; z-index: 5000; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode: overlay;
+  }
+  #vignette {
+    position: fixed; inset: 0; z-index: 5001; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 56%, rgba(0,0,0,.5) 100%);
+  }
+  #fx-flash {
+    position: fixed; inset: 0; z-index: 4000; pointer-events: none;
+    opacity: 0; background: rgba(255,40,60,.75);
+  }
+  #fx-noise {
+    position: fixed; inset: 0; z-index: 4100; pointer-events: none;
+    width: 100%; height: 100%;
+    image-rendering: pixelated;
+    opacity: 0; display: none;
+  }
+  #fx-noise.on { display: block; }
+
+  /* ---------- app shell ---------- */
+  #app { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin: 0 -16px; padding: 10px 16px;
+    background: rgba(4, 7, 13, .82);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(80,160,220,.16);
+  }
+  .brand { font-weight: 800; letter-spacing: .08em; font-size: 1.02rem; color: #fff; white-space: nowrap; }
+  .brand .slash { color: var(--cyan); margin: 0 2px; }
+  .brand .cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: 4px; background: var(--cyan); vertical-align: text-bottom; animation: blink 1.1s steps(2) infinite; }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .sound-toggle {
+    border: 1px solid var(--panel-border); background: rgba(79,214,255,.07); color: var(--cyan);
+    padding: 7px 11px; border-radius: 6px; font-size: .74rem; letter-spacing: .1em; cursor: pointer;
+    white-space: nowrap;
+  }
+  .sound-toggle:hover { background: rgba(79,214,255,.16); }
+  .sound-toggle.off { color: var(--dim); border-color: rgba(125,148,171,.3); background: rgba(255,255,255,.02); }
+
+  .banner {
+    margin: 14px 0 0; padding: 12px 14px; border-radius: 6px;
+    border: 1px solid rgba(255,179,71,.55); background: rgba(255,179,71,.09);
+    color: var(--amber); font-size: .84rem; line-height: 1.55; word-break: break-word;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 34px 0 8px; text-align: center; }
+  .hero-label { color: var(--dim); font-size: .72rem; letter-spacing: .34em; }
+  .prob {
+    margin-top: 6px;
+    font-size: clamp(2.15rem, 11vw, 4.6rem);
+    font-weight: 800; letter-spacing: .02em; line-height: 1.08; color: #fff;
+    text-shadow: 0 0 26px rgba(79,214,255,.4), 0 0 2px rgba(255,255,255,.6);
+    font-variant-numeric: tabular-nums;
+  }
+  .prob .slash { color: var(--red); text-shadow: 0 0 22px rgba(255,77,94,.65); }
+  .hero-sub { margin-top: 10px; color: var(--dim); font-size: .86rem; line-height: 1.7; }
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 22px; }
+  .stat {
+    position: relative; padding: 12px 14px; border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    background: linear-gradient(180deg, rgba(12,24,42,.85), rgba(7,13,24,.85));
+    overflow: hidden;
+  }
+  .stat::before {
+    content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--cyan), transparent);
+    opacity: .7;
+  }
+  .stat-label { font-size: .66rem; letter-spacing: .22em; color: var(--dim); }
+  .stat-value { margin-top: 3px; font-size: clamp(1.15rem, 5vw, 1.6rem); font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat-value.ok { color: var(--green); text-shadow: 0 0 14px rgba(70,240,138,.35); }
+  .stat-value.danger { color: var(--red); text-shadow: 0 0 14px rgba(255,77,94,.45); }
+  .stat-value.wait { color: var(--amber); font-size: 1.05rem; }
+
+  /* ---------- panels ---------- */
+  .panel {
+    margin-top: 16px; padding: 16px; border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
+  }
+  .panel-title { font-size: .7rem; letter-spacing: .24em; color: var(--cyan); margin-bottom: 10px; }
+  .panel-title .dim { color: var(--dim); letter-spacing: .1em; }
+
+  .register-lead { margin: 0 0 12px; font-size: .84rem; color: var(--dim); }
+  .input-row { display: flex; align-items: center; gap: 8px; border: 1px solid rgba(79,214,255,.4); border-radius: 8px; padding: 4px 10px; background: rgba(2,6,12,.75); }
+  .input-row:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(79,214,255,.18); }
+  .prompt { color: var(--cyan); font-weight: 700; }
+  .nickname-input {
+    flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #fff;
+    font-family: inherit; font-size: 1.05rem; padding: 9px 0; letter-spacing: .02em;
+  }
+  .nickname-input::placeholder { color: rgba(125,148,171,.55); }
+  .nickname-count { font-size: .72rem; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nickname-count.over { color: var(--red); font-weight: 700; }
+  .register-hint { margin-top: 8px; font-size: .72rem; color: var(--dim); line-height: 1.6; }
+  .register-error { min-height: 1.2em; margin-top: 8px; color: var(--red); font-size: .82rem; font-weight: 600; word-break: break-word; }
+  .btn {
+    cursor: pointer; border: 1px solid rgba(79,214,255,.6); background: rgba(79,214,255,.1); color: var(--cyan);
+    padding: 12px 20px; border-radius: 8px; font-size: .95rem; font-weight: 700; letter-spacing: .08em;
+    transition: background .15s, box-shadow .15s, transform .05s, opacity .15s;
+  }
+  .btn:hover:not(:disabled) { background: rgba(79,214,255,.2); box-shadow: 0 0 20px rgba(79,214,255,.25); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .register-btn { width: 100%; margin-top: 4px; padding: 14px 18px; font-size: 1rem; }
+
+  /* user card */
+  .user-panel { border-color: rgba(79,214,255,.4); }
+  .user-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .user-id { min-width: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .user-label { font-size: .72rem; letter-spacing: .2em; color: var(--dim); }
+  .user-nickname { font-size: clamp(1.2rem, 5.4vw, 1.55rem); font-weight: 800; color: #fff; word-break: break-all; }
+  .mini-share { font-size: .74rem; border: 1px solid var(--panel-border); border-radius: 999px; padding: 6px 12px; text-decoration: none; white-space: nowrap; background: rgba(255,255,255,.03); }
+  .mini-share:hover { background: rgba(79,214,255,.12); }
+  .user-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .user-stat { border: 1px solid rgba(80,160,220,.16); border-radius: 6px; padding: 8px 12px; background: rgba(255,255,255,.02); }
+  .user-stat-label { font-size: .64rem; letter-spacing: .2em; color: var(--dim); }
+  .user-stat-value { margin-top: 2px; font-size: 1.22rem; font-weight: 700; color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .pull-btn {
+    width: 100%; margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 18px 20px; border: 1px solid rgba(255,77,94,.9); border-radius: 10px;
+    background: linear-gradient(180deg, #e8394d 0%, #a11429 100%);
+    color: #fff; cursor: pointer; letter-spacing: .04em;
+    box-shadow: 0 0 28px rgba(255,77,94,.32), inset 0 1px 0 rgba(255,255,255,.22);
+    transition: transform .06s, box-shadow .2s, filter .2s, opacity .2s;
+    animation: pullPulse 2.2s ease-in-out infinite;
+  }
+  .pull-btn-main { font-size: clamp(1.25rem, 5.5vw, 1.6rem); font-weight: 800; }
+  .pull-btn-sub { font-size: .7rem; opacity: .92; letter-spacing: .18em; }
+  .pull-btn:hover:not(:disabled) { filter: brightness(1.1); }
+  .pull-btn:active:not(:disabled) { transform: translateY(2px) scale(.995); }
+  .pull-btn:disabled { animation: none; filter: grayscale(.6) brightness(.72); opacity: .5; cursor: not-allowed; box-shadow: none; }
+  @keyframes pullPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,77,94,.24), inset 0 1px 0 rgba(255,255,255,.22); }
+    50% { box-shadow: 0 0 46px rgba(255,77,94,.58), inset 0 1px 0 rgba(255,255,255,.22); }
+  }
+  .pull-warning { margin-top: 10px; text-align: center; font-size: .78rem; color: var(--dim); line-height: 1.65; }
+  .pull-warning span { color: var(--red); font-weight: 700; }
+
+  /* console */
+  .console { height: 132px; overflow-y: auto; font-size: 11.5px; line-height: 1.65; -webkit-overflow-scrolling: touch; }
+  .console-line { white-space: pre-wrap; word-break: break-word; color: var(--dim); }
+  .console-ts { color: rgba(125,148,171,.5); margin-right: 8px; }
+  .console-line.ok { color: #7fe6a8; }
+  .console-line.warn { color: var(--amber); }
+  .console-line.danger { color: var(--red); }
+
+  /* ranking + recent */
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .ranking { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 460px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .rank-row {
+    display: grid; grid-template-columns: 3.4em 1fr auto; align-items: center; gap: 8px;
+    padding: 7px 10px; border: 1px solid rgba(80,160,220,.13); border-radius: 5px;
+    background: rgba(255,255,255,.015); font-size: .88rem;
+  }
+  .rank-no { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rank-cnt { color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .rank-row.r1 { border-color: rgba(255,215,106,.55); background: rgba(255,215,106,.08); }
+  .rank-row.r1 .rank-no { color: var(--gold); font-weight: 800; }
+  .rank-row.r2 { border-color: rgba(207,216,227,.5); background: rgba(207,216,227,.07); }
+  .rank-row.r2 .rank-no { color: #e3ecf5; font-weight: 800; }
+  .rank-row.r3 { border-color: rgba(224,160,106,.5); background: rgba(224,160,106,.07); }
+  .rank-row.r3 .rank-no { color: #e8a874; font-weight: 800; }
+  .rank-row.me { outline: 1px solid var(--cyan); background: rgba(79,214,255,.14); box-shadow: 0 0 14px rgba(79,214,255,.2); }
+  .rank-row.me .rank-name::after { content: ' ◀ YOU'; color: var(--cyan); font-size: .68rem; letter-spacing: .1em; }
+  .rank-empty { list-style: none; color: var(--dim); padding: 10px 4px; font-size: .84rem; }
+  .recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .recent-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-left: 2px solid rgba(80,160,220,.25); background: rgba(255,255,255,.015); font-size: .86rem; border-radius: 0 4px 4px 0; }
+  .recent-row.me { border-left-color: var(--cyan); background: rgba(79,214,255,.1); }
+  .recent-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .recent-time { color: var(--dim); font-size: .74rem; white-space: nowrap; }
+
+  .footer { margin-top: 26px; text-align: center; color: rgba(125,148,171,.6); font-size: .68rem; letter-spacing: .12em; }
+
+  /* ---------- draw overlay ---------- */
+  #draw-overlay {
+    position: fixed; inset: 0; z-index: 2000; display: none;
+    background: #02040a;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  #draw-overlay.show { display: flex; }
+  #draw-overlay[data-mode="warn"] { background: radial-gradient(circle at 50% 42%, rgba(110, 60, 0, .5), #04030a 72%); }
+  #draw-overlay[data-mode="critical"] { background: radial-gradient(circle at 50% 42%, rgba(130, 4, 18, .62), #060003 72%); }
+  #draw-overlay[data-mode="bsod"] { background: #0a2472; }
+  #draw-overlay[data-mode="void"] { background: #000000; }
+  #draw-overlay[data-mode="recovered"] { background: radial-gradient(circle at 50% 42%, rgba(0, 86, 40, .48), #02070a 72%); }
+
+  .draw-inner {
+    width: 100%; max-width: 860px; margin: auto; padding: 28px 18px;
+    display: flex; flex-direction: column; gap: 12px; min-height: 100vh; min-height: 100dvh;
+    justify-content: center;
+  }
+  .draw-head { display: flex; align-items: center; justify-content: space-between; font-size: .72rem; letter-spacing: .22em; color: var(--dim); }
+  .draw-tag { color: var(--cyan); }
+  .draw-progress { height: 9px; border: 1px solid rgba(79,214,255,.4); border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.03); }
+  #draw-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1f8fbf, var(--cyan)); box-shadow: 0 0 14px rgba(79,214,255,.5); }
+  #draw-overlay[data-mode="warn"] #draw-progress-fill { background: linear-gradient(90deg, #a86b00, var(--amber)); }
+  #draw-overlay[data-mode="critical"] #draw-progress-fill { background: linear-gradient(90deg, #8f0d1c, var(--red)); }
+  #draw-overlay[data-mode="bsod"] .draw-progress { border-color: rgba(255,255,255,.5); }
+  #draw-overlay[data-mode="bsod"] #draw-progress-fill { background: #ffffff; }
+  #draw-overlay[data-mode="recovered"] #draw-progress-fill { background: linear-gradient(90deg, #1c9c55, var(--green)); }
+
+  .draw-log { max-height: 34vh; overflow-y: auto; font-size: 11.5px; line-height: 1.65; color: #8ea6bc; transition: max-height .3s ease, opacity .3s ease; }
+  #draw-overlay.result-on .draw-log { max-height: 15vh; opacity: .55; }
+  .draw-line { white-space: pre-wrap; word-break: break-word; }
+  .draw-line.warn { color: var(--amber); }
+  .draw-line.danger { color: var(--red); font-weight: 700; }
+  .draw-line.ok { color: var(--green); }
+  #draw-overlay[data-mode="bsod"] .draw-line { color: #dbe7ff; }
+  #draw-overlay[data-mode="bsod"] .draw-line.danger { color: #ffd7db; }
+  #draw-overlay[data-mode="void"] .draw-line { opacity: .15; }
+
+  .draw-status-wrap { text-align: center; padding: 4px 0; }
+  .draw-status {
+    font-size: clamp(1.55rem, 7.6vw, 3rem); font-weight: 800; letter-spacing: .05em; color: #eaf6ff;
+    text-shadow: 0 0 22px rgba(79,214,255,.4); word-break: break-word;
+  }
+  .draw-substatus { margin-top: 4px; min-height: 1.4em; font-size: clamp(.86rem, 3.6vw, 1.05rem); color: var(--dim); letter-spacing: .06em; }
+  #draw-overlay[data-mode="warn"] .draw-status { color: var(--amber); text-shadow: 0 0 22px rgba(255,179,71,.55); }
+  #draw-overlay[data-mode="warn"] .draw-substatus { color: var(--amber); }
+  #draw-overlay[data-mode="critical"] .draw-status { color: #ff6474; text-shadow: 0 0 26px rgba(255,60,80,.65); }
+  #draw-overlay[data-mode="critical"] .draw-substatus { color: #ffb3bb; }
+  #draw-overlay[data-mode="bsod"] .draw-status { color: #ffffff; text-shadow: none; }
+  #draw-overlay[data-mode="bsod"] .draw-substatus { color: #cfe0ff; }
+  #draw-overlay[data-mode="void"] .draw-status { color: #2c2c2c; text-shadow: none; }
+  #draw-overlay[data-mode="recovered"] .draw-status { color: var(--green); text-shadow: 0 0 24px rgba(70,240,138,.55); }
+  #draw-overlay[data-mode="recovered"] .draw-substatus { color: #a9f0c6; }
+
+  .glitch-text { animation: rgbJitter .1s steps(2) infinite; text-shadow: -3px 0 rgba(255,0,60,.85), 3px 0 rgba(0,220,255,.85); }
+  @keyframes rgbJitter {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-2px, 1px); }
+    50% { transform: translate(2px, -1px); }
+    75% { transform: translate(-1px, -2px); }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes shakeSm {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-4px, 2px); }
+    40% { transform: translate(4px, -2px); }
+    60% { transform: translate(-3px, -1px); }
+    80% { transform: translate(3px, 1px); }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes shakeLg {
+    0% { transform: translate(0, 0) skewX(0deg); }
+    20% { transform: translate(-11px, 6px) skewX(-2deg); }
+    40% { transform: translate(11px, -7px) skewX(2deg); }
+    60% { transform: translate(-8px, -5px) skewX(-1.5deg); }
+    80% { transform: translate(8px, 5px) skewX(1.5deg); }
+    100% { transform: translate(0, 0) skewX(0deg); }
+  }
+  body.shake-sm #app, body.shake-sm #draw-overlay .draw-inner { animation: shakeSm .12s linear infinite; }
+  body.shake-lg #app, body.shake-lg #draw-overlay .draw-inner { animation: shakeLg .1s linear infinite; }
+
+  .draw-result {
+    text-align: center; padding: 20px 16px 18px; border-radius: 12px;
+    border: 1px solid rgba(79,214,255,.45); background: rgba(4,10,18,.86);
+    box-shadow: 0 0 46px rgba(0,0,0,.6);
+    animation: resultIn .32s cubic-bezier(.2,.9,.25,1.15) both;
+  }
+  @keyframes resultIn { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .draw-result.safe { border-color: rgba(70,240,138,.7); box-shadow: 0 0 46px rgba(70,240,138,.22); }
+  .draw-result.glitch { border-color: rgba(255,179,71,.8); box-shadow: 0 0 46px rgba(255,179,71,.22); }
+  .draw-result.nearmiss { border-color: rgba(79,214,255,.9); box-shadow: 0 0 56px rgba(79,214,255,.32); }
+  .draw-result-title { font-size: clamp(1.5rem, 7vw, 2.6rem); font-weight: 800; letter-spacing: .04em; line-height: 1.2; word-break: break-word; }
+  .draw-result.safe .draw-result-title { color: var(--green); text-shadow: 0 0 22px rgba(70,240,138,.5); }
+  .draw-result.glitch .draw-result-title { color: var(--amber); text-shadow: 0 0 22px rgba(255,179,71,.5); }
+  .draw-result.nearmiss .draw-result-title { color: #eaf8ff; text-shadow: 0 0 26px rgba(79,214,255,.75); }
+  .draw-result-sub { margin-top: 6px; font-size: clamp(.9rem, 3.8vw, 1.1rem); color: var(--text); }
+  .draw-result-code { margin-top: 14px; font-size: clamp(1.05rem, 4.4vw, 1.3rem); font-weight: 700; letter-spacing: .16em; color: var(--cyan); }
+  .draw-result-stats { margin-top: 6px; font-size: .82rem; color: var(--dim); letter-spacing: .06em; }
+  .draw-close { margin-top: 16px; min-width: 180px; }
+
+  /* ---------- BSOD / broken monument ---------- */
+  body.broken-mode #app { display: none; }
+  body.broken-mode #draw-overlay { display: none !important; }
+  .bsod { display: none; }
+  body.broken-mode .bsod { display: block; }
+  #broken-screen {
+    position: fixed; inset: 0; z-index: 3000; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #0a2472;
+    color: #ffffff;
+    animation: bsodIn .6s ease-out both;
+  }
+  @keyframes bsodIn { from { opacity: 0; filter: brightness(2.2); } to { opacity: 1; filter: brightness(1); } }
+  .bsod-inner { max-width: 900px; margin: 0 auto; padding: 34px 20px 54px; }
+  .bsod-face { font-size: clamp(4.2rem, 19vw, 9rem); font-weight: 700; line-height: 1; }
+  .bsod-code { margin-top: 8px; font-size: clamp(.92rem, 3.4vw, 1.25rem); letter-spacing: .16em; color: #cfe0ff; }
+  .bsod-title { margin: 18px 0 4px; font-size: clamp(1.5rem, 6.4vw, 2.6rem); font-weight: 800; letter-spacing: .04em; line-height: 1.3; }
+  .bsod-lead { font-size: .88rem; color: #bcd2f7; }
+  .bsod-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 22px; }
+  .bsod-block { background: rgba(0, 8, 40, .34); border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 14px 16px; }
+  .bsod-label { font-size: .68rem; letter-spacing: .22em; color: #a8c2ee; }
+  .bsod-breaker { margin-top: 4px; font-size: clamp(2.2rem, 12vw, 5rem); font-weight: 800; line-height: 1.15; color: #ffe27a; text-shadow: 0 0 28px rgba(255,226,122,.6); word-break: break-all; letter-spacing: .02em; }
+  body.broken-mode #broken-screen .bsod-breaker { animation: breakerIn 1s cubic-bezier(.2,.85,.25,1.1) both .15s; }
+  @keyframes breakerIn {
+    0% { opacity: 0; transform: scale(1.35); filter: blur(3px); letter-spacing: .18em; }
+    55% { opacity: 1; transform: scale(.97); filter: blur(0); }
+    100% { opacity: 1; transform: scale(1); letter-spacing: .02em; }
+  }
+  .bsod-on { margin-top: 10px; font-size: clamp(1rem, 4.2vw, 1.28rem); font-weight: 800; color: #ffffff; }
+  .bsod-at { margin-top: 4px; font-size: .84rem; color: #cfe0ff; letter-spacing: .05em; font-variant-numeric: tabular-nums; }
+  .bsod-total { margin-top: 2px; font-size: .74rem; color: #a8c2ee; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .bsod-ranking { list-style: none; margin: 8px 0 0; padding: 0; max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .bsod-rank-row { display: grid; grid-template-columns: 2.4em 1fr auto; gap: 8px; padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: .88rem; }
+  .bsod-rank-row.top .bsod-rank-no { color: #ffe27a; font-weight: 800; }
+  .bsod-rank-row.me { background: rgba(255,226,122,.16); }
+  .bsod-rank-row.me .bsod-rank-name::after { content: ' ◀ YOU'; font-size: .66rem; color: #ffe27a; letter-spacing: .1em; }
+  .bsod-rank-no { color: #bcd2f7; font-variant-numeric: tabular-nums; }
+  .bsod-rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bsod-rank-cnt { color: #ffffff; font-variant-numeric: tabular-nums; }
+  .bsod-rank-empty { color: #a8c2ee; font-size: .82rem; padding: 8px 4px; list-style: none; }
+  .bsod-actions { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .bsod-share {
+    display: inline-block; background: #ffffff; color: #0a2472; font-weight: 800; font-size: .95rem;
+    padding: 12px 24px; border-radius: 999px; text-decoration: none; letter-spacing: .03em;
+    box-shadow: 0 4px 18px rgba(0,0,0,.3);
+  }
+  .bsod-share:hover { background: #ffe27a; }
+  .bsod-foot { margin-top: 26px; font-size: .72rem; color: #a8c2ee; letter-spacing: .08em; line-height: 1.7; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; z-index: 4600; transform: translateX(-50%) translateY(14px);
+    max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 8px;
+    background: rgba(10, 22, 38, .96); border: 1px solid rgba(79,214,255,.5); color: #eaf6ff;
+    font-size: .82rem; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+    box-shadow: 0 8px 26px rgba(0,0,0,.5); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.ok { border-color: rgba(70,240,138,.65); }
+  .toast.error { border-color: rgba(255,77,94,.75); color: #ffd7db; }
+
+  /* ---------- responsive ---------- */
+  @media (min-width: 720px) {
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .grid-2 { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-2 .panel { margin-top: 16px; }
+    .panel { padding: 18px 20px; }
+    #app { padding: 0 22px 48px; }
+    .topbar { margin: 0 -22px; padding: 12px 22px; }
+  }
+  @media (min-width: 860px) {
+    .bsod-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">K777<span class="slash">//</span>BREAK<span class="cursor" aria-hidden="true"></span></div>
+      <div class="topbar-right">
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">SOUND: ON</button>
+      </div>
+    </header>
+
+    <div id="db-banner" class="banner hidden" role="alert"></div>
+
+    <main>
+      <section class="hero">
+        <div class="hero-label">DESTRUCTION PROBABILITY</div>
+        <div class="prob">1 <span class="slash">/</span> 7,770,000</div>
+        <div class="hero-sub">
+          777万分の1で、このサイトは<strong>永久に破壊される</strong>。<br>
+          壊した者の名は、<strong>一生ここに残る</strong>。
+        </div>
+      </section>
+
+      <section class="stats" aria-label="サイト統計">
+        <div class="stat">
+          <div class="stat-label">ONLINE</div>
+          <div class="stat-value" id="online-count">接続中...</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">TOTAL PULLS</div>
+          <div class="stat-value" id="total-pulls">--</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">PLAYERS</div>
+          <div class="stat-value" id="player-count">--</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">STATUS</div>
+          <div class="stat-value wait" id="site-status">BOOTING</div>
+        </div>
+      </section>
+
+      <!-- STEP 1: ニックネーム登録 -->
+      <section id="register-panel" class="panel register-panel">
+        <div class="panel-title">STEP 1 — NICKNAME REGISTRATION</div>
+        <p class="register-lead">抽選の前にニックネームを登録してください。登録した名は、ランキングと記念碑に残ります。</p>
+        <form id="register-form" class="register-form" autocomplete="off" novalidate>
+          <div class="input-row">
+            <span class="prompt" aria-hidden="true">&gt;</span>
+            <input id="nickname-input" class="nickname-input" type="text" name="nickname" inputmode="text"
+                   maxlength="64" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                   placeholder="例: たろう / Taro777" aria-label="ニックネーム">
+            <span id="nickname-count" class="nickname-count">0 / 16</span>
+          </div>
+          <div class="register-hint">
+            使用可能文字: ひらがな・カタカナ・漢字・ー・々・英字(A-Z a-z)・数字(0-9) ／ 1〜16文字 ／ 被り禁止（同じ名前は登録できません）
+          </div>
+          <div id="register-error" class="register-error" role="alert"></div>
+          <button id="register-btn" class="btn register-btn" type="submit">登録して参戦する</button>
+        </form>
+      </section>
+
+      <!-- 登録済み: ユーザーカード + 抽選ボタン -->
+      <section id="user-panel" class="panel user-panel hidden" aria-label="プレイヤー情報">
+        <div class="user-head">
+          <div class="user-id">
+            <span class="user-label">USER:</span>
+            <span id="user-nickname" class="user-nickname"></span>
+          </div>
+          <a id="share-btn" class="mini-share" href="#" target="_blank" rel="noopener noreferrer">Xでシェア</a>
+        </div>
+        <div class="user-stats">
+          <div class="user-stat">
+            <div class="user-stat-label">YOUR PULLS</div>
+            <div class="user-stat-value" id="user-pulls">0回</div>
+          </div>
+          <div class="user-stat">
+            <div class="user-stat-label">YOUR RANK</div>
+            <div class="user-stat-value" id="user-rank">—</div>
+          </div>
+        </div>
+        <button id="pull-btn" class="pull-btn" type="button">
+          <span class="pull-btn-main">抽選する</span>
+          <span class="pull-btn-sub">PULL THE TRIGGER — 1 / 7,770,000</span>
+        </button>
+        <div class="pull-warning">
+          この 1 回が、サイトを永久に終わらせるかもしれない。<br>
+          <span>1 / 7,770,000 — 壊した者の名は一生残る。</span>
+        </div>
+      </section>
+
+      <section class="panel console-panel">
+        <div class="panel-title">SYSTEM CONSOLE <span class="dim">/ k777-break</span></div>
+        <div id="console-log" class="console" aria-live="polite"></div>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-title">PULL RANKING — TOP 50</div>
+          <ol id="ranking-list" class="ranking">
+            <li class="rank-empty">読み込み中...</li>
+          </ol>
+        </section>
+        <section class="panel">
+          <div class="panel-title">RECENT SURVIVAL LOG — LATEST 10</div>
+          <ul id="recent-list" class="recent">
+            <li class="rank-empty">読み込み中...</li>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="footer">k777-break — DESTRUCTION PROBABILITY 1 / 7,770,000 · POWERED BY SUPABASE</footer>
+    </main>
+  </div>
+
+  <!-- 抽選演出オーバーレイ -->
+  <div id="draw-overlay" aria-hidden="true" data-mode="normal">
+    <div class="draw-inner">
+      <div class="draw-head">
+        <span class="draw-tag">K777://DIAGNOSTIC</span>
+        <span id="draw-progress-text">000%</span>
+      </div>
+      <div class="draw-progress"><div id="draw-progress-fill"></div></div>
+      <div id="draw-log" class="draw-log" aria-hidden="true"></div>
+      <div class="draw-status-wrap" aria-live="assertive">
+        <div id="draw-status" class="draw-status">SYSTEM DIAGNOSTIC...</div>
+        <div id="draw-substatus" class="draw-substatus">システム診断中…</div>
+      </div>
+      <div id="draw-result" class="draw-result hidden">
+        <div id="draw-result-title" class="draw-result-title"></div>
+        <div id="draw-result-sub" class="draw-result-sub"></div>
+        <div id="draw-result-code" class="draw-result-code"></div>
+        <div id="draw-result-stats" class="draw-result-stats"></div>
+        <button id="draw-close" class="btn draw-close" type="button">閉じる [OK]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 永久ロック画面（ブルースクリーン風 記念碑） -->
+  <section id="broken-screen" class="bsod" aria-live="assertive">
+    <div class="bsod-inner">
+      <div class="bsod-face">:(</div>
+      <div class="bsod-code">FATAL_ERROR: SITE_TERMINATED</div>
+      <h1 class="bsod-title">このサイトは破壊されました</h1>
+      <div class="bsod-lead">二度と戻らない。壊した者の名は、一生ここに残る。</div>
+
+      <div class="bsod-grid">
+        <div class="bsod-block">
+          <div class="bsod-label">DESTROYED BY — 破壊者</div>
+          <div id="broken-by" class="bsod-breaker">UNKNOWN</div>
+          <div id="broken-on" class="bsod-on"></div>
+          <div id="broken-at" class="bsod-at"></div>
+          <div id="broken-total" class="bsod-total"></div>
+        </div>
+        <div class="bsod-block">
+          <div class="bsod-label">FINAL RANKING — 最終ランキング</div>
+          <ol id="broken-ranking" class="bsod-ranking"></ol>
+        </div>
+      </div>
+
+      <div class="bsod-actions">
+        <a id="broken-share" class="bsod-share" href="#" target="_blank" rel="noopener noreferrer">Xでシェアする</a>
+      </div>
+
+      <div class="bsod-foot">
+        1 / 7,770,000 — k777-break<br>
+        TOTAL PULLS AT TERMINATION まで、このサイトは生きた。
+      </div>
+    </div>
+  </section>
+
+  <div id="fx-flash" aria-hidden="true"></div>
+  <canvas id="fx-noise" width="168" height="94" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="scanlines" aria-hidden="true"></div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:6000;background:#0a2472;color:#fff;padding:24px;font-family:monospace;">
+      このサイト（k777-break）の抽選には JavaScript が必要です。
+    </div>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // ============================================================
+    //  Config
+    // ============================================================
+    var SUPABASE_URL = 'https://idmzsaazhgmtjqcqwvtk.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_Htav05SZZS7-hcaWsaVoOA_rOYR95C3';
+    var STATUS_INTERVAL_MS = 20000;
+    var LS_TOKEN = 'k777_token';
+    var LS_NICK = 'k777_nickname';
+    var LS_SOUND = 'k777_sound';
+    // 使用可能文字: ひらがな・カタカナ・漢字・々・ー・半角英字・半角数字（1〜16文字）
+    var NICK_RE = /^[ぁ-ゖァ-ヺ一-龯々ーA-Za-z0-9]{1,16}$/;
+
+    // ============================================================
+    //  DOM
+    // ============================================================
+    function $(id) { return document.getElementById(id); }
+    var dom = {
+      body: document.body,
+      dbBanner: $('db-banner'),
+      online: $('online-count'),
+      totalPulls: $('total-pulls'),
+      playerCount: $('player-count'),
+      siteStatus: $('site-status'),
+      registerPanel: $('register-panel'),
+      registerForm: $('register-form'),
+      nicknameInput: $('nickname-input'),
+      nicknameCount: $('nickname-count'),
+      registerBtn: $('register-btn'),
+      registerError: $('register-error'),
+      userPanel: $('user-panel'),
+      userNickname: $('user-nickname'),
+      userPulls: $('user-pulls'),
+      userRank: $('user-rank'),
+      pullBtn: $('pull-btn'),
+      shareBtn: $('share-btn'),
+      consoleLog: $('console-log'),
+      rankingList: $('ranking-list'),
+      recentList: $('recent-list'),
+      soundToggle: $('sound-toggle'),
+      drawer: $('draw-overlay'),
+      drawProgressFill: $('draw-progress-fill'),
+      drawProgressText: $('draw-progress-text'),
+      drawLog: $('draw-log'),
+      drawStatus: $('draw-status'),
+      drawSubstatus: $('draw-substatus'),
+      drawResult: $('draw-result'),
+      drawResultTitle: $('draw-result-title'),
+      drawResultSub: $('draw-result-sub'),
+      drawResultCode: $('draw-result-code'),
+      drawResultStats: $('draw-result-stats'),
+      drawClose: $('draw-close'),
+      fxNoise: $('fx-noise'),
+      fxFlash: $('fx-flash'),
+      brokenScreen: $('broken-screen'),
+      brokenBy: $('broken-by'),
+      brokenOn: $('broken-on'),
+      brokenAt: $('broken-at'),
+      brokenTotal: $('broken-total'),
+      brokenRanking: $('broken-ranking'),
+      brokenShare: $('broken-share'),
+      toast: $('toast')
+    };
+    var noiseCanvas = dom.fxNoise;
+    var noiseCtx = null;
+    try { noiseCtx = noiseCanvas.getContext('2d'); } catch (e) { noiseCtx = null; }
+
+    // ============================================================
+    //  State
+    // ============================================================
+    var sb = null;
+    var dbState = 'checking'; // checking | ready | missing | offline
+    var session = null;       // { nickname, token, pullCount, rank }
+    var latestStatus = null;
+    var brokenState = null;
+    var serverOffsetMs = 0;
+    var displayedTotal = -1;
+    var statusSeq = 0;
+    var pulling = false;
+    var busyRegister = false;
+    var isBrokenShown = false;
+    var onlineKnown = false;
+
+    // ============================================================
+    //  Small helpers
+    // ============================================================
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+    function fmtNum(n) { return Number(n || 0).toLocaleString('en-US'); }
+    function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+    function clearEl(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+    function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+    function lsRemove(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+    var jstFmt = null;
+    if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+      try {
+        jstFmt = new Intl.DateTimeFormat('ja-JP', {
+          timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+        });
+      } catch (e) { jstFmt = null; }
+    }
+
+    function formatJST(value) {
+      if (!value) return '----/--/-- --:--:--';
+      var d = new Date(value);
+      if (isNaN(d.getTime())) return '----/--/-- --:--:--';
+      if (!jstFmt) {
+        var t = new Date(d.getTime() + 9 * 3600 * 1000);
+        return t.getUTCFullYear() + '/' + pad2(t.getUTCMonth() + 1) + '/' + pad2(t.getUTCDate()) + ' ' +
+          pad2(t.getUTCHours()) + ':' + pad2(t.getUTCMinutes()) + ':' + pad2(t.getUTCSeconds());
+      }
+      var parts = {};
+      var arr = jstFmt.formatToParts(d);
+      for (var i = 0; i < arr.length; i++) parts[arr[i].type] = arr[i].value;
+      return parts.year + '/' + parts.month + '/' + parts.day + ' ' + parts.hour + ':' + parts.minute + ':' + parts.second;
+    }
+
+    function formatRelative(value) {
+      if (!value) return '--';
+      var t = new Date(value).getTime();
+      if (isNaN(t)) return '--';
+      var now = Date.now() + serverOffsetMs;
+      var diff = Math.floor((now - t) / 1000);
+      if (diff < 0) diff = 0;
+      if (diff < 5) return 'たった今';
+      if (diff < 60) return diff + '秒前';
+      if (diff < 3600) return Math.floor(diff / 60) + '分前';
+      if (diff < 86400) return Math.floor(diff / 3600) + '時間前';
+      return Math.floor(diff / 86400) + '日前';
+    }
+
+    function randomHex(byteLen) {
+      var bytes = new Uint8Array(byteLen);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (var i = 0; i < byteLen; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      var out = '';
+      for (var j = 0; j < bytes.length; j++) out += ('0' + bytes[j].toString(16)).slice(-2);
+      return out;
+    }
+
+    // ============================================================
+    //  Toast / console
+    // ============================================================
+    var toastTimer = 0;
+    function showToast(msg, kind) {
+      dom.toast.textContent = msg;
+      dom.toast.className = 'toast show' + (kind ? ' ' + kind : '');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { dom.toast.className = 'toast'; }, 3400);
+    }
+
+    function logConsole(text, kind) {
+      var line = document.createElement('div');
+      line.className = 'console-line' + (kind ? ' ' + kind : '');
+      var ts = document.createElement('span');
+      ts.className = 'console-ts';
+      ts.textContent = formatJST(new Date().toISOString()).slice(11);
+      var body = document.createElement('span');
+      body.textContent = text;
+      line.appendChild(ts);
+      line.appendChild(body);
+      dom.consoleLog.appendChild(line);
+      while (dom.consoleLog.childNodes.length > 44) dom.consoleLog.removeChild(dom.consoleLog.firstChild);
+      dom.consoleLog.scrollTop = dom.consoleLog.scrollHeight;
+    }
+
+    // ============================================================
+    //  Sound (Web Audio API — all synthesized)
+    // ============================================================
+    var soundOn = lsGet(LS_SOUND) !== 'off';
+    var audioCtx = null;
+
+    function ensureAudio() {
+      if (!soundOn) return null;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) {
+        try { audioCtx = new AC(); } catch (e) { return null; }
+      }
+      if (audioCtx.state === 'suspended') {
+        try { audioCtx.resume(); } catch (e2) {}
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, dur, opts) {
+      var ctx = ensureAudio();
+      if (!ctx) return;
+      opts = opts || {};
+      try {
+        var t0 = ctx.currentTime + (opts.delay || 0);
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = opts.type || 'square';
+        osc.frequency.setValueAtTime(freq, t0);
+        if (opts.to) osc.frequency.exponentialRampToValueAtTime(Math.max(20, opts.to), t0 + dur);
+        var vol = opts.vol || 0.05;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.03);
+      } catch (e) {}
+    }
+
+    function playNoiseSound(dur, vol, fromFreq, toFreq) {
+      var ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        var t0 = ctx.currentTime;
+        var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        var filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.value = 0.7;
+        filter.frequency.setValueAtTime(fromFreq || 1200, t0);
+        if (toFreq) filter.frequency.exponentialRampToValueAtTime(Math.max(40, toFreq), t0 + dur);
+        var gain = ctx.createGain();
+        gain.gain.setValueAtTime(vol || 0.08, t0);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(t0);
+        src.stop(t0 + dur + 0.03);
+      } catch (e) {}
+    }
+
+    function sfxTick() { playTone(1400, 0.015, { type: 'square', vol: 0.012 }); }
+    function sfxClick() {
+      playTone(620, 0.05, { type: 'square', vol: 0.05 });
+      playTone(930, 0.05, { type: 'square', vol: 0.04, delay: 0.05 });
+    }
+    function sfxBeep() { playTone(880, 0.08, { type: 'square', vol: 0.05 }); }
+    function sfxWarning() {
+      playTone(880, 0.09, { type: 'square', vol: 0.06 });
+      playTone(660, 0.09, { type: 'square', vol: 0.06, delay: 0.1 });
+      playTone(880, 0.09, { type: 'square', vol: 0.06, delay: 0.2 });
+    }
+    function sfxAlarm() {
+      for (var i = 0; i < 4; i++) {
+        playTone(i % 2 === 0 ? 988 : 740, 0.11, { type: 'square', vol: 0.07, delay: i * 0.12 });
+      }
+    }
+    function sfxGlitch() {
+      playNoiseSound(0.4, 0.12, 3000, 180);
+      playTone(220, 0.4, { to: 50, type: 'sawtooth', vol: 0.07 });
+    }
+    function sfxNearMiss() {
+      playNoiseSound(1.0, 0.16, 4200, 90);
+      playTone(200, 1.0, { to: 32, type: 'sawtooth', vol: 0.1 });
+      playTone(90, 0.6, { to: 28, type: 'sine', vol: 0.18 });
+    }
+    function sfxSafe() {
+      playTone(523.25, 0.1, { type: 'triangle', vol: 0.07 });
+      playTone(659.25, 0.1, { type: 'triangle', vol: 0.07, delay: 0.1 });
+      playTone(783.99, 0.22, { type: 'triangle', vol: 0.08, delay: 0.2 });
+    }
+    function sfxReboot() {
+      playTone(392, 0.1, { type: 'triangle', vol: 0.07 });
+      playTone(523.25, 0.1, { type: 'triangle', vol: 0.07, delay: 0.11 });
+      playTone(659.25, 0.1, { type: 'triangle', vol: 0.07, delay: 0.22 });
+      playTone(783.99, 0.24, { type: 'triangle', vol: 0.08, delay: 0.33 });
+    }
+    function sfxBsod() {
+      playTone(320, 1.1, { to: 38, type: 'sawtooth', vol: 0.14 });
+      playTone(1000, 0.35, { to: 1200, type: 'square', vol: 0.05 });
+      playNoiseSound(1.0, 0.08, 600, 60);
+      playTone(60, 0.9, { to: 30, type: 'sine', vol: 0.2, delay: 0.05 });
+    }
+
+    function renderSoundToggle() {
+      dom.soundToggle.textContent = 'SOUND: ' + (soundOn ? 'ON' : 'OFF');
+      dom.soundToggle.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+      if (soundOn) dom.soundToggle.classList.remove('off');
+      else dom.soundToggle.classList.add('off');
+    }
+
+    // ============================================================
+    //  FX: noise canvas / shake / flash
+    // ============================================================
+    var noiseRAF = 0;
+    var noiseEndAt = 0;
+    var noiseImg = null;
+    var shakeTimer = 0;
+    var flashTimer = 0;
+
+    function drawNoiseFrame() {
+      if (!noiseCtx) return;
+      var w = noiseCanvas.width;
+      var h = noiseCanvas.height;
+      if (!noiseImg || noiseImg.width !== w || noiseImg.height !== h) {
+        noiseImg = noiseCtx.createImageData(w, h);
+      }
+      var d = noiseImg.data;
+      for (var i = 0; i < d.length; i += 4) {
+        var v = Math.random();
+        if (v > 0.7) {
+          var g = Math.floor(Math.random() * 255);
+          d[i] = g; d[i + 1] = g; d[i + 2] = g; d[i + 3] = 255;
+        } else if (v > 0.68) {
+          d[i] = 255; d[i + 1] = Math.floor(Math.random() * 90); d[i + 2] = 100; d[i + 3] = 255;
+        } else {
+          d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; d[i + 3] = 0;
+        }
+      }
+      noiseCtx.putImageData(noiseImg, 0, 0);
+      for (var k = 0; k < 4; k++) {
+        if (Math.random() < 0.55) {
+          var y = Math.floor(Math.random() * h);
+          var bh = 1 + Math.floor(Math.random() * 4);
+          noiseCtx.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.8)' : 'rgba(255,60,90,0.75)';
+          noiseCtx.fillRect(0, y, w, bh);
+        }
+      }
+    }
+
+    function noiseLoop(now) {
+      if (now > noiseEndAt) {
+        noiseRAF = 0;
+        noiseCanvas.classList.remove('on');
+        return;
+      }
+      drawNoiseFrame();
+      noiseRAF = requestAnimationFrame(noiseLoop);
+    }
+
+    function startNoise(alpha, ms) {
+      if (!noiseCtx) return;
+      noiseEndAt = performance.now() + ms;
+      noiseCanvas.style.opacity = String(alpha || 0.6);
+      noiseCanvas.classList.add('on');
+      if (!noiseRAF) noiseRAF = requestAnimationFrame(noiseLoop);
+    }
+
+    function stopNoise() {
+      if (noiseRAF) { cancelAnimationFrame(noiseRAF); noiseRAF = 0; }
+      noiseCanvas.classList.remove('on');
+    }
+
+    function fxShake(ms, size) {
+      dom.body.classList.remove('shake-lg');
+      dom.body.classList.remove('shake-sm');
+      // reflow so the animation restarts cleanly
+      void dom.body.offsetWidth;
+      dom.body.classList.add(size === 'lg' ? 'shake-lg' : 'shake-sm');
+      if (shakeTimer) clearTimeout(shakeTimer);
+      shakeTimer = setTimeout(function () {
+        dom.body.classList.remove('shake-lg');
+        dom.body.classList.remove('shake-sm');
+        shakeTimer = 0;
+      }, ms + 30);
+    }
+
+    function stopShake() {
+      if (shakeTimer) { clearTimeout(shakeTimer); shakeTimer = 0; }
+      dom.body.classList.remove('shake-lg');
+      dom.body.classList.remove('shake-sm');
+    }
+
+    function flashScreen(peakAlpha, ms, color) {
+      dom.fxFlash.style.background = color || 'rgba(255,40,60,0.75)';
+      dom.fxFlash.style.transition = 'none';
+      dom.fxFlash.style.opacity = '0';
+      void dom.fxFlash.offsetWidth;
+      dom.fxFlash.style.transition = 'opacity ' + Math.round(ms * 0.35) + 'ms ease-out';
+      dom.fxFlash.style.opacity = String(peakAlpha);
+      if (flashTimer) clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () {
+        dom.fxFlash.style.transition = 'opacity ' + Math.round(ms * 0.65) + 'ms ease-in';
+        dom.fxFlash.style.opacity = '0';
+        flashTimer = 0;
+      }, Math.max(20, Math.round(ms * 0.35)));
+    }
+
+    function pulseGlitch(ms, alpha) {
+      startNoise(alpha, ms);
+      fxShake(ms, ms > 700 ? 'lg' : 'sm');
+      flashScreen(0.26, 160, 'rgba(255,40,60,0.75)');
+    }
+
+    function stopAllFx() {
+      stopNoise();
+      stopShake();
+      if (flashTimer) { clearTimeout(flashTimer); flashTimer = 0; }
+      dom.fxFlash.style.opacity = '0';
+    }
+
+    // ============================================================
+    //  Supabase helpers
+    // ============================================================
+    function isNotReadyError(err) {
+      if (!err) return false;
+      var code = String(err.code || '');
+      var msg = String(err.message || '');
+      if (code === 'PGRST202' || code === 'PGRST205' || code === '42P01' || code === '42883' || code === '42703' || code === 'PGRST301') return true;
+      if (/could not find the (function|table)|schema cache|does not exist/i.test(msg)) return true;
+      return false;
+    }
+
+    function callRpc(name, params) {
+      if (!sb) {
+        var e = new Error('OFFLINE');
+        e.code = 'OFFLINE';
+        return Promise.reject(e);
+      }
+      return sb.rpc(name, params || {}).then(function (res) {
+        if (res.error) throw res.error;
+        return res.data;
+      });
+    }
+
+    function setDbState(state, message) {
+      dbState = state;
+      if (state === 'ready') {
+        dom.dbBanner.textContent = '';
+        dom.dbBanner.classList.add('hidden');
+      } else if (state === 'missing' || state === 'offline') {
+        dom.dbBanner.textContent = message || '';
+        dom.dbBanner.classList.remove('hidden');
+        if (state === 'missing') {
+          dom.siteStatus.textContent = 'DB WAIT';
+          dom.siteStatus.className = 'stat-value wait';
+          renderRanking([]);
+          renderRecent([]);
+        }
+      }
+      updateControls();
+    }
+
+    function handleRpcFailure(err) {
+      if (err && err.code === 'OFFLINE') {
+        setDbState('offline', 'サーバーに接続できません。通信環境を確認してください（自動で再試行します）。');
+        return;
+      }
+      if (isNotReadyError(err)) {
+        setDbState('missing', 'データベース準備待ちです（supabase_setup.sql の実行が必要） — Supabase の SQL Editor で supabase_setup.sql を実行してください。');
+        return;
+      }
+      // 一時的な通信エラーなど
+      setDbState('offline', 'サーバーに接続できません（自動で再試行します）。');
+    }
+
+    function updateControls() {
+      var ready = dbState === 'ready';
+      dom.registerBtn.disabled = !ready || busyRegister;
+      dom.registerBtn.textContent = busyRegister ? '登録中...' : '登録して参戦する';
+      dom.pullBtn.disabled = !ready || pulling || !session || isBrokenShown;
+    }
+
+    // ============================================================
+    //  Status refresh & rendering
+    // ============================================================
+    function refreshStatus() {
+      if (pulling) return Promise.resolve();
+      var seq = ++statusSeq;
+      return callRpc('k777_get_status', { p_limit: 50 }).then(function (data) {
+        if (seq !== statusSeq) return;
+        if (dbState !== 'ready') setDbState('ready');
+        try {
+          applyStatus(data);
+        } catch (e) {
+          logConsole('[ERR] status render: ' + (e && e.message ? e.message : e), 'danger');
+        }
+      }).catch(function (err) {
+        if (seq !== statusSeq) return;
+        handleRpcFailure(err);
+      });
+    }
+
+    function applyStatus(data) {
+      if (!data || typeof data !== 'object') return;
+      latestStatus = data;
+      var st = data.state || {};
+      if (data.server_time) {
+        var t = new Date(data.server_time).getTime();
+        if (!isNaN(t)) serverOffsetMs = t - Date.now();
+      }
+      var total = Number(st.total_pulls) || 0;
+      if (total >= displayedTotal) {
+        displayedTotal = total;
+        dom.totalPulls.textContent = fmtNum(total);
+      }
+      dom.playerCount.textContent = fmtNum(Number(data.player_count) || 0);
+      renderRanking(Array.isArray(data.ranking) ? data.ranking : []);
+      renderRecent(Array.isArray(data.recent) ? data.recent : []);
+
+      if (st.is_broken) {
+        dom.siteStatus.textContent = 'TERMINATED';
+        dom.siteStatus.className = 'stat-value danger';
+        enterBrokenScreen(st, data.ranking || []);
+        return;
+      }
+      dom.siteStatus.textContent = 'STABLE';
+      dom.siteStatus.className = 'stat-value ok';
+    }
+
+    function myKey() {
+      return session ? session.nickname.toLowerCase() : null;
+    }
+
+    function renderRanking(list) {
+      var frag = document.createDocumentFragment();
+      var key = myKey();
+      var myRank = null;
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i] || {};
+        var rk = Number(item.rank) || (i + 1);
+        var li = document.createElement('li');
+        li.className = 'rank-row';
+        if (rk === 1) li.classList.add('r1');
+        else if (rk === 2) li.classList.add('r2');
+        else if (rk === 3) li.classList.add('r3');
+        var isMe = key && String(item.nickname || '').toLowerCase() === key;
+        if (isMe) { li.classList.add('me'); myRank = rk; }
+        var spanRank = document.createElement('span');
+        spanRank.className = 'rank-no';
+        spanRank.textContent = '#' + rk;
+        var spanName = document.createElement('span');
+        spanName.className = 'rank-name';
+        spanName.textContent = String(item.nickname || '');
+        var spanCnt = document.createElement('span');
+        spanCnt.className = 'rank-cnt';
+        spanCnt.textContent = fmtNum(item.pull_count) + '回';
+        li.appendChild(spanRank);
+        li.appendChild(spanName);
+        li.appendChild(spanCnt);
+        frag.appendChild(li);
+      }
+      clearEl(dom.rankingList);
+      if (list.length === 0) {
+        var ph = document.createElement('li');
+        ph.className = 'rank-empty';
+        ph.textContent = dbState === 'ready' ? 'まだ誰も引いていません。最初の一人になれ。' : 'データベース準備待ちです';
+        dom.rankingList.appendChild(ph);
+      } else {
+        dom.rankingList.appendChild(frag);
+      }
+      if (session) {
+        if (myRank !== null) session.rank = myRank;
+        renderUserCard();
+      }
+    }
+
+    function renderRecent(list) {
+      var frag = document.createDocumentFragment();
+      var key = myKey();
+      for (var i = 0; i < list.length; i++) {
+        var it = list[i] || {};
+        var li = document.createElement('li');
+        li.className = 'recent-row';
+        if (key && String(it.nickname || '').toLowerCase() === key) li.classList.add('me');
+        var nn = document.createElement('span');
+        nn.className = 'recent-name';
+        nn.textContent = String(it.nickname || '');
+        var tt = document.createElement('span');
+        tt.className = 'recent-time';
+        tt.textContent = formatRelative(it.last_pull_at);
+        tt.title = formatJST(it.last_pull_at) + ' JST';
+        li.appendChild(nn);
+        li.appendChild(tt);
+        frag.appendChild(li);
+      }
+      clearEl(dom.recentList);
+      if (list.length === 0) {
+        var ph = document.createElement('li');
+        ph.className = 'rank-empty';
+        ph.textContent = dbState === 'ready' ? 'まだログはありません。' : 'データベース準備待ちです';
+        dom.recentList.appendChild(ph);
+      } else {
+        dom.recentList.appendChild(frag);
+      }
+    }
+
+    function renderUserCard() {
+      if (!session) {
+        dom.userPanel.classList.add('hidden');
+        dom.registerPanel.classList.remove('hidden');
+        return;
+      }
+      dom.registerPanel.classList.add('hidden');
+      dom.userPanel.classList.remove('hidden');
+      dom.userNickname.textContent = session.nickname;
+      dom.userPulls.textContent = fmtNum(session.pullCount) + '回';
+      if (session.rank !== null && session.rank !== undefined) {
+        dom.userRank.textContent = '#' + session.rank;
+      } else if (session.pullCount > 0) {
+        dom.userRank.textContent = 'TOP50外';
+      } else {
+        dom.userRank.textContent = '—';
+      }
+      updateShareLink();
+    }
+
+    // ============================================================
+    //  X share
+    // ============================================================
+    function shareUrl(text) {
+      return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+    }
+
+    function buildShareText() {
+      var url = '';
+      try { url = String(window.location.href).split('#')[0]; } catch (e) { url = ''; }
+      var broken = isBrokenShown || !!(latestStatus && latestStatus.state && latestStatus.state.is_broken);
+      if (broken) {
+        var bs = brokenState || (latestStatus ? latestStatus.state : null) || {};
+        var by = bs.broken_by ? String(bs.broken_by) : 'UNKNOWN';
+        var onPull = bs.broken_on_pull ? fmtNum(bs.broken_on_pull) : '?';
+        if (session && bs.broken_by && session.nickname.toLowerCase() === by.toLowerCase()) {
+          return '💥 777万分の1を引き当てて、このサイトを永久に破壊しました。\n' +
+            '破壊者: ' + by + '\n' +
+            '第 ' + onPull + ' 回目の挑戦で崩壊\n' +
+            url + '\n#k777_break';
+        }
+        return '💥 1/7,770,000 の破壊サイトが永久終了しました。\n' +
+          '破壊者: ' + by + '（第 ' + onPull + ' 回目の挑戦で崩壊）\n' +
+          url + '\n#k777_break';
+      }
+      var total = displayedTotal >= 0 ? fmtNum(displayedTotal) : '?';
+      if (session) {
+        return '⚠️ 1/7,770,000 で永久破壊されるサイトに挑戦中。\n' +
+          'USER: ' + session.nickname + ' ／ 挑戦 ' + fmtNum(session.pullCount) + '回\n' +
+          '累計 ' + total + ' 回引かれても、まだ生きています。\n' +
+          url + '\n#k777_break';
+      }
+      return '⚠️ 1/7,770,000 でこのサイトは永久に破壊される。壊した者の名は一生残る。\n' + url + '\n#k777_break';
+    }
+
+    function updateShareLink() {
+      var href = shareUrl(buildShareText());
+      dom.shareBtn.href = href;
+      dom.brokenShare.href = href;
+    }
+
+    // ============================================================
+    //  Broken (permanent lock) screen
+    // ============================================================
+    function renderBrokenRanking(list) {
+      var frag = document.createDocumentFragment();
+      var key = myKey();
+      if (!list || !list.length) {
+        var ph = document.createElement('li');
+        ph.className = 'bsod-rank-empty';
+        ph.textContent = '— NO RECORD —';
+        frag.appendChild(ph);
+      } else {
+        for (var i = 0; i < list.length; i++) {
+          var it = list[i] || {};
+          var rk = Number(it.rank) || (i + 1);
+          var li = document.createElement('li');
+          li.className = 'bsod-rank-row';
+          if (rk <= 3) li.classList.add('top');
+          if (key && String(it.nickname || '').toLowerCase() === key) li.classList.add('me');
+          var a = document.createElement('span');
+          a.className = 'bsod-rank-no';
+          a.textContent = pad2(rk);
+          var b = document.createElement('span');
+          b.className = 'bsod-rank-name';
+          b.textContent = String(it.nickname || '');
+          var c = document.createElement('span');
+          c.className = 'bsod-rank-cnt';
+          c.textContent = fmtNum(it.pull_count);
+          li.appendChild(a);
+          li.appendChild(b);
+          li.appendChild(c);
+          frag.appendChild(li);
+        }
+      }
+      clearEl(dom.brokenRanking);
+      dom.brokenRanking.appendChild(frag);
+    }
+
+    function enterBrokenScreen(st, ranking) {
+      st = st || {};
+      if (isBrokenShown) {
+        if (ranking && ranking.length) renderBrokenRanking(ranking);
+        updateShareLink();
+        return;
+      }
+      isBrokenShown = true;
+      stopAllFx();
+      closeDrawer();
+      brokenState = {
+        is_broken: true,
+        broken_by: st.broken_by || null,
+        broken_at: st.broken_at || null,
+        broken_on_pull: st.broken_on_pull || null,
+        total_pulls: st.total_pulls || null
+      };
+      dom.body.classList.add('broken-mode');
+      dom.siteStatus.textContent = 'TERMINATED';
+      dom.siteStatus.className = 'stat-value danger';
+      updateControls();
+
+      dom.brokenBy.textContent = brokenState.broken_by ? String(brokenState.broken_by) : 'UNKNOWN';
+      var onPull = Number(brokenState.broken_on_pull);
+      dom.brokenOn.textContent = '第 ' + (onPull ? fmtNum(onPull) : '?') + ' 回目の挑戦で崩壊';
+      dom.brokenAt.textContent = 'BROKEN AT ' + formatJST(brokenState.broken_at) + ' JST';
+      dom.brokenTotal.textContent = 'TOTAL PULLS AT TERMINATION: ' + fmtNum(Number(brokenState.total_pulls) || onPull || 0);
+      renderBrokenRanking(ranking || (latestStatus ? latestStatus.ranking : []));
+      updateShareLink();
+      logConsole('[FATAL] SITE TERMINATED — DESTROYED BY ' + (brokenState.broken_by || '?') + ' (pull #' + (onPull ? fmtNum(onPull) : '?') + ')', 'danger');
+    }
+
+    // ============================================================
+    //  Registration / session
+    // ============================================================
+    function validateNickname(raw) {
+      var nick = String(raw == null ? '' : raw).trim();
+      if (nick.length === 0) return { ok: false, error: 'ニックネームを入力してください。' };
+      if (nick.length > 16) return { ok: false, error: 'ニックネームは16文字以内で入力してください。' };
+      if (!NICK_RE.test(nick)) {
+        return { ok: false, error: '使える文字は ひらがな・カタカナ・漢字・英字(A-Z a-z)・数字(0-9) のみです（記号・空白・絵文字は使えません）。' };
+      }
+      return { ok: true, nickname: nick };
+    }
+
+    function setRegisterError(msg) {
+      dom.registerError.textContent = msg || '';
+    }
+
+    function onNicknameInput() {
+      var nick = String(dom.nicknameInput.value || '').trim();
+      dom.nicknameCount.textContent = nick.length + ' / 16';
+      if (nick.length > 16) dom.nicknameCount.classList.add('over');
+      else dom.nicknameCount.classList.remove('over');
+      if (dom.registerError.textContent) setRegisterError('');
+    }
+
+    function onRegisterSubmit(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (busyRegister) return;
+      if (dbState !== 'ready') {
+        setRegisterError(dbState === 'missing'
+          ? 'データベース準備待ちです（supabase_setup.sql の実行が必要）。'
+          : 'サーバーに接続中のため、少し待ってからお試しください。');
+        return;
+      }
+      var v = validateNickname(dom.nicknameInput.value);
+      if (!v.ok) {
+        setRegisterError(v.error);
+        return;
+      }
+      var token = lsGet(LS_TOKEN);
+      if (!token || token.length < 32) {
+        token = randomHex(32); // 64 hex chars
+      }
+      busyRegister = true;
+      setRegisterError('');
+      updateControls();
+
+      callRpc('k777_register', { p_nickname: v.nickname, p_token: token }).then(function (data) {
+        busyRegister = false;
+        updateControls();
+        if (!data || !data.ok) {
+          var errCode = (data && data.error) ? String(data.error) : 'UNKNOWN';
+          if (errCode === 'NICKNAME_TAKEN') {
+            setRegisterError('このニックネームは既に使われています。別の名前にしてください。');
+            try { dom.nicknameInput.focus(); } catch (e) {}
+          } else if (errCode === 'INVALID_NICKNAME') {
+            setRegisterError('使える文字は ひらがな・カタカナ・漢字・英字(A-Z a-z)・数字(0-9) の1〜16文字のみです。');
+          } else if (errCode === 'SITE_BROKEN') {
+            lsRemove(LS_NICK);
+            enterBrokenScreen(data, latestStatus ? latestStatus.ranking : []);
+          } else {
+            setRegisterError('登録に失敗しました（' + errCode + '）。');
+          }
+          return;
+        }
+        lsSet(LS_TOKEN, token);
+        lsSet(LS_NICK, String(data.nickname));
+        session = {
+          nickname: String(data.nickname),
+          token: token,
+          pullCount: Number(data.pull_count) || 0,
+          rank: (data.rank === undefined ? null : data.rank)
+        };
+        setRegisterError('');
+        dom.nicknameInput.value = '';
+        dom.nicknameCount.textContent = '0 / 16';
+        dom.nicknameCount.classList.remove('over');
+        renderUserCard();
+        updateControls();
+        logConsole('[AUTH] ' + (data.restored ? 'WELCOME BACK' : 'REGISTERED') + ' — USER: ' + session.nickname, 'ok');
+        showToast(data.restored ? ('おかえりなさい、' + session.nickname + ' さん') : ('登録完了 — USER: ' + session.nickname), 'ok');
+        refreshStatus();
+      }).catch(function (err) {
+        busyRegister = false;
+        updateControls();
+        if (isNotReadyError(err)) {
+          handleRpcFailure(err);
+          setRegisterError('データベース準備待ちです（supabase_setup.sql の実行が必要）。');
+        } else if (err && err.code === 'OFFLINE') {
+          handleRpcFailure(err);
+          setRegisterError('サーバーに接続できません。通信環境を確認してください。');
+        } else {
+          setRegisterError('通信に失敗しました。もう一度お試しください。');
+        }
+      });
+    }
+
+    function tryRestoreSession() {
+      var token = lsGet(LS_TOKEN);
+      var nick = lsGet(LS_NICK);
+      if (!token || !nick || !sb) return;
+      callRpc('k777_register', { p_nickname: nick, p_token: token }).then(function (data) {
+        if (!data || !data.ok) {
+          if (data && data.error === 'SITE_BROKEN') {
+            enterBrokenScreen(data, latestStatus ? latestStatus.ranking : []);
+            return;
+          }
+          if (data && (data.error === 'NICKNAME_TAKEN' || data.error === 'INVALID_NICKNAME' || data.error === 'INVALID_TOKEN')) {
+            lsRemove(LS_NICK);
+            lsRemove(LS_TOKEN);
+            setRegisterError('前回の登録を復元できませんでした。もう一度ニックネームを登録してください。');
+            logConsole('[AUTH] restore failed (' + data.error + ') — please register again', 'warn');
+          }
+          return;
+        }
+        session = {
+          nickname: String(data.nickname),
+          token: token,
+          pullCount: Number(data.pull_count) || 0,
+          rank: (data.rank === undefined ? null : data.rank)
+        };
+        renderUserCard();
+        updateControls();
+        logConsole('[AUTH] SESSION RESTORED — USER: ' + session.nickname, 'ok');
+        refreshStatus();
+      }).catch(function () {
+        // DB未準備・通信エラー：保存済みトークンは消さず、次回に備える
+      });
+    }
+
+    // ============================================================
+    //  Draw overlay helpers
+    // ============================================================
+    var progressRAF = 0;
+
+    function setProgressPct(pct) {
+      if (progressRAF) { cancelAnimationFrame(progressRAF); progressRAF = 0; }
+      var p = Math.max(0, Math.min(100, Math.round(pct)));
+      dom.drawProgressFill.style.width = p + '%';
+      dom.drawProgressText.textContent = ('00' + p).slice(-3) + '%';
+    }
+
+    function runProgress(durationMs, endPct) {
+      return new Promise(function (resolve) {
+        var t0 = performance.now();
+        if (progressRAF) cancelAnimationFrame(progressRAF);
+        function step(now) {
+          var t = (now - t0) / durationMs;
+          if (t > 1) t = 1;
+          var eased = 1 - Math.pow(1 - t, 2);
+          var pct = Math.round(eased * endPct);
+          dom.drawProgressFill.style.width = pct + '%';
+          dom.drawProgressText.textContent = ('00' + pct).slice(-3) + '%';
+          if (t < 1) {
+            progressRAF = requestAnimationFrame(step);
+          } else {
+            progressRAF = 0;
+            resolve();
+          }
+        }
+        progressRAF = requestAnimationFrame(step);
+      });
+    }
+
+    function setDrawMode(mode) {
+      dom.drawer.setAttribute('data-mode', mode || 'normal');
+    }
+
+    function ts(ms) { return '[' + (ms / 1000).toFixed(2) + '] '; }
+
+    function pushDrawLine(text, cls) {
+      var line = document.createElement('div');
+      line.className = 'draw-line' + (cls ? ' ' + cls : '');
+      line.textContent = text;
+      dom.drawLog.appendChild(line);
+      while (dom.drawLog.childNodes.length > 70) dom.drawLog.removeChild(dom.drawLog.firstChild);
+      dom.drawLog.scrollTop = dom.drawLog.scrollHeight;
+    }
+
+    function openDrawer() {
+      dom.drawer.classList.add('show');
+      dom.drawer.setAttribute('aria-hidden', 'false');
+      setDrawMode('normal');
+      dom.drawer.classList.remove('result-on');
+      dom.drawResult.className = 'draw-result hidden';
+      dom.drawResultTitle.textContent = '';
+      dom.drawResultSub.textContent = '';
+      dom.drawResultCode.textContent = '';
+      dom.drawResultStats.textContent = '';
+      clearEl(dom.drawLog);
+      setProgressPct(0);
+      dom.drawStatus.classList.remove('glitch-text');
+      dom.drawStatus.textContent = 'SYSTEM DIAGNOSTIC...';
+      dom.drawSubstatus.textContent = 'システム診断中…';
+    }
+
+    function closeDrawer() {
+      dom.drawer.classList.remove('show');
+      dom.drawer.setAttribute('aria-hidden', 'true');
+      setDrawMode('normal');
+      dom.drawer.classList.remove('result-on');
+      setProgressPct(0);
+    }
+
+    function showResult(tier, title, sub, data) {
+      dom.drawer.classList.add('result-on');
+      dom.drawResult.className = 'draw-result ' + tier;
+      dom.drawResultTitle.textContent = title;
+      dom.drawResultSub.textContent = sub;
+      dom.drawResultCode.textContent = 'CODE #' + String(data.roll_code || '0000000');
+      dom.drawResultStats.textContent = 'YOUR PULLS: ' + fmtNum(data.player_pulls) + '  ／  TOTAL PULLS: ' + fmtNum(data.total_pulls);
+      dom.drawResult.classList.remove('hidden');
+    }
+
+    function waitForClose() {
+      return new Promise(function (resolve) {
+        var done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          dom.drawClose.removeEventListener('click', finish);
+          dom.drawer.removeEventListener('click', onOverlayClick);
+          document.removeEventListener('keydown', onKey);
+          resolve();
+        }
+        function onOverlayClick(ev) { if (ev.target === dom.drawer) finish(); }
+        function onKey(ev) {
+          if (ev.key === 'Enter' || ev.key === 'Escape' || ev.key === ' ') {
+            if (ev.preventDefault) ev.preventDefault();
+            finish();
+          }
+        }
+        dom.drawClose.addEventListener('click', finish);
+        dom.drawer.addEventListener('click', onOverlayClick);
+        document.addEventListener('keydown', onKey);
+        try { dom.drawClose.focus(); } catch (e) {}
+      });
+    }
+
+    function seedHex() {
+      return randomHex(3).toUpperCase();
+    }
+
+    // ============================================================
+    //  Animations per result
+    // ============================================================
+    async function animateSafe(data) {
+      openDrawer();
+      ensureAudio();
+      runProgress(2300, 100);
+      var lines = [
+        [0, '> INIT DIAGNOSTIC KERNEL .............. OK', ''],
+        [130, '> MOUNTING /dev/site .................. OK', ''],
+        [260, '> SCANNING INTEGRITY SECTORS 1/3 ...... OK', ''],
+        [390, '> SCANNING INTEGRITY SECTORS 2/3 ...... OK', ''],
+        [520, '> SCANNING INTEGRITY SECTORS 3/3 ...... OK', ''],
+        [650, '> LOADING DESTRUCTION SEED ............ 0x' + seedHex(), ''],
+        [780, '> ROLLING UNIFORM VALUE [1..7,770,000] ...', ''],
+        [910, '> THRESHOLD CHECK ..................... DONE', ''],
+        [1040, '> DEEP SCAN: CORE / MEMORY / SITE ......', '']
+      ];
+      var prev = 0;
+      for (var i = 0; i < lines.length; i++) {
+        await sleep(Math.max(0, lines[i][0] - prev));
+        prev = lines[i][0];
+        pushDrawLine(ts(lines[i][0]) + lines[i][1], lines[i][2]);
+        sfxTick();
+      }
+      // 70% 付近：一瞬ノイズ・RGBズレ・WARNING（致命的なエラー）
+      await sleep(140);
+      pushDrawLine(ts(1290) + '!! WARNING: 致命的なエラー — FATAL ERROR DETECTED !!', 'warn');
+      setDrawMode('warn');
+      dom.drawStatus.textContent = 'WARNING';
+      dom.drawSubstatus.textContent = '致命的なエラー';
+      dom.drawStatus.classList.add('glitch-text');
+      pulseGlitch(220, 0.55);
+      sfxWarning();
+      await sleep(260);
+      dom.drawStatus.classList.remove('glitch-text');
+      setDrawMode('normal');
+      dom.drawStatus.textContent = 'RECOVERING...';
+      dom.drawSubstatus.textContent = '復旧を試行中…';
+      pushDrawLine(ts(1620) + '> ERROR 0x7F: SITE CORE UNSTABLE', 'warn');
+      await sleep(140);
+      pushDrawLine(ts(1760) + '> RESTORE POINT FOUND ................. OK', '');
+      sfxTick();
+      await sleep(140);
+      pushDrawLine(ts(1900) + '> PATCHING MEMORY ..................... OK', '');
+      sfxTick();
+      await sleep(140);
+      pushDrawLine(ts(2040) + '> VERIFYING SITE STATUS ............... OK', 'ok');
+      sfxTick();
+      await sleep(330);
+      // 復旧完了
+      setDrawMode('recovered');
+      dom.drawStatus.textContent = 'RECOVERY COMPLETE';
+      dom.drawSubstatus.textContent = 'サイトは生存しています';
+      pushDrawLine(ts(2390) + '[OK] RECOVERY COMPLETE — 復旧しました', 'ok');
+      pushDrawLine(ts(2420) + '[OK] SITE STATUS: ALIVE', 'ok');
+      setProgressPct(100);
+      sfxSafe();
+      flashScreen(0.16, 220, 'rgba(70,240,138,0.5)');
+      showResult('safe', 'RECOVERY COMPLETE', 'サイトは生存しています', data);
+      await waitForClose();
+      closeDrawer();
+    }
+
+    async function animateGlitch(data) {
+      openDrawer();
+      ensureAudio();
+      runProgress(3000, 100);
+      pushDrawLine(ts(0) + '> INIT DIAGNOSTIC KERNEL .............. OK', '');
+      sfxTick();
+      await sleep(90);
+      pushDrawLine(ts(90) + '> SCANNING INTEGRITY SECTORS ..........', '');
+      sfxTick();
+      await sleep(90);
+      pushDrawLine(ts(180) + '> SCANNING ... UNSTABLE', 'warn');
+      sfxTick();
+      await sleep(110);
+      // CRITICAL ERROR
+      pushDrawLine(ts(290) + '!! CRITICAL ERROR — 致命的なエラー !!', 'danger');
+      setDrawMode('critical');
+      dom.drawStatus.textContent = 'CRITICAL ERROR...';
+      dom.drawSubstatus.textContent = '復旧試行中...';
+      dom.drawStatus.classList.add('glitch-text');
+      pulseGlitch(1300, 0.85);
+      sfxAlarm();
+      sfxGlitch();
+      await sleep(380);
+      pushDrawLine(ts(680) + '> RETRY 1/3 ... FAILED', 'danger');
+      await sleep(380);
+      pushDrawLine(ts(1060) + '> RETRY 2/3 ... FAILED', 'danger');
+      await sleep(380);
+      pushDrawLine(ts(1450) + '> RETRY 3/3 ... BARELY OK', 'warn');
+      dom.drawStatus.classList.remove('glitch-text');
+      await sleep(280);
+      // ぎりぎり復旧
+      setDrawMode('recovered');
+      dom.drawStatus.textContent = 'ぎりぎり復旧しました';
+      dom.drawSubstatus.textContent = 'CRITICAL ERROR から生還';
+      pushDrawLine(ts(1780) + '[OK] RECOVERY COMPLETE (MARGIN 0.8%) — ぎりぎり復旧しました', 'ok');
+      pushDrawLine(ts(1820) + '[OK] SITE STATUS: ALIVE', 'ok');
+      sfxSafe();
+      flashScreen(0.2, 200, 'rgba(70,240,138,0.45)');
+      await sleep(900);
+      setProgressPct(100);
+      showResult('glitch', 'ぎりぎり復旧しました', 'CRITICAL ERROR から奇跡の復旧', data);
+      await waitForClose();
+      closeDrawer();
+    }
+
+    async function animateNearMiss(data) {
+      openDrawer();
+      ensureAudio();
+      runProgress(3600, 100);
+      pushDrawLine(ts(0) + '> INIT DIAGNOSTIC KERNEL .............. OK', '');
+      sfxTick();
+      await sleep(80);
+      pushDrawLine(ts(80) + '> SCANNING INTEGRITY SECTORS ..........', '');
+      sfxTick();
+      await sleep(80);
+      pushDrawLine(ts(160) + '> INTEGRITY: 0.1%', 'danger');
+      await sleep(90);
+      // ブルースクリーン寸前まで暗転
+      pushDrawLine(ts(260) + '!! 致命的なエラー — KERNEL PANIC !!', 'danger');
+      setDrawMode('bsod');
+      dom.drawStatus.textContent = 'FATAL 99.9%';
+      dom.drawSubstatus.textContent = 'SITE INTEGRITY: 0.1%';
+      dom.drawStatus.classList.add('glitch-text');
+      pulseGlitch(1500, 1.0);
+      sfxNearMiss();
+      await sleep(420);
+      pushDrawLine(ts(700) + '> CORE DUMP ........................... FAILED', 'danger');
+      await sleep(420);
+      pushDrawLine(ts(1120) + '> TERMINATION SEQUENCE: 99.9%', 'danger');
+      await sleep(260);
+      // 心停止（完全暗転・無音）
+      stopNoise();
+      stopShake();
+      setDrawMode('void');
+      dom.drawStatus.classList.remove('glitch-text');
+      dom.drawStatus.textContent = '. . .';
+      dom.drawSubstatus.textContent = '';
+      await sleep(320);
+      // 奇跡の再起動
+      setDrawMode('recovered');
+      flashScreen(0.85, 260, 'rgba(255,255,255,0.9)');
+      dom.drawStatus.textContent = '間一髪で生存しました!!';
+      dom.drawSubstatus.textContent = 'FATAL 99.9% → SURVIVED (0.1%)';
+      pushDrawLine(ts(2050) + '[REBOOT] RESTORING FROM MIRACLE ... OK', 'ok');
+      pushDrawLine(ts(2100) + '[OK] SITE STATUS: ALIVE — 間一髪で生存しました!!', 'ok');
+      sfxReboot();
+      sfxSafe();
+      await sleep(1780);
+      setProgressPct(100);
+      showResult('nearmiss', '間一髪で生存しました!!', 'FATAL 99.9% から奇跡の生還', data);
+      await waitForClose();
+      closeDrawer();
+    }
+
+    async function animateBroken(data) {
+      openDrawer();
+      ensureAudio();
+      runProgress(1500, 100);
+      pushDrawLine(ts(0) + '> INIT DIAGNOSTIC KERNEL .............. OK', '');
+      sfxTick();
+      await sleep(70);
+      pushDrawLine(ts(70) + '> SCANNING INTEGRITY SECTORS ..........', '');
+      sfxTick();
+      await sleep(70);
+      pushDrawLine(ts(140) + '> INTEGRITY: 0%', 'danger');
+      await sleep(80);
+      // 激しいグリッチ崩壊
+      pushDrawLine(ts(290) + '!! 致命的なエラー — SITE CORE MELTDOWN !!', 'danger');
+      pushDrawLine(ts(300) + '> TERMINATION SEQUENCE STARTED', 'danger');
+      setDrawMode('critical');
+      dom.drawStatus.textContent = '致命的なエラー';
+      dom.drawSubstatus.textContent = 'KERNEL PANIC — SITE TERMINATION';
+      dom.drawStatus.classList.add('glitch-text');
+      pulseGlitch(1900, 1.0);
+      sfxGlitch();
+      await sleep(420);
+      pushDrawLine(ts(720) + '> KERNEL PANIC', 'danger');
+      await sleep(420);
+      pushDrawLine(ts(1140) + '> UNMOUNTING /dev/site ................ FAILED', 'danger');
+      await sleep(200);
+      // ブルースクリーン停止音 → 永久ロック画面へ
+      setProgressPct(100);
+      setDrawMode('bsod');
+      dom.drawStatus.classList.remove('glitch-text');
+      dom.drawStatus.textContent = 'FATAL_ERROR: SITE_TERMINATED';
+      dom.drawSubstatus.textContent = 'このサイトは破壊されました';
+      sfxBsod();
+      await sleep(1150);
+      stopAllFx();
+      enterBrokenScreen({
+        is_broken: true,
+        broken_by: data.broken_by,
+        broken_at: data.broken_at,
+        broken_on_pull: data.broken_on_pull,
+        total_pulls: data.total_pulls
+      }, latestStatus ? latestStatus.ranking : []);
+    }
+
+    function runPullAnimation(data) {
+      var tier = String(data.result || 'SAFE');
+      if (tier === 'GLITCH') return animateGlitch(data);
+      if (tier === 'NEAR_MISS') return animateNearMiss(data);
+      if (tier === 'BROKEN') return animateBroken(data);
+      return animateSafe(data);
+    }
+
+    // ============================================================
+    //  Pull
+    // ============================================================
+    function onPullClick() {
+      if (pulling || !session || isBrokenShown || dbState !== 'ready') return;
+      pulling = true;
+      updateControls();
+      ensureAudio();
+      sfxClick();
+
+      callRpc('k777_pull', { p_nickname: session.nickname, p_token: session.token }).then(function (data) {
+        if (!data || !data.ok) {
+          pulling = false;
+          updateControls();
+          var errCode = (data && data.error) ? String(data.error) : 'UNKNOWN';
+          if (errCode === 'ALREADY_BROKEN') {
+            enterBrokenScreen(data, latestStatus ? latestStatus.ranking : []);
+            refreshStatus();
+          } else if (errCode === 'UNAUTHORIZED') {
+            session = null;
+            lsRemove(LS_NICK);
+            lsRemove(LS_TOKEN);
+            renderUserCard();
+            setRegisterError('認証の有効期限が切れました。もう一度登録してください。');
+            showToast('認証に失敗しました。もう一度登録してください。', 'error');
+            refreshStatus();
+          } else if (errCode === 'NOT_READY') {
+            showToast('データベース準備待ちです（supabase_setup.sql の実行が必要）。', 'error');
+          } else {
+            showToast('抽選に失敗しました（' + errCode + '）', 'error');
+          }
+          return;
+        }
+
+        // 結果確定：自分の回数・総数を即時反映
+        session.pullCount = Number(data.player_pulls) || (session.pullCount + 1);
+        session.rank = null;
+        var total = Number(data.total_pulls) || 0;
+        if (total >= displayedTotal) {
+          displayedTotal = total;
+          dom.totalPulls.textContent = fmtNum(total);
+        }
+        renderUserCard();
+        var kind = data.result === 'SAFE' ? 'ok' : (data.result === 'GLITCH' ? 'warn' : 'danger');
+        logConsole('[PULL] ' + session.nickname + ' → ' + data.result + ' · CODE #' + data.roll_code + ' · TOTAL #' + fmtNum(total), kind);
+
+        return runPullAnimation(data).then(function () {
+          pulling = false;
+          updateControls();
+          refreshStatus();
+        });
+      }).catch(function (err) {
+        pulling = false;
+        updateControls();
+        if (isNotReadyError(err) || (err && err.code === 'OFFLINE')) {
+          handleRpcFailure(err);
+          showToast('通信エラーが発生しました。もう一度お試しください。', 'error');
+        } else {
+          showToast('抽選の通信に失敗しました。もう一度お試しください。', 'error');
+        }
+      });
+    }
+
+    // ============================================================
+    //  Realtime presence (ONLINE count)
+    // ============================================================
+    function setOnline(n) {
+      dom.online.textContent = fmtNum(n) + '人';
+    }
+
+    function initPresence() {
+      if (!sb) {
+        setOnline(1);
+        return;
+      }
+      try {
+        var key = 'k777-' + randomHex(8);
+        var channel = sb.channel('k777-online', { config: { presence: { key: key } } });
+        channel.on('presence', { event: 'sync' }, function () {
+          var count = 0;
+          try {
+            var state = channel.presenceState();
+            count = Object.keys(state).length;
+          } catch (e) { count = 0; }
+          if (count < 1) count = 1;
+          onlineKnown = true;
+          setOnline(count);
+        });
+        channel.subscribe(function (status) {
+          if (status === 'SUBSCRIBED') {
+            try {
+              var p = channel.track({ online_at: new Date().toISOString() });
+              if (p && p.catch) p.catch(function () {});
+            } catch (e) {}
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+            if (!onlineKnown) setOnline(1);
+          }
+        });
+        window.addEventListener('pagehide', function () {
+          try { channel.untrack(); } catch (e) {}
+        });
+        window.addEventListener('pageshow', function (ev) {
+          if (ev && ev.persisted) {
+            try {
+              var p2 = channel.track({ online_at: new Date().toISOString() });
+              if (p2 && p2.catch) p2.catch(function () {});
+            } catch (e) {}
+          }
+        });
+        setTimeout(function () { if (!onlineKnown) setOnline(1); }, 6000);
+      } catch (e) {
+        setOnline(1);
+      }
+    }
+
+    // ============================================================
+    //  Init
+    // ============================================================
+    function initSupabase() {
+      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+        setDbState('offline', '接続モジュール（supabase-js）を読み込めませんでした。通信環境を確認して再読み込みしてください。');
+        sb = null;
+        return;
+      }
+      try {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        });
+      } catch (e) {
+        sb = null;
+        setDbState('offline', '接続の初期化に失敗しました。時間をおいて再読み込みしてください。');
+      }
+    }
+
+    function init() {
+      renderSoundToggle();
+      dom.soundToggle.addEventListener('click', function () {
+        soundOn = !soundOn;
+        lsSet(LS_SOUND, soundOn ? 'on' : 'off');
+        renderSoundToggle();
+        if (soundOn) { ensureAudio(); sfxBeep(); }
+      });
+      dom.registerForm.addEventListener('submit', onRegisterSubmit);
+      dom.nicknameInput.addEventListener('input', onNicknameInput);
+      dom.pullBtn.addEventListener('click', onPullClick);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) refreshStatus();
+      });
+
+      logConsole('[BOOT] k777-break terminal v1.0.0', '');
+      logConsole('[SYS ] DESTRUCTION PROBABILITY: 1 / 7,770,000', '');
+      logConsole('[SYS ] 777万分の1でこのサイトは永久に破壊されます', '');
+
+      initSupabase();
+      initPresence();
+      updateControls();
+      refreshStatus();
+      tryRestoreSession();
+
+      setInterval(function () {
+        if (!document.hidden) refreshStatus();
+      }, STATUS_INTERVAL_MS);
+
+      // 相対時刻の表示を10秒ごとに更新
+      setInterval(function () {
+        if (latestStatus && !pulling) {
+          renderRecent(Array.isArray(latestStatus.recent) ? latestStatus.recent : []);
+        }
+      }, 10000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+</body>
+</html>
