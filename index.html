@@ -224,32 +224,32 @@
     color: var(--text);
   }
   #draw-overlay.show { display: flex; }
-  #draw-overlay.tier-hot, #draw-overlay.tier-crack, #draw-overlay.tier-oneoff, #draw-overlay.tier-broken, #draw-overlay.tier-nerfhit {
-    background: radial-gradient(circle at 50% 42%, var(--t-glow), var(--t-bg2) 72%), var(--t-bg1);
-  }
-  #draw-overlay.tier-oneoff { background: #0a0314; }
-  #draw-overlay.tier-nerfhit { background: radial-gradient(circle at 50% 42%, rgba(255, 215, 106, .5), var(--t-bg2) 72%), var(--t-bg1); }
+  #draw-overlay.tier-hot { background: #0a0c0f; }
+  #draw-overlay.tier-crack { background: #06070a; }
+  #draw-overlay.tier-oneoff { background: #050506; }
+  #draw-overlay.tier-broken { background: #05060a; }
+  #draw-overlay.tier-nerfhit { background: #0b0904; }
 
-  /* themes (HOT 10 / CRACK 8 / NERF) */
-  #draw-overlay[data-theme="amber"]    { --t-main: #ffb347; --t-glow: rgba(255, 150, 20, .55); --t-bg1: #0c0600; --t-bg2: #05030a; --t-line: rgba(255, 179, 71, .75); }
-  #draw-overlay[data-theme="sunset"]   { --t-main: #ff7e3b; --t-glow: rgba(255, 90, 40, .55); --t-bg1: #120502; --t-bg2: #0a0308; --t-line: rgba(255, 126, 59, .75); }
-  #draw-overlay[data-theme="crimson"]  { --t-main: #ff3d5a; --t-glow: rgba(200, 10, 40, .6); --t-bg1: #100106; --t-bg2: #060003; --t-line: rgba(255, 61, 90, .8); }
-  #draw-overlay[data-theme="yellow"]   { --t-main: #ffe14a; --t-glow: rgba(220, 180, 0, .5); --t-bg1: #0d0b00; --t-bg2: #06050a; --t-line: rgba(255, 225, 74, .8); }
-  #draw-overlay[data-theme="heatmap"]  { --t-main: #ff6a00; --t-glow: rgba(255, 80, 0, .55); --t-bg1: #1a0030; --t-bg2: #07000a; --t-line: rgba(255, 106, 0, .8); }
-  #draw-overlay[data-theme="magma"]    { --t-main: #ff4a1c; --t-glow: rgba(180, 20, 0, .62); --t-bg1: #120200; --t-bg2: #050002; --t-line: rgba(255, 74, 28, .8); }
-  #draw-overlay[data-theme="gold"]     { --t-main: #ffd24a; --t-glow: rgba(200, 160, 0, .5); --t-bg1: #0d0a00; --t-bg2: #06040a; --t-line: rgba(255, 210, 74, .8); }
-  #draw-overlay[data-theme="ember"]    { --t-main: #ff8a4c; --t-glow: rgba(140, 30, 0, .58); --t-bg1: #0c0300; --t-bg2: #040204; --t-line: rgba(255, 138, 76, .78); }
-  #draw-overlay[data-theme="blaze"]    { --t-main: #ff3b1f; --t-glow: rgba(255, 40, 0, .62); --t-bg1: #130200; --t-bg2: #060001; --t-line: rgba(255, 59, 31, .85); }
-  #draw-overlay[data-theme="neon"]     { --t-main: #ff4fd8; --t-glow: rgba(255, 40, 140, .55); --t-bg1: #0e0118; --t-bg2: #04000a; --t-line: rgba(255, 79, 216, .85); }
-  #draw-overlay[data-theme="crack-flash"]    { --t-main: #ffffff; --t-glow: rgba(255, 255, 255, .7); --t-bg1: #1a1a22; --t-bg2: #05060a; --t-line: rgba(255, 255, 255, .85); }
-  #draw-overlay[data-theme="crack-red"]      { --t-main: #ff2b3d; --t-glow: rgba(255, 20, 40, .66); --t-bg1: #140002; --t-bg2: #050001; --t-line: rgba(255, 43, 61, .85); }
-  #draw-overlay[data-theme="crack-crimson"]  { --t-main: #ff1f4b; --t-glow: rgba(180, 0, 30, .7); --t-bg1: #12000a; --t-bg2: #050003; --t-line: rgba(255, 31, 75, .85); }
-  #draw-overlay[data-theme="crack-magenta"]  { --t-main: #ff3df2; --t-glow: rgba(255, 0, 220, .62); --t-bg1: #16001a; --t-bg2: #06000a; --t-line: rgba(255, 61, 242, .85); }
-  #draw-overlay[data-theme="crack-blackout"] { --t-main: #ff3048; --t-glow: rgba(255, 30, 50, .7); --t-bg1: #0a0002; --t-bg2: #000000; --t-line: rgba(255, 48, 72, .85); }
-  #draw-overlay[data-theme="crack-siren"]    { --t-main: #ff2e3f; --t-glow: rgba(255, 20, 30, .62); --t-bg1: #2a0008; --t-bg2: #060208; --t-line: rgba(255, 46, 63, .85); }
-  #draw-overlay[data-theme="crack-overheat"] { --t-main: #ff5a1f; --t-glow: rgba(255, 70, 10, .68); --t-bg1: #160500; --t-bg2: #050100; --t-line: rgba(255, 90, 31, .85); }
-  #draw-overlay[data-theme="crack-impact"]   { --t-main: #ff2a2a; --t-glow: rgba(255, 20, 20, .68); --t-bg1: #100001; --t-bg2: #040000; --t-line: rgba(255, 42, 42, .85); }
-  #draw-overlay[data-theme="nerf-gold"]      { --t-main: #ffd76a; --t-glow: rgba(255, 200, 80, .55); --t-bg1: #0d0800; --t-bg2: #06020a; --t-line: rgba(255, 215, 106, .85); }
+  /* themes: real error palettes (HOT 10 web/OS errors / CRACK 8 fatal crashes / ONE_OFF LCD / NERF) */
+  #draw-overlay[data-theme="err-404"]           { --t-main: #aeb7c0; }
+  #draw-overlay[data-theme="err-500"]           { --t-main: #c9d1d9; }
+  #draw-overlay[data-theme="err-502"]           { --t-main: #7fa0c0; }
+  #draw-overlay[data-theme="err-503"]           { --t-main: #d9a441; }
+  #draw-overlay[data-theme="err-429"]           { --t-main: #e0a63c; }
+  #draw-overlay[data-theme="err-timeout"]       { --t-main: #8aa4bf; }
+  #draw-overlay[data-theme="err-ssl"]           { --t-main: #d76a6a; }
+  #draw-overlay[data-theme="err-dns"]           { --t-main: #9a8fd0; }
+  #draw-overlay[data-theme="err-notresponding"] { --t-main: #a9b0b8; }
+  #draw-overlay[data-theme="err-safari"]        { --t-main: #8fa3b8; }
+  #draw-overlay[data-theme="crash-bsod"]        { --t-main: #3f8fd6; }
+  #draw-overlay[data-theme="crash-macos"]       { --t-main: #c7ccd1; }
+  #draw-overlay[data-theme="crash-linux"]       { --t-main: #5ee36b; }
+  #draw-overlay[data-theme="crash-bios"]        { --t-main: #b8bec4; }
+  #draw-overlay[data-theme="crash-gpu"]         { --t-main: #ff2bd6; }
+  #draw-overlay[data-theme="crash-ios"]         { --t-main: #b0b6bc; }
+  #draw-overlay[data-theme="crash-pg"]          { --t-main: #ff5c6b; }
+  #draw-overlay[data-theme="oneoff-lcd"]        { --t-main: #ffffff; }
+  #draw-overlay[data-theme="nerf-gold"]         { --t-main: #ffd76a; }
 
   .draw-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
   #draw-prism {
@@ -381,22 +381,152 @@
     80% { transform: translate(8px, 5px) skewX(1.5deg); } 100% { transform: translate(0, 0) skewX(0deg); }
   }
 
-  /* --- rainbow (ONE_OFF / NERF_HIT / BROKEN) --- */
-  #draw-overlay.fx-rainbow { background: #05020a; }
-  #draw-overlay.fx-rainbow #draw-prism { display: block; opacity: .8; animation: prismSpin 1.5s linear infinite; }
-  @keyframes prismSpin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.12); } to { transform: rotate(360deg) scale(1); } }
-  #draw-overlay.fx-rainbow::before {
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .32;
-    background: linear-gradient(120deg, rgba(255, 45, 85, .55), rgba(255, 149, 0, .5), rgba(255, 214, 10, .5), rgba(52, 199, 89, .5), rgba(0, 199, 255, .5), rgba(94, 92, 230, .55), rgba(191, 90, 242, .55));
-    background-size: 300% 300%; animation: rainbowSlide 1.1s linear infinite; mix-blend-mode: screen;
-  }
+  /* --- rainbow (NERF_HIT only: prism celebration). ONE_OFF / BROKEN use the real LCD test pattern (#err-lcd) --- */
+  #draw-overlay.tier-nerfhit.fx-rainbow { background: #0b0904; }
+  #draw-overlay.tier-nerfhit.fx-rainbow #draw-prism { display: block; opacity: .5; animation: prismSpin 1.6s linear infinite; }
+  @keyframes prismSpin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.1); } to { transform: rotate(360deg) scale(1); } }
 
-  /* --- blackout / freeze (CRACK 5 / ONE_OFF) --- */
+  /* --- blackout / freeze --- */
   #draw-overlay.fx-blackout { background: #000 !important; }
   #draw-overlay.fx-blackout .draw-inner, #draw-overlay.fx-blackout #fx-crack, #draw-overlay.fx-blackout .draw-bg { opacity: 0; }
-  #draw-overlay.fx-freeze .draw-prism, #draw-overlay.fx-freeze::before, #draw-overlay.fx-freeze .draw-bg, #draw-overlay.fx-freeze .draw-inner {
+  #draw-overlay.fx-freeze .draw-prism, #draw-overlay.fx-freeze::before, #draw-overlay.fx-freeze .draw-bg, #draw-overlay.fx-freeze .draw-inner,
+  #draw-overlay.fx-freeze #err-screen, #draw-overlay.fx-freeze #err-screen * {
     animation-play-state: paused !important;
   }
+
+  /* ---------- real error screens (HOT: real web/OS errors, CRACK: fatal crashes, ONE_OFF/BROKEN: LCD) ---------- */
+  #err-screen { position: fixed; inset: 0; z-index: 3; overflow: hidden; }
+  .err-page { position: absolute; inset: 0; overflow: hidden; }
+  #draw-overlay.err-mode .draw-inner { display: none; }
+  #draw-overlay.res-clean .draw-head, #draw-overlay.res-clean .draw-progress, #draw-overlay.res-clean .draw-log, #draw-overlay.res-clean .draw-status-wrap { display: none; }
+
+  /* subtle real-screen artifacts (minimal flicker / jitter / tear / scan) */
+  #draw-overlay.fx-errflick { animation: errFlick .16s steps(2) infinite; }
+  @keyframes errFlick { 0% { filter: brightness(1); } 50% { filter: brightness(1.07); } 100% { filter: brightness(.96); } }
+  #draw-overlay.fx-errjitter #err-screen { animation: errJitter .12s steps(2) infinite; }
+  @keyframes errJitter { 0% { transform: translate(0, 0); } 25% { transform: translate(-2px, 1px); } 50% { transform: translate(1px, -1px); } 75% { transform: translate(-1px, 0); } 100% { transform: translate(0, 0); } }
+  #draw-overlay.fx-errtear::after { content: ''; position: fixed; left: 0; right: 0; top: 37%; height: 2px; z-index: 4; pointer-events: none; background: rgba(255, 255, 255, .5); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); animation: errTear .5s steps(4) infinite; }
+  @keyframes errTear { 0% { top: 12%; } 25% { top: 58%; } 50% { top: 31%; } 75% { top: 82%; } 100% { top: 47%; } }
+  #draw-overlay.fx-errscan::before { content: ''; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .10) 0 1px, transparent 1px 3px); }
+
+  /* 1) nginx 404 — plain unstyled white page */
+  .err-nginx404 { background: #fff; color: #000; font-family: "Times New Roman", Times, "Noto Serif JP", serif; text-align: center; }
+  .err-nginx404 h1 { margin: .67em 0; font-size: 2em; font-weight: 700; line-height: 1.15; }
+  .err-nginx404 hr { border: 0; border-top: 1px solid #808080; margin: .5em 0; }
+  .err-nginx404 .err-nginx-ver { font-size: 1em; }
+
+  /* 2) Apache 500 — plain unstyled white page, left aligned */
+  .err-apache500 { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; padding: 8px; }
+  .err-apache500 h1 { margin: .67em 0; font-size: 2em; font-weight: 700; }
+  .err-apache500 p { margin: 1em 0; font-size: 1em; line-height: 1.3; }
+  .err-apache500 address { font-style: italic; margin-top: 1em; font-size: 1em; }
+
+  /* 3) 502 Bad Gateway — dark reverse-proxy console */
+  .err-502 { background: #12161c; color: #d5dde5; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; padding: clamp(18px, 7vw, 44px); display: flex; flex-direction: column; justify-content: center; }
+  .err-code-big { font-size: clamp(1.6rem, 8vw, 2.5rem); font-weight: 700; color: #e8eef4; letter-spacing: .01em; line-height: 1.2; }
+  .err-code-line { margin-top: 12px; font-size: clamp(.72rem, 3vw, .88rem); color: #8b98a6; line-height: 1.75; white-space: pre-line; }
+
+  /* 4) 503 Service Unavailable — light maintenance page */
+  .err-503 { background: #eef0f3; color: #1c2126; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Yu Gothic UI", sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  .err-503-num { font-size: clamp(4rem, 22vw, 7rem); font-weight: 800; color: #c3c9d1; line-height: 1; letter-spacing: -.02em; }
+  .err-503 h1 { margin: 12px 0 8px; font-size: clamp(1.15rem, 5vw, 1.5rem); font-weight: 700; }
+  .err-503 p { margin: 0; max-width: 30em; font-size: clamp(.78rem, 3.2vw, .95rem); color: #5c6670; line-height: 1.6; }
+  .err-503-foot { margin-top: 16px; font-size: .7rem; color: #98a1ab; }
+
+  /* 5) 429 Too Many Requests — dark rate-limit response */
+  .err-429 { background: #0b0d10; color: #e8edf2; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; padding: clamp(18px, 7vw, 44px); display: flex; flex-direction: column; justify-content: center; }
+  .err-429 .err-code-big { color: #e0a63c; font-size: clamp(1.4rem, 7vw, 2.2rem); }
+  .err-429 .err-code-line { color: #b7c0ca; }
+
+  /* 6-8) Chrome-style error pages (ERR_CONNECTION_TIMED_OUT / ERR_SSL_PROTOCOL_ERROR / DNS_PROBE_FINISHED_NXDOMAIN) */
+  .err-chrome { background: #fff; color: #202124; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif; padding: clamp(26px, 10vw, 64px) clamp(22px, 8vw, 60px); display: flex; flex-direction: column; }
+  .err-chrome-icon { width: clamp(60px, 17vw, 92px); height: clamp(60px, 17vw, 92px); margin-bottom: 18px; }
+  .err-chrome h1 { margin: 0 0 10px; font-size: clamp(1.2rem, 5.4vw, 1.65rem); font-weight: 400; color: #202124; line-height: 1.28; }
+  .err-chrome-body { margin: 0; font-size: clamp(.82rem, 3.4vw, .97rem); color: #5f6368; line-height: 1.55; word-break: break-word; }
+  .err-chrome-try { margin-top: 16px; font-size: clamp(.76rem, 3.2vw, .9rem); color: #3c4043; line-height: 1.75; }
+  .err-chrome-try b { font-weight: 600; }
+  .err-chrome-code { margin-top: auto; padding-top: 22px; font-size: clamp(.64rem, 2.7vw, .76rem); color: #80868b; letter-spacing: .03em; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+  /* 9) Windows "Not Responding" — whitened screen + grey system dialog */
+  .err-win-frozen { background: rgba(243, 243, 243, .87); -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: "Yu Gothic UI", "Yu Gothic", Meiryo, "Segoe UI", -apple-system, sans-serif; }
+  .err-win-dialog { width: min(420px, 92vw); background: #f3f3f3; border: 1px solid #b6b6b6; border-radius: 2px; box-shadow: 0 18px 44px rgba(0, 0, 0, .28); overflow: hidden; }
+  .err-win-titlebar { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; background: #fff; border-bottom: 1px solid #e3e3e3; font-size: .76rem; color: #1b1b1b; }
+  .err-win-body { display: flex; gap: 14px; align-items: center; padding: 20px 18px 16px; }
+  .err-win-spinner { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #c9d6ea; border-top-color: #0a64c8; animation: errSpin .9s linear infinite; }
+  @keyframes errSpin { to { transform: rotate(360deg); } }
+  .err-win-msg { font-size: 1rem; font-weight: 700; color: #111; }
+  .err-win-sub { margin-top: 4px; font-size: .74rem; color: #4a4a4a; line-height: 1.5; }
+  .err-win-buttons { display: flex; gap: 8px; justify-content: flex-end; padding: 0 14px 14px; }
+  .err-win-btn { display: inline-block; padding: 6px 16px; font-size: .76rem; color: #111; background: #e9e9e9; border: 1px solid #adadad; border-radius: 2px; }
+
+  /* 10) iOS Safari */
+  .err-safari { background: #f2f2f7; color: #1c1c1e; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; display: flex; align-items: center; justify-content: center; text-align: center; padding: 28px; }
+  .err-safari-box { width: min(300px, 86vw); }
+  .err-safari-title { font-size: clamp(1.05rem, 4.8vw, 1.25rem); font-weight: 700; letter-spacing: .01em; }
+  .err-safari-sub { margin-top: 8px; font-size: clamp(.8rem, 3.4vw, .92rem); color: #6c6c70; line-height: 1.55; }
+  .err-safari-btn { display: inline-block; margin-top: 20px; padding: 10px 30px; border-radius: 12px; background: #fff; border: 1px solid #d1d1d6; color: #0a84ff; font-size: .95rem; font-weight: 600; }
+
+  /* CRACK 1-2) Windows BSOD */
+  .err-bsod { background: #0078d7; color: #fff; font-family: "Yu Gothic UI", "Yu Gothic", Meiryo, "Segoe UI", -apple-system, sans-serif; padding: clamp(28px, 10vh, 88px) clamp(20px, 8vw, 110px); display: flex; flex-direction: column; justify-content: flex-start; }
+  .err-bsod-face { font-size: clamp(3.4rem, 16vw, 6.2rem); font-weight: 300; line-height: 1; margin-bottom: 20px; }
+  .err-bsod-main { font-size: clamp(.9rem, 4vw, 1.35rem); line-height: 1.45; max-width: 34em; }
+  .err-bsod-pct { margin-top: 22px; font-size: clamp(.9rem, 4vw, 1.35rem); font-variant-numeric: tabular-nums; }
+  .err-bsod-small { margin-top: 24px; font-size: clamp(.66rem, 2.9vw, .88rem); line-height: 1.55; color: rgba(255, 255, 255, .92); }
+  .err-bsod-stop { margin-top: 10px; font-size: clamp(.76rem, 3.2vw, 1rem); font-weight: 600; }
+
+  /* CRACK 3) macOS kernel panic — black + multilingual restart message */
+  .err-macos-panic { background: #000; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Helvetica Neue", Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(18px, 6vw, 48px); }
+  .err-mac-line { font-size: clamp(.68rem, 2.9vw, .9rem); line-height: 1.5; margin: 0 0 14px; max-width: 36em; color: #e8e8ed; font-weight: 400; }
+
+  /* CRACK 4) Linux kernel panic — black console log */
+  .err-linux-panic { background: #000; color: #d6d6d6; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: clamp(.55rem, 2.4vw, .78rem); line-height: 1.4; padding: clamp(8px, 2.5vw, 16px); display: flex; flex-direction: column; justify-content: center; }
+  .err-ln { white-space: pre-wrap; word-break: break-all; }
+  .err-ln-green { color: #5ee36b; font-weight: 700; }
+
+  /* CRACK 5) BIOS / UEFI No Bootable Device */
+  .err-bios { background: #000; color: #d9d9d9; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; padding: clamp(18px, 6vw, 44px); font-size: clamp(.72rem, 3.1vw, .95rem); line-height: 1.65; white-space: pre-wrap; display: flex; flex-direction: column; justify-content: center; }
+  .err-bios-dim { color: #7d7d7d; }
+  .err-bios-big { font-size: clamp(1rem, 4.6vw, 1.4rem); color: #fff; margin-bottom: 22px; }
+  .err-bios-cursor { display: inline-block; width: .5em; height: 1.05em; background: #d9d9d9; vertical-align: -.15em; animation: errCursor 1s steps(2) infinite; }
+  @keyframes errCursor { 50% { opacity: 0; } }
+
+  /* CRACK 6) GPU driver crash (VIDEO_TDR_FAILURE) — VRAM corruption */
+  .err-gpu { background: #000; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  .err-gpu-bars { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 255, 80, .2) 0 3px, transparent 3px 9px, rgba(255, 0, 220, .18) 9px 12px, transparent 12px 26px), repeating-linear-gradient(90deg, rgba(0, 255, 80, .1) 0 2px, transparent 2px 14px); animation: gpuRoll .07s steps(2) infinite; }
+  @keyframes gpuRoll { 0% { transform: translateY(0); } 50% { transform: translateY(-13px); } 100% { transform: translateY(7px); } }
+  .err-gpu-blk { position: absolute; mix-blend-mode: screen; }
+  .err-gpu-blk.g1 { left: 0; top: 10%; width: 68%; height: 11%; background: repeating-linear-gradient(90deg, #00ff66 0 10px, #001a0c 10px 22px); opacity: .75; }
+  .err-gpu-blk.g2 { right: 0; top: 24%; width: 46%; height: 8%; background: repeating-linear-gradient(90deg, #ff00dc 0 6px, #12000f 6px 16px); opacity: .8; }
+  .err-gpu-blk.g3 { left: 6%; top: 38%; width: 82%; height: 6%; background: #d9ffe6; opacity: .55; }
+  .err-gpu-blk.g4 { left: 0; top: 50%; width: 100%; height: 4%; background: repeating-linear-gradient(90deg, #00ff66 0 4px, #000 4px 8px, #ff00dc 8px 12px, #000 12px 20px); opacity: .9; }
+  .err-gpu-blk.g5 { right: 4%; top: 58%; width: 54%; height: 13%; background: repeating-linear-gradient(0deg, #00ff66 0 5px, #00120a 5px 11px); opacity: .7; }
+  .err-gpu-blk.g6 { left: 0; top: 76%; width: 40%; height: 7%; background: repeating-linear-gradient(90deg, #ff00dc 0 8px, #000 8px 14px); opacity: .75; }
+  .err-gpu-text { position: absolute; left: clamp(14px, 5vw, 36px); right: 14px; bottom: clamp(18px, 8vh, 56px); color: #fff; }
+  .err-gpu-code { font-size: clamp(1.15rem, 6vw, 1.9rem); font-weight: 800; letter-spacing: .02em; text-shadow: 3px 0 #ff00dc, -3px 0 #00ff80; }
+  .err-gpu-sub { margin-top: 6px; font-size: clamp(.68rem, 3vw, .85rem); color: #b7ffcf; text-shadow: 2px 0 #ff00dc; }
+
+  /* CRACK 7) iOS panic log */
+  .err-ios-panic { background: #000; color: #dedede; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; padding: clamp(10px, 3.5vw, 22px); font-size: clamp(.5rem, 2.25vw, .72rem); line-height: 1.45; white-space: pre-wrap; word-break: break-all; display: flex; flex-direction: column; justify-content: center; }
+
+  /* CRACK 8) PostgreSQL FATAL -> HTTP 504 Gateway Timeout */
+  .err-pg { background: #0b1018; color: #d7dee6; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; padding: clamp(14px, 5vw, 34px); font-size: clamp(.68rem, 3vw, .9rem); line-height: 1.65; white-space: pre-wrap; display: flex; flex-direction: column; justify-content: center; }
+  .err-pg-fatal { color: #ff5c6b; font-weight: 700; }
+  .err-504 { background: #0b1018; color: #d7dee6; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; padding: clamp(14px, 5vw, 34px); display: flex; flex-direction: column; justify-content: center; }
+
+  /* ONE_OFF / BROKEN) LCD panel failure — real colour-bar test pattern runaway + RGB subsampling */
+  .err-lcd { background: #000; }
+  .err-lcd-bars { position: absolute; inset: 0; background: linear-gradient(90deg, #bfbfbf 0 14.28%, #bfbf00 14.28% 28.57%, #00bfbf 28.57% 42.85%, #00bf00 42.85% 57.14%, #bf00bf 57.14% 71.42%, #bf0000 71.42% 85.71%, #0000bf 85.71% 100%); }
+  .err-lcd-rgb { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 0, 0, .38) 0 2px, transparent 2px 4px, rgba(0, 255, 0, .38) 4px 6px, transparent 6px 8px, rgba(0, 0, 255, .38) 8px 10px, transparent 10px 12px); mix-blend-mode: screen; }
+  .err-lcd-tear { position: absolute; left: 0; right: 0; top: 8%; height: 14%; background: repeating-linear-gradient(90deg, #fff 0 12px, #000 12px 24px); mix-blend-mode: difference; opacity: .9; animation: lcdTear 1.1s steps(3) infinite; }
+  @keyframes lcdTear { 0% { top: 8%; } 33% { top: 47%; } 66% { top: 73%; } 100% { top: 22%; } }
+  .err-lcd-invert { position: absolute; left: 0; right: 0; top: 30%; height: 9%; background: #fff; mix-blend-mode: difference; animation: lcdInv .5s steps(2) infinite; }
+  @keyframes lcdInv { 0% { top: 30%; } 50% { top: 66%; } 100% { top: 12%; } }
+
+  /* ONE_OFF) STOP: 0x00000001 — ERROR_INVALID_FUNCTION */
+  .err-stop1 { background: #000; color: #f2f2f2; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; padding: clamp(18px, 7vw, 48px); display: flex; flex-direction: column; justify-content: center; }
+  .err-stop-big { font-size: clamp(1.3rem, 6.6vw, 2.1rem); font-weight: 800; letter-spacing: .02em; }
+  .err-stop-sub { margin-top: 10px; font-size: clamp(.8rem, 3.4vw, 1rem); color: #b9c2cc; letter-spacing: .1em; }
+  .err-stop-addr { margin-top: 18px; font-size: clamp(.6rem, 2.6vw, .78rem); color: #7f8a96; line-height: 1.6; white-space: pre-line; }
 
   /* --- result card --- */
   .draw-result {
@@ -423,40 +553,53 @@
   .draw-result.tier-normal .result-title { color: #eaf6ff; font-size: clamp(1.2rem, 5.2vw, 1.6rem); }
   .draw-result.tier-normal .result-tier { color: var(--cyan); }
 
-  .draw-result.tier-hot { border-color: var(--t-line); background: rgba(16, 8, 2, .92); box-shadow: 0 0 44px var(--t-glow); }
-  .draw-result.tier-hot .result-tier { color: var(--t-main); }
-  .draw-result.tier-hot .result-distance { color: var(--t-main); font-size: clamp(1.65rem, 7.8vw, 2.5rem); font-weight: 800; text-shadow: 0 0 22px var(--t-glow); }
-  .draw-result.tier-hot .result-title { color: #fff3e0; font-size: clamp(1.1rem, 4.8vw, 1.45rem); }
+  /* --- result: sharp, inorganic error-log style (HOT / CRACK / ONE_OFF / NERF_HIT) --- */
+  .result-accent { height: 2px; width: 100%; margin: 2px 0 14px; border-radius: 1px; background: var(--t-main, #9aa5b1); }
+  .result-accent.acc-hot { background: var(--t-main, #9aa5b1); }
+  .result-accent.acc-crack { background: #e02a3a; }
+  .result-accent.acc-oneoff { background: linear-gradient(90deg, #ff2d55, #ff9500, #ffd60a, #34c759, #00c7ff, #5e5ce6, #bf5af2); }
+  .result-accent.acc-nerf { background: #ffd76a; }
+  .result-offset { margin-top: 2px; font-size: .72rem; letter-spacing: .22em; color: #8792a0; font-variant-numeric: tabular-nums; }
+  .result-remain { margin-top: 4px; font-size: clamp(1.75rem, 8.6vw, 2.6rem); font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: 0; font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .result-remain .remain-label { font-size: .46em; font-weight: 600; color: #8b97a4; letter-spacing: .08em; margin: 0 .18em; }
+  .result-remain .remain-num { font-size: 1em; font-weight: 800; color: #fff; }
 
-  .draw-result.tier-crack { border-color: var(--t-line); background: rgba(14, 0, 4, .9); box-shadow: 0 0 60px var(--t-glow), inset 0 0 30px rgba(255, 0, 30, .25); }
-  .draw-result.tier-crack .result-tier { color: var(--t-main); }
-  .draw-result.tier-crack .result-distance { color: #fff; font-size: clamp(1.9rem, 8.8vw, 2.9rem); font-weight: 800; text-shadow: 0 0 22px var(--t-main), 0 0 46px var(--t-main); animation: reachPulse .5s ease-in-out infinite; }
-  .draw-result.tier-crack .result-title { color: #ffe3e6; font-size: clamp(1.1rem, 4.8vw, 1.45rem); }
-  .draw-result.tier-crack .result-sub { color: #ffc4ca; }
-  .draw-result.tier-crack .result-code { color: #ffd0d5; }
-
-  .draw-result.tier-oneoff { border: 2px solid #fff; background: rgba(8, 2, 16, .92); box-shadow: 0 0 70px rgba(255, 255, 255, .45), 0 0 120px rgba(170, 80, 255, .5); }
-  .draw-result.tier-oneoff .result-tier { color: #fff; }
-  .draw-result.tier-oneoff .result-distance {
-    font-size: clamp(1.75rem, 8.2vw, 2.8rem); font-weight: 900; letter-spacing: .02em;
-    background: linear-gradient(90deg, #ff2d55, #ff9500, #ffd60a, #34c759, #00c7ff, #bf5af2, #ff2d55);
-    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: rainbowSlide 1.1s linear infinite; filter: drop-shadow(0 0 10px rgba(255, 255, 255, .55));
+  .draw-result.tier-hot, .draw-result.tier-crack, .draw-result.tier-oneoff, .draw-result.tier-nerfhit {
+    text-align: left; border-radius: 4px; padding: 16px 16px 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, .7);
+    animation: resultIn .22s cubic-bezier(.2, .9, .25, 1) both;
   }
-  .draw-result.tier-oneoff .result-title { color: #fff; font-size: clamp(1.1rem, 4.8vw, 1.5rem); }
-  .draw-result.tier-oneoff .result-sub { color: #e8d9ff; }
-
-  .draw-result.tier-nerfhit { border: 2px solid var(--gold); background: rgba(14, 9, 2, .92); box-shadow: 0 0 70px rgba(255, 215, 106, .5), 0 0 120px rgba(255, 160, 40, .35); }
-  .draw-result.tier-nerfhit .result-tier { color: var(--gold); }
-  .draw-result.tier-nerfhit .result-distance {
-    font-size: clamp(1.65rem, 7.6vw, 2.5rem); font-weight: 900;
-    background: linear-gradient(90deg, #ff2d55, #ff9500, #ffd60a, #34c759, #00c7ff, #bf5af2, #ff2d55);
-    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: rainbowSlide 1.1s linear infinite; filter: drop-shadow(0 0 10px rgba(255, 215, 106, .6));
+  .draw-result.tier-hot .result-tier, .draw-result.tier-crack .result-tier, .draw-result.tier-oneoff .result-tier, .draw-result.tier-nerfhit .result-tier { font-size: .6rem; letter-spacing: .24em; }
+  .draw-result.tier-hot .result-title, .draw-result.tier-crack .result-title, .draw-result.tier-oneoff .result-title, .draw-result.tier-nerfhit .result-title { margin-top: 10px; font-weight: 700; letter-spacing: .01em; line-height: 1.25; }
+  .draw-result.tier-hot .result-sub, .draw-result.tier-crack .result-sub, .draw-result.tier-oneoff .result-sub, .draw-result.tier-nerfhit .result-sub { margin-top: 6px; font-size: .78rem; letter-spacing: .01em; }
+  .draw-result.tier-hot .result-code, .draw-result.tier-crack .result-code, .draw-result.tier-oneoff .result-code, .draw-result.tier-nerfhit .result-code {
+    margin-top: 16px; padding-top: 10px; border-top: 1px solid #1c232b; font-size: .72rem; letter-spacing: .14em; color: #6f7b88; font-weight: 600;
   }
-  .draw-result.tier-nerfhit .result-title { color: var(--gold); font-size: clamp(1.35rem, 5.8vw, 1.9rem); text-shadow: 0 0 20px rgba(255, 215, 106, .5); }
-  .draw-result.tier-nerfhit .result-sub { color: #ffeec2; font-size: .9rem; }
-  .draw-result.tier-nerfhit .result-code { color: var(--gold); }
+  .draw-result.tier-hot .result-stats, .draw-result.tier-crack .result-stats, .draw-result.tier-oneoff .result-stats, .draw-result.tier-nerfhit .result-stats { margin-top: 3px; font-size: .68rem; color: #55606c; }
+  .draw-result.tier-hot .btn-close, .draw-result.tier-crack .btn-close, .draw-result.tier-oneoff .btn-close, .draw-result.tier-nerfhit .btn-close {
+    margin-top: 14px; border-radius: 4px; border: 1px solid #39424d; background: transparent; color: #d5dce3; font-weight: 600; letter-spacing: .08em; font-size: .82rem; padding: 12px;
+  }
+
+  .draw-result.tier-hot { border: 1px solid #2a323c; background: #0b0e12; }
+  .draw-result.tier-hot .result-tier { color: #6f7b88; }
+  .draw-result.tier-hot .result-title { color: #f1f4f7; font-size: clamp(1.2rem, 5.4vw, 1.7rem); font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  .draw-result.tier-hot .result-sub { color: #8b97a4; }
+
+  .draw-result.tier-crack { border: 1px solid #3a1f23; background: #0a0708; }
+  .draw-result.tier-crack .result-tier { color: #8a6a6f; }
+  .draw-result.tier-crack .result-title { color: #f6f1f1; font-size: clamp(1.28rem, 5.9vw, 1.85rem); font-weight: 800; letter-spacing: .02em; }
+  .draw-result.tier-crack .result-sub { color: #a3858a; }
+  .draw-result.tier-crack .result-code { border-top-color: #2a171a; color: #8a6a6f; }
+
+  .draw-result.tier-oneoff { border: 1px solid #2c2f36; background: #08090b; }
+  .draw-result.tier-oneoff .result-tier { color: #7f8a96; }
+  .draw-result.tier-oneoff .result-title { color: #fff; font-size: clamp(1.3rem, 6vw, 1.9rem); font-weight: 800; letter-spacing: .02em; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  .draw-result.tier-oneoff .result-sub { color: #9aa5b1; letter-spacing: .12em; }
+
+  .draw-result.tier-nerfhit { border: 1px solid #4a3d1e; background: #0b0904; }
+  .draw-result.tier-nerfhit .result-tier { color: #b99a4e; }
+  .draw-result.tier-nerfhit .result-title { color: #ffe6a8; font-size: clamp(1.25rem, 5.6vw, 1.8rem); font-weight: 800; }
+  .draw-result.tier-nerfhit .result-sub { color: #cbb98c; font-size: .84rem; }
+  .draw-result.tier-nerfhit .result-code { border-top-color: #2a2212; color: #b99a4e; }
 
   #fx-noise {
     position: fixed; inset: 0; z-index: 2400; pointer-events: none;
@@ -850,6 +993,249 @@
       </svg>
     </div>
 
+    <!-- 実在エラー画面レイヤー（HOT: 実在のWeb/OSエラー 10 / CRACK: 致命的クラッシュ 8 / ONE_OFF・BROKEN: 液晶故障・STOP） -->
+    <div id="err-screen" class="err-screen hidden" aria-hidden="true" data-err="">
+
+      <!-- HOT 1: HTTP 404 Not Found（nginx デフォルト 404） -->
+      <div id="err-hot-404" class="err-page err-nginx404 hidden" aria-hidden="true">
+        <h1>404 Not Found</h1>
+        <hr>
+        <div class="err-nginx-ver">nginx/1.25.3</div>
+      </div>
+
+      <!-- HOT 2: HTTP 500 Internal Server Error（Apache デフォルト 500） -->
+      <div id="err-hot-500" class="err-page err-apache500 hidden" aria-hidden="true">
+        <h1>Internal Server Error</h1>
+        <p>The server encountered an internal error or misconfiguration and was unable to complete your request.</p>
+        <p>Please contact the server administrator at webmaster@katu-hati.github.io to inform them of the time this error occurred, and the actions you performed just before this error.</p>
+        <p>More information about this error may be available in the server error log.</p>
+        <address>Apache/2.4.58 (Ubuntu) Server at katu-hati.github.io Port 443</address>
+      </div>
+
+      <!-- HOT 3: HTTP 502 Bad Gateway -->
+      <div id="err-hot-502" class="err-page err-502 hidden" aria-hidden="true">
+        <div class="err-code-big">502 Bad Gateway</div>
+        <div class="err-code-line">The upstream server returned an invalid response.
+nginx/1.25.3 — upstream: 10.0.3.14:8080</div>
+      </div>
+
+      <!-- HOT 4: HTTP 503 Service Unavailable -->
+      <div id="err-hot-503" class="err-page err-503 hidden" aria-hidden="true">
+        <div class="err-503-num">503</div>
+        <h1>Service Unavailable</h1>
+        <p>The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later.</p>
+        <div class="err-503-foot">Apache/2.4.58 (Ubuntu)</div>
+      </div>
+
+      <!-- HOT 5: HTTP 429 Too Many Requests -->
+      <div id="err-hot-429" class="err-page err-429 hidden" aria-hidden="true">
+        <div class="err-code-big">429 Too Many Requests</div>
+        <div class="err-code-line">Retry-After: 60
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 0
+X-RateLimit-Reset: 1798646400</div>
+      </div>
+
+      <!-- HOT 6: ERR_CONNECTION_TIMED_OUT（Chrome 風タイムアウト） -->
+      <div id="err-hot-timeout" class="err-page err-chrome hidden" aria-hidden="true">
+        <svg class="err-chrome-icon" viewBox="0 0 72 72" aria-hidden="true">
+          <path d="M15 7h29l13 13v41a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z" fill="#c7c8cc"/>
+          <path d="M44 7l13 13H48a4 4 0 0 1-4-4z" fill="#a4a6ab"/>
+          <circle cx="27" cy="34" r="3.2" fill="#5f6368"/>
+          <circle cx="45" cy="34" r="3.2" fill="#5f6368"/>
+          <path d="M27 51 Q36 41 45 51" fill="none" stroke="#5f6368" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h1>このサイトにアクセスできません</h1>
+        <p class="err-chrome-body">katu-hati.github.io からの応答に時間がかかりすぎています。</p>
+        <div class="err-chrome-try"><b>次をお試しください:</b><br>接続を確認する<br>プロキシとファイアウォールを確認する</div>
+        <div class="err-chrome-code">ERR_CONNECTION_TIMED_OUT</div>
+      </div>
+
+      <!-- HOT 7: ERR_SSL_PROTOCOL_ERROR（Chrome 風 SSL エラー） -->
+      <div id="err-hot-ssl" class="err-page err-chrome hidden" aria-hidden="true">
+        <svg class="err-chrome-icon" viewBox="0 0 72 72" aria-hidden="true">
+          <path d="M15 7h29l13 13v41a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z" fill="#c7c8cc"/>
+          <path d="M44 7l13 13H48a4 4 0 0 1-4-4z" fill="#a4a6ab"/>
+          <circle cx="27" cy="34" r="3.2" fill="#5f6368"/>
+          <circle cx="45" cy="34" r="3.2" fill="#5f6368"/>
+          <path d="M27 51 Q36 41 45 51" fill="none" stroke="#5f6368" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h1>このサイトに安全に接続できません</h1>
+        <p class="err-chrome-body">katu-hati.github.io から無効な応答が送信されました。</p>
+        <div class="err-chrome-try"><b>次をお試しください:</b><br>ネットワーク診断を実行する<br>接続を確認する</div>
+        <div class="err-chrome-code">ERR_SSL_PROTOCOL_ERROR</div>
+      </div>
+
+      <!-- HOT 8: DNS_PROBE_FINISHED_NXDOMAIN（Chrome 風 DNS エラー） -->
+      <div id="err-hot-dns" class="err-page err-chrome hidden" aria-hidden="true">
+        <svg class="err-chrome-icon" viewBox="0 0 72 72" aria-hidden="true">
+          <path d="M15 7h29l13 13v41a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z" fill="#c7c8cc"/>
+          <path d="M44 7l13 13H48a4 4 0 0 1-4-4z" fill="#a4a6ab"/>
+          <circle cx="27" cy="34" r="3.2" fill="#5f6368"/>
+          <circle cx="45" cy="34" r="3.2" fill="#5f6368"/>
+          <path d="M27 51 Q36 41 45 51" fill="none" stroke="#5f6368" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h1>このサイトにアクセスできません</h1>
+        <p class="err-chrome-body">katu-hati.github.io のサーバ IP アドレスが見つかりませんでした。</p>
+        <div class="err-chrome-try"><b>次をお試しください:</b><br>接続を確認する<br>DNS 設定を確認する</div>
+        <div class="err-chrome-code">DNS_PROBE_FINISHED_NXDOMAIN</div>
+      </div>
+
+      <!-- HOT 9: 応答していません (Not Responding)（Windows 風フリーズダイアログ＋白い霞） -->
+      <div id="err-hot-notresponding" class="err-page err-win-frozen hidden" aria-hidden="true">
+        <div class="err-win-dialog">
+          <div class="err-win-titlebar"><span>k777-break — Google Chrome</span><span aria-hidden="true">✕</span></div>
+          <div class="err-win-body">
+            <div class="err-win-spinner" aria-hidden="true"></div>
+            <div>
+              <div class="err-win-msg">応答していません (Not Responding)</div>
+              <div class="err-win-sub">このページは応答していません。プログラムを終了するか、待機してください。</div>
+            </div>
+          </div>
+          <div class="err-win-buttons">
+            <span class="err-win-btn">プログラムの終了</span>
+            <span class="err-win-btn">待機</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOT 10: Safariはこのページを開けません（iOS Safari 風） -->
+      <div id="err-hot-safari" class="err-page err-safari hidden" aria-hidden="true">
+        <div class="err-safari-box">
+          <div class="err-safari-title">Safariはこのページを開けません</div>
+          <div class="err-safari-sub">サーバが応答していないか、ページが見つかりませんでした。</div>
+          <span class="err-safari-btn">再読み込み</span>
+        </div>
+      </div>
+
+      <!-- CRACK 1: Windows BSOD — CRITICAL_PROCESS_DIED -->
+      <div id="err-crash-bsod-critical" class="err-page err-bsod hidden" aria-hidden="true">
+        <div class="err-bsod-face">:(</div>
+        <div class="err-bsod-main">お使いの PC で問題が発生したため、再起動する必要があります。再起動する前に、一部の情報を収集しています。</div>
+        <div id="err-bsod-pct" class="err-bsod-pct">0% 完了</div>
+        <div class="err-bsod-small">この問題の詳細と、考えられる解決策については、次の URL にアクセスしてください:<br>https://www.windows.com/stopcode</div>
+        <div class="err-bsod-stop">停止コード: CRITICAL_PROCESS_DIED</div>
+      </div>
+
+      <!-- CRACK 2: Windows BSOD — KERNEL_DATA_INPAGE_ERROR -->
+      <div id="err-crash-bsod-inpage" class="err-page err-bsod hidden" aria-hidden="true">
+        <div class="err-bsod-face">:(</div>
+        <div class="err-bsod-main">お使いの PC で問題が発生したため、再起動する必要があります。再起動する前に、一部の情報を収集しています。</div>
+        <div id="err-bsod2-pct" class="err-bsod-pct">0% 完了</div>
+        <div class="err-bsod-small">物理メモリのダンプを作成しています... 0 / 16,384 MB</div>
+        <div class="err-bsod-stop">停止コード: KERNEL_DATA_INPAGE_ERROR</div>
+      </div>
+
+      <!-- CRACK 3: macOS カーネルパニック（多言語の再起動メッセージ） -->
+      <div id="err-crash-macos" class="err-page err-macos-panic hidden" aria-hidden="true">
+        <div class="err-mac-line">問題が起きたため、コンピュータを再起動しました。</div>
+        <div class="err-mac-line">Your computer restarted because of a problem. Press a key or wait a few seconds to continue starting up.</div>
+        <div class="err-mac-line">Ein Problem ist aufgetreten. Der Computer wurde neu gestartet. Drücken Sie eine Taste oder warten Sie einige Sekunden, um den Startvorgang fortzusetzen.</div>
+        <div class="err-mac-line">Un problème est survenu. L’ordinateur a redémarré. Appuyez sur une touche ou patientez quelques secondes pour poursuivre le démarrage.</div>
+        <div class="err-mac-line">Se ha producido un problema. El ordenador se ha reiniciado. Pulse una tecla o espere unos segundos para continuar con el inicio.</div>
+        <div class="err-mac-line">因為發生問題，所以電腦已重新開機。請按一下按鍵或等待幾秒鐘，以繼續啟動。</div>
+      </div>
+
+      <!-- CRACK 4: Linux Kernel Panic - not syncing（Call Trace が高速で流れる） -->
+      <div id="err-crash-linux" class="err-page err-linux-panic hidden" aria-hidden="true">
+        <div id="err-linux-l1" class="err-ln hidden">[    0.000000] BUG: unable to handle page fault for address: ffff9a7c3b21d008</div>
+        <div id="err-linux-l2" class="err-ln hidden">[    0.000000] #PF: supervisor read access in kernel mode</div>
+        <div id="err-linux-l3" class="err-ln hidden">[    0.000000] #PF: error_code(0x0000) - not-present page</div>
+        <div id="err-linux-l4" class="err-ln hidden">[    0.000000] PGD 0 P4D 0</div>
+        <div id="err-linux-l5" class="err-ln hidden">[    0.000000] Oops: 0000 [#1] PREEMPT SMP PTI</div>
+        <div id="err-linux-l6" class="err-ln hidden">[    0.000000] CPU: 0 PID: 1 Comm: kworker/0:0 Not tainted 6.6.6-200.fc39.x86_64 #1</div>
+        <div id="err-linux-l7" class="err-ln hidden">[    0.000000] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014</div>
+        <div id="err-linux-l8" class="err-ln hidden">[    0.000000] RIP: 0010:k777_pull+0x1a/0x40 [k777]</div>
+        <div id="err-linux-l9" class="err-ln hidden">[    0.000000] Code: 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec 08 e8 3a ff ff ff &lt;0f&gt; 0b</div>
+        <div id="err-linux-l10" class="err-ln hidden">[    0.000000] RSP: 0018:ffffa41c002f7d18 EFLAGS: 00010246</div>
+        <div id="err-linux-l11" class="err-ln hidden">[    0.000000] Call Trace:</div>
+        <div id="err-linux-l12" class="err-ln hidden">[    0.000000]  &lt;TASK&gt;</div>
+        <div id="err-linux-l13" class="err-ln hidden">[    0.000000]  dump_stack_lvl+0x47/0x60</div>
+        <div id="err-linux-l14" class="err-ln hidden">[    0.000000]  panic+0x117/0x2e0</div>
+        <div id="err-linux-l15" class="err-ln hidden">[    0.000000]  oops_end+0x9e/0xaa</div>
+        <div id="err-linux-l16" class="err-ln hidden">[    0.000000]  die+0x3c/0x80</div>
+        <div id="err-linux-l17" class="err-ln hidden">[    0.000000]  exc_invalid_op+0x12/0xc0</div>
+        <div id="err-linux-l18" class="err-ln hidden">[    0.000000]  asm_exc_invalid_op+0x12/0x20</div>
+        <div id="err-linux-l19" class="err-ln hidden">[    0.000000]  &lt;/TASK&gt;</div>
+        <div id="err-linux-l20" class="err-ln err-ln-green hidden">[    0.000000] Kernel panic - not syncing: Fatal exception</div>
+      </div>
+
+      <!-- CRACK 5: BIOS / UEFI — No Bootable Device -->
+      <div id="err-crash-bios" class="err-page err-bios hidden" aria-hidden="true">
+        <div class="err-bios-dim">Checking Media Presence......</div>
+        <div class="err-bios-dim">Media Present......</div>
+        <div class="err-bios-dim">Start PXE over IPv6 on MAC: 00-15-5D-01-4A-7C</div>
+        <div class="err-bios-big">No Bootable Device</div>
+        <div>Reboot and Select proper Boot device</div>
+        <div>or Insert Boot Media in selected Boot device and press a key</div>
+        <div><span class="err-bios-cursor" aria-hidden="true"></span></div>
+      </div>
+
+      <!-- CRACK 6: GPU ドライバクラッシュ（VIDEO_TDR_FAILURE） — VRAM 破損風ブロックノイズ -->
+      <div id="err-crash-gpu" class="err-page err-gpu hidden" aria-hidden="true">
+        <div class="err-gpu-bars" aria-hidden="true"></div>
+        <div class="err-gpu-blk g1" aria-hidden="true"></div>
+        <div class="err-gpu-blk g2" aria-hidden="true"></div>
+        <div class="err-gpu-blk g3" aria-hidden="true"></div>
+        <div class="err-gpu-blk g4" aria-hidden="true"></div>
+        <div class="err-gpu-blk g5" aria-hidden="true"></div>
+        <div class="err-gpu-blk g6" aria-hidden="true"></div>
+        <div class="err-gpu-text">
+          <div class="err-gpu-code">VIDEO_TDR_FAILURE</div>
+          <div class="err-gpu-sub">nvlddmkm.sys — GPU ドライバが応答を停止しました</div>
+        </div>
+      </div>
+
+      <!-- CRACK 7: iOS リカバリ / パニックログ -->
+      <div id="err-crash-ios" class="err-page err-ios-panic hidden" aria-hidden="true">
+        <div>panic(cpu 0 caller 0xfffffff0273a7b6c): userspace watchdog timeout: no successful checkins from com.apple.kernelmanagerd in 180 seconds</div>
+        <div>service: com.apple.logd, total successful checkins since load (360 seconds ago): 19, last successful checkin: 170 seconds ago</div>
+        <div>service: com.apple.kernelmanagerd, total successful checkins since load (360 seconds ago): 0, last successful checkin: 180 seconds ago</div>
+        <div>Debugger message: panic</div>
+        <div>Memory ID: 0x6</div>
+        <div>OS release type: User</div>
+        <div>OS version: 21A360</div>
+        <div>Kernel version: Darwin Kernel Version 22.0.0: Tue Sep 6 21:15:44 PDT 2022; root:xnu-8792.2.11~1/RELEASE_ARM64_T8110</div>
+        <div>Kernel UUID: 4E3C2C0E-6B4D-3F7A-9C66-1C2E4B5A7F41</div>
+        <div>iBoot version: iBoot-8419.2.14</div>
+        <div>secure boot?: YES</div>
+        <div>Paniclog version: 14</div>
+      </div>
+
+      <!-- CRACK 8: PostgreSQL FATAL: terminating connection → HTTP 504 Gateway Timeout -->
+      <div id="err-crash-pg" class="err-page err-pg hidden" aria-hidden="true">
+        <div id="err-pg-l1" class="err-pg-fatal hidden">FATAL:  terminating connection due to administrator command</div>
+        <div id="err-pg-l2" class="err-ln hidden">server closed the connection unexpectedly</div>
+        <div id="err-pg-l3" class="err-ln hidden">	This probably means the server terminated abnormally</div>
+        <div id="err-pg-l4" class="err-ln hidden">	before or while processing the request.</div>
+        <div id="err-pg-l5" class="err-ln hidden">SSL connection has been closed unexpectedly</div>
+      </div>
+      <div id="err-crash-504" class="err-page err-504 hidden" aria-hidden="true">
+        <div class="err-code-big">504 Gateway Timeout</div>
+        <div class="err-code-line">HTTP/1.1 504 Gateway Timeout
+Server: nginx
+Content-Type: text/html
+
+upstream timed out (110: Connection timed out) while reading response header from upstream</div>
+      </div>
+
+      <!-- ONE_OFF / BROKEN: 液晶パネル故障 — カラーバー・テストパターン暴走＋RGB 信号崩れ -->
+      <div id="err-lcd" class="err-page err-lcd hidden" aria-hidden="true">
+        <div class="err-lcd-bars" aria-hidden="true"></div>
+        <div class="err-lcd-rgb" aria-hidden="true"></div>
+        <div class="err-lcd-tear" aria-hidden="true"></div>
+        <div class="err-lcd-invert" aria-hidden="true"></div>
+      </div>
+
+      <!-- ONE_OFF: STOP: 0x00000001 — ERROR_INVALID_FUNCTION -->
+      <div id="err-stop-1" class="err-page err-stop1 hidden" aria-hidden="true">
+        <div class="err-stop-big">STOP: 0x00000001</div>
+        <div class="err-stop-sub">ERROR_INVALID_FUNCTION</div>
+        <div class="err-stop-addr">STOP: 0x00000001 (0x0000000000000007, 0xFFFFF8013A2B4C10, 0x0000000000000000)
+ERROR_INVALID_FUNCTION (0x00000001)</div>
+      </div>
+    </div>
+
     <div id="draw-inner" class="draw-inner">
       <div class="draw-head">
         <span id="draw-tag" class="draw-tag"></span>
@@ -862,10 +1248,13 @@
         <div id="draw-substatus" class="draw-substatus"></div>
       </div>
       <div id="draw-result" class="draw-result hidden">
+        <div id="draw-result-accent" class="result-accent hidden" aria-hidden="true"></div>
         <div id="draw-result-tier" class="result-tier"></div>
-        <div id="draw-result-distance" class="result-distance"></div>
         <div id="draw-result-title" class="result-title"></div>
         <div id="draw-result-sub" class="result-sub"></div>
+        <div id="draw-result-offset" class="result-offset hidden"></div>
+        <div id="draw-result-remain" class="result-remain hidden"></div>
+        <div id="draw-result-distance" class="result-distance"></div>
         <div id="draw-result-code" class="result-code"></div>
         <div id="draw-result-stats" class="result-stats"></div>
         <button id="draw-close" class="btn-close" type="button">タップで閉じる</button>
@@ -938,7 +1327,7 @@
     var TIER_COUNTS = { NORMAL: 10, HOT: 10, CRACK: 8, ONE_OFF: 1, BROKEN: 1, NERF_HIT: 1 };
     var TIER_CLASS = { NORMAL: 'tier-normal', HOT: 'tier-hot', CRACK: 'tier-crack', ONE_OFF: 'tier-oneoff', BROKEN: 'tier-broken', NERF_HIT: 'tier-nerfhit' };
     var ALL_TIERS = ['NORMAL', 'HOT', 'CRACK', 'ONE_OFF', 'BROKEN', 'NERF_HIT'];
-    var FX_CLASSES = ['fx-color', 'fx-noise', 'fx-crack', 'fx-rainbow', 'fx-super', 'fx-shake-sm', 'fx-shake-lg', 'fx-rgb', 'fx-flicker', 'fx-scan', 'fx-shift', 'fx-wave', 'fx-pulse', 'fx-embers', 'fx-zoom', 'fx-freeze', 'fx-blackout'];
+    var FX_CLASSES = ['fx-color', 'fx-noise', 'fx-crack', 'fx-rainbow', 'fx-super', 'fx-shake-sm', 'fx-shake-lg', 'fx-rgb', 'fx-flicker', 'fx-scan', 'fx-shift', 'fx-wave', 'fx-pulse', 'fx-embers', 'fx-zoom', 'fx-freeze', 'fx-blackout', 'fx-errflick', 'fx-errjitter', 'fx-errtear', 'fx-errscan'];
 
     // ============================================================
     //  DOM
@@ -984,6 +1373,7 @@
       drawBg: $('draw-bg'),
       drawPrism: $('draw-prism'),
       fxCrack: $('fx-crack'),
+      errScreen: $('err-screen'),
       drawTag: $('draw-tag'),
       drawProgressFill: $('draw-progress-fill'),
       drawProgressText: $('draw-progress-text'),
@@ -991,7 +1381,10 @@
       drawStatus: $('draw-status'),
       drawSubstatus: $('draw-substatus'),
       drawResult: $('draw-result'),
+      drawResultAccent: $('draw-result-accent'),
       drawResultTier: $('draw-result-tier'),
+      drawResultOffset: $('draw-result-offset'),
+      drawResultRemain: $('draw-result-remain'),
       drawResultDistance: $('draw-result-distance'),
       drawResultTitle: $('draw-result-title'),
       drawResultSub: $('draw-result-sub'),
@@ -1222,90 +1615,86 @@
       playTone(base * 1.25, 0.16, { type: 'triangle', vol: 0.05, delay: 0.09 });
     }
 
-    function sfxHotStart(id, i) {
-      if (id === 'amber' || id === 'yellow') {
-        playTone(740, 0.08, { type: 'square', vol: 0.05 });
-        playTone(880, 0.08, { type: 'square', vol: 0.055, delay: 0.1 });
-        playTone(988, 0.1, { type: 'square', vol: 0.06, delay: 0.2 });
-      } else if (id === 'sunset' || id === 'gold') {
-        playTone(392, 0.35, { to: 784, type: 'sawtooth', vol: 0.045 });
-      } else if (id === 'crimson' || id === 'blaze') {
-        playTone(180, 0.45, { to: 90, type: 'sawtooth', vol: 0.07 });
-        playNoiseSound(0.3, 0.05, 900, 300);
-      } else if (id === 'magma' || id === 'ember') {
-        playTone(98, 0.5, { to: 70, type: 'sine', vol: 0.09 });
-        playNoiseSound(0.35, 0.05, 500, 180);
-      } else if (id === 'neon') {
-        playTone(1000, 0.1, { type: 'square', vol: 0.045 });
-        playTone(1250, 0.12, { type: 'square', vol: 0.045, delay: 0.1 });
+    function sfxHotStart(id) {
+      // 実在のエラー画面に合わせた控えめなOS/ブラウザ警告音
+      if (id === 'notresponding') {
+        playTone(784, 0.16, { type: 'sine', vol: 0.07 });
+        playTone(784, 0.16, { type: 'sine', vol: 0.07, delay: 0.22 });
+        playTone(784, 0.16, { type: 'sine', vol: 0.07, delay: 0.44 });
+      } else if (id === '404' || id === '500' || id === '502' || id === '503') {
+        playTone(440, 0.1, { type: 'triangle', vol: 0.05 });
+        playTone(330, 0.16, { type: 'triangle', vol: 0.05, delay: 0.09 });
+      } else if (id === '429') {
+        playTone(660, 0.07, { type: 'square', vol: 0.03 });
+        playTone(660, 0.07, { type: 'square', vol: 0.03, delay: 0.14 });
+      } else if (id === 'timeout' || id === 'ssl' || id === 'dns') {
+        playTone(196, 0.18, { to: 130, type: 'sine', vol: 0.06 });
+      } else if (id === 'safari') {
+        playTone(520, 0.09, { type: 'sine', vol: 0.05 });
       } else {
-        playTone(523.25, 0.1, { type: 'triangle', vol: 0.05 });
-        playTone(659.25, 0.1, { type: 'triangle', vol: 0.05, delay: 0.12 });
-        playTone(783.99, 0.12, { type: 'triangle', vol: 0.055, delay: 0.24 });
+        playTone(440, 0.1, { type: 'triangle', vol: 0.05 });
       }
     }
-    function sfxHotHit(i) {
-      playTone(659.25, 0.12, { type: 'square', vol: 0.05 });
-      playTone(880, 0.16, { type: 'square', vol: 0.055, delay: 0.08 });
-      playNoiseSound(0.2, 0.04, 1600, 500);
+    function sfxHotHit() {
+      // 画面復帰の短いブリップ
+      playTone(720, 0.05, { type: 'triangle', vol: 0.04 });
+      playTone(960, 0.07, { type: 'triangle', vol: 0.04, delay: 0.05 });
     }
 
     function sfxCrackStart(id) {
       var k;
-      if (id === 'flash') {
-        playTone(1800, 0.06, { type: 'square', vol: 0.06 });
-        playTone(2400, 0.05, { type: 'square', vol: 0.05, delay: 0.05 });
-        playNoiseSound(0.5, 0.1, 3200, 400);
-      } else if (id === 'heartbeat') {
-        for (k = 0; k < 3; k++) {
-          playTone(70, 0.16, { to: 40, type: 'sine', vol: 0.16, delay: k * 0.42 });
-          playTone(60, 0.14, { to: 36, type: 'sine', vol: 0.12, delay: k * 0.42 + 0.2 });
-        }
-      } else if (id === 'crimson') {
-        for (k = 0; k < 5; k++) playTone(k % 2 ? 1046 : 784, 0.09, { type: 'square', vol: 0.055, delay: k * 0.14 });
-        playNoiseSound(0.8, 0.07, 1400, 200);
-      } else if (id === 'magenta') {
-        playTone(140, 0.6, { to: 620, type: 'sawtooth', vol: 0.07 });
-        playTone(210, 0.6, { to: 930, type: 'square', vol: 0.04, delay: 0.05 });
-      } else if (id === 'blackout') {
-        playTone(220, 0.3, { to: 30, type: 'sine', vol: 0.12 });
-      } else if (id === 'siren') {
-        for (k = 0; k < 6; k++) playTone(k % 2 ? 620 : 880, 0.16, { to: k % 2 ? 500 : 940, type: 'square', vol: 0.055, delay: k * 0.18 });
-      } else if (id === 'overheat') {
-        playTone(300, 1.2, { to: 2400, type: 'sawtooth', vol: 0.05 });
-        playNoiseSound(1.0, 0.06, 300, 2600);
-      } else if (id === 'impact') {
-        playTone(110, 0.9, { to: 24, type: 'sine', vol: 0.22 });
-        playNoiseSound(0.7, 0.15, 800, 60);
+      if (id === 'bsod-critical' || id === 'bsod-inpage') {
+        // 心臓の鼓動のような低い警告ビープ
+        for (k = 0; k < 4; k++) playTone(70, 0.17, { to: 42, type: 'sine', vol: 0.16, delay: k * 0.42 });
+        playTone(140, 0.5, { to: 40, type: 'sawtooth', vol: 0.05 });
+      } else if (id === 'macos-panic') {
+        // Mac の起動チャイム風
+        playChord([261.63, 329.63, 392, 523.25, 659.25, 783.99], 1.1, { type: 'triangle', vol: 0.05, spread: 0.005 });
+      } else if (id === 'linux-panic') {
+        for (k = 0; k < 8; k++) playTone(1000, 0.035, { type: 'square', vol: 0.03, delay: k * 0.11 });
+        playNoiseSound(0.4, 0.05, 2200, 500);
+      } else if (id === 'bios-no-boot') {
+        // PC スピーカーのロングビープ
+        playTone(1000, 0.55, { type: 'square', vol: 0.05 });
+      } else if (id === 'gpu-tdr') {
+        playTone(110, 0.7, { to: 100, type: 'sawtooth', vol: 0.07 });
+        playNoiseSound(0.6, 0.08, 700, 250);
+      } else if (id === 'ios-panic') {
+        playTone(620, 0.07, { type: 'square', vol: 0.04 });
+        playTone(620, 0.07, { type: 'square', vol: 0.04, delay: 0.12 });
+      } else if (id === 'pg-fatal') {
+        playTone(300, 0.12, { type: 'square', vol: 0.04 });
+        playTone(200, 0.3, { to: 90, type: 'sine', vol: 0.08, delay: 0.13 });
       } else {
         playNoiseSound(0.5, 0.1, 2000, 300);
       }
     }
     function sfxCrackHit() {
-      playTone(880, 0.25, { to: 220, type: 'sawtooth', vol: 0.09 });
-      playNoiseSound(0.5, 0.14, 3000, 120);
-      playTone(55, 0.7, { to: 28, type: 'sine', vol: 0.18 });
+      // ガラスのひび割れ＋低い衝撃
+      playNoiseSound(0.5, 0.16, 3400, 120);
+      playTone(60, 0.6, { to: 28, type: 'sine', vol: 0.16 });
     }
 
     function sfxOneOffStart() {
-      playTone(523.25, 0.4, { type: 'triangle', vol: 0.05 });
-      playTone(659.25, 0.4, { type: 'triangle', vol: 0.05, delay: 0.08 });
-      playTone(783.99, 0.4, { type: 'triangle', vol: 0.05, delay: 0.16 });
-      playTone(1046.5, 0.5, { type: 'triangle', vol: 0.055, delay: 0.24 });
+      // 1kHz テストトーン＋信号ノイズ（液晶のテストパターン暴走）
+      playTone(1000, 0.32, { type: 'sine', vol: 0.045 });
+      playNoiseSound(0.25, 0.06, 5200, 1800);
+      playTone(1480, 0.12, { type: 'square', vol: 0.03, delay: 0.38 });
     }
     function sfxOneOffCrack() {
-      playTone(2200, 0.08, { type: 'square', vol: 0.06 });
-      playNoiseSound(0.4, 0.12, 4000, 300);
+      playNoiseSound(0.4, 0.14, 4200, 300);
+      playTone(58, 0.5, { to: 30, type: 'sine', vol: 0.14 });
     }
-    function sfxOneOffFanfare() {
-      playArpeggio([523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093], 70, 0.35, { type: 'triangle', vol: 0.075 });
-      playChord([261.63, 329.63, 392, 523.25], 1.3, { type: 'triangle', vol: 0.045, delay: 0.5 });
-      playTone(1046.5, 1.0, { type: 'square', vol: 0.035, delay: 0.55 });
+    function sfxStopBeep() {
+      // STOP コード表示の停止ビープ
+      playTone(220, 0.9, { type: 'square', vol: 0.05 });
+      playTone(110, 1.1, { to: 55, type: 'sine', vol: 0.1, delay: 0.05 });
     }
 
     function sfxBrokenRainbow() {
-      playArpeggio([523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093, 2637], 45, 0.3, { type: 'sawtooth', vol: 0.055 });
-      playNoiseSound(0.6, 0.08, 100, 5000);
+      // 液晶信号の暴走ノイズ
+      for (var k = 0; k < 6; k++) playTone(k % 2 ? 1568 : 784, 0.06, { type: 'square', vol: 0.045, delay: k * 0.07 });
+      playNoiseSound(0.5, 0.09, 900, 5200);
     }
     function sfxBrokenCollapse() {
       playNoiseSound(1.4, 0.18, 4500, 60);
@@ -1436,6 +1825,67 @@
 
     function setTheme(theme) { dom.overlay.setAttribute('data-theme', theme || ''); }
 
+    // ============================================================
+    //  Real error screens (HOT / CRACK / ONE_OFF / BROKEN)
+    // ============================================================
+    var ERR_PAGE_IDS = ['err-hot-404', 'err-hot-500', 'err-hot-502', 'err-hot-503', 'err-hot-429',
+      'err-hot-timeout', 'err-hot-ssl', 'err-hot-dns', 'err-hot-notresponding', 'err-hot-safari',
+      'err-crash-bsod-critical', 'err-crash-bsod-inpage', 'err-crash-macos', 'err-crash-linux',
+      'err-crash-bios', 'err-crash-gpu', 'err-crash-ios', 'err-crash-pg', 'err-crash-504',
+      'err-lcd', 'err-stop-1'];
+    var REVEAL_IDS = [];
+    (function () {
+      var i;
+      for (i = 1; i <= 20; i++) REVEAL_IDS.push('err-linux-l' + i);
+      for (i = 1; i <= 5; i++) REVEAL_IDS.push('err-pg-l' + i);
+    })();
+
+    function hideErrScreenPages() {
+      var i;
+      for (i = 0; i < ERR_PAGE_IDS.length; i++) {
+        var p = $(ERR_PAGE_IDS[i]);
+        if (p) p.classList.add('hidden');
+      }
+      for (i = 0; i < REVEAL_IDS.length; i++) {
+        var r = $(REVEAL_IDS[i]);
+        if (r) r.classList.add('hidden');
+      }
+    }
+
+    function showErrScreen(id, tag) {
+      hideErrScreenPages();
+      var el = $(id);
+      if (el) el.classList.remove('hidden');
+      if (id === 'err-crash-bsod-critical') { var p1 = $('err-bsod-pct'); if (p1) p1.textContent = '0% 完了'; }
+      if (id === 'err-crash-bsod-inpage') { var p2 = $('err-bsod2-pct'); if (p2) p2.textContent = '0% 完了'; }
+      dom.errScreen.classList.remove('hidden');
+      dom.errScreen.setAttribute('data-err', id);
+      dom.overlay.classList.add('err-mode');
+      if (tag) dom.drawTag.textContent = tag;
+    }
+
+    function hideErrScreen() {
+      hideErrScreenPages();
+      dom.errScreen.classList.add('hidden');
+      dom.errScreen.setAttribute('data-err', '');
+      dom.overlay.classList.remove('err-mode');
+    }
+
+    function startPctCounter(id, to, ms) {
+      var el = $(id);
+      if (!el) return 0;
+      el.textContent = '0% 完了';
+      var elapsed = 0;
+      var tick = 90;
+      var iv = setInterval(function () {
+        elapsed += tick;
+        var v = Math.min(to, Math.round(to * (elapsed / ms)));
+        el.textContent = v + '% 完了';
+        if (v >= to) { clearInterval(iv); }
+      }, tick);
+      return iv;
+    }
+
     function resetOverlayFx() {
       stopNoise();
       if (flashTimer) { clearTimeout(flashTimer); flashTimer = 0; }
@@ -1446,6 +1896,7 @@
       dom.fxCrack.setAttribute('data-pattern', '0');
       for (var j = 0; j < crackSvgs.length; j++) if (crackSvgs[j]) crackSvgs[j].classList.remove('visible');
       dom.overlay.classList.remove('fx-crack');
+      hideErrScreen();
     }
 
     // ============================================================
@@ -2114,11 +2565,16 @@
       dom.overlay.setAttribute('data-variant', String(variant));
       dom.overlay.setAttribute('data-vfx', vfxId || '');
       dom.overlay.setAttribute('data-theme', '');
-      dom.overlay.classList.remove('result-on');
+      dom.overlay.classList.remove('result-on', 'res-clean', 'err-mode');
       dom.drawResult.className = 'draw-result hidden';
       dom.drawResult.setAttribute('data-tier', '');
       dom.drawResult.setAttribute('data-variant', '');
+      dom.drawResultAccent.className = 'result-accent hidden';
       dom.drawResultTier.textContent = '';
+      dom.drawResultOffset.textContent = '';
+      dom.drawResultOffset.classList.add('hidden');
+      dom.drawResultRemain.textContent = '';
+      dom.drawResultRemain.classList.add('hidden');
       dom.drawResultDistance.textContent = '';
       dom.drawResultDistance.setAttribute('data-tier', '');
       dom.drawResultDistance.setAttribute('data-show-reach', 'false');
@@ -2134,7 +2590,7 @@
     }
 
     function closeDrawer() {
-      dom.overlay.classList.remove('show', 'result-on');
+      dom.overlay.classList.remove('show', 'result-on', 'res-clean', 'err-mode');
       dom.overlay.setAttribute('aria-hidden', 'true');
       resetOverlayFx();
       setProgressPct(0);
@@ -2175,47 +2631,62 @@
       return '';
     }
 
+    // NORMAL のみ従来のテキスト（通常は番数表示なし）
     function buildDistanceText(info) {
       var d = dirJa(info.direction);
       var n = fmtNum(info.absDiff);
       if (info.tier === 'BROKEN') return '完全一致!! 0番';
-      if (info.tier === 'NERF_HIT') return '🎉 1 / 770,000 達成！！';
-      // 番数リーチ表示は前後 10,000 番以内（show_reach）のときだけ
-      if (!info.showReach) {
-        if (info.tier === 'HOT') return '🔥 リーチ！';
-        if (info.tier === 'CRACK') return '⚡ 超リーチ！';
-        if (info.tier === 'ONE_OFF') return '🌈 奇跡の1ズレ！！';
-        return '';
+      if (info.tier === 'NERF_HIT') return '';
+      if (info.tier === 'NORMAL') {
+        if (!info.showReach) return '';
+        return 'あと ' + n + '番 ' + d;
       }
-      if (info.tier === 'ONE_OFF') return '🌈 奇跡の1ズレ！！ あと ' + n + '番 ' + d;
-      if (info.tier === 'CRACK') return '⚡ 超リーチ！ あと ' + n + '番 ' + d;
-      if (info.tier === 'HOT') return '🔥 リーチ！ あと ' + n + '番 ' + d;
-      return 'あと ' + n + '番 ' + d;
+      return '';
+    }
+
+    function resultAccentClass(tier) {
+      if (tier === 'HOT') return 'acc-hot';
+      if (tier === 'CRACK') return 'acc-crack';
+      if (tier === 'ONE_OFF') return 'acc-oneoff';
+      if (tier === 'NERF_HIT') return 'acc-nerf';
+      return '';
     }
 
     function resultTagFor(tier, def) {
       if (tier === 'NORMAL') return '通常 — ' + def.name;
-      if (tier === 'HOT') return 'HOT — ' + def.name;
-      if (tier === 'CRACK') return 'SUPER — ' + def.name;
-      if (tier === 'ONE_OFF') return 'MIRACLE ONE OFF';
-      if (tier === 'NERF_HIT') return '緩和チャレンジ — 1 / 770,000 完全一致';
+      if (tier === 'HOT') return 'HOT — ' + (def.zone || '前後5%圏内');
+      if (tier === 'CRACK') return 'CRACK — ' + (def.zone || '前後1,000番圏内');
+      if (tier === 'ONE_OFF') return 'ONE_OFF — 前後1番';
+      if (tier === 'NERF_HIT') return 'SUB MODE — 1 / 770,000';
       return '';
     }
     function resultTitleFor(tier, def) {
       if (tier === 'NORMAL') return def.done;
-      if (tier === 'HOT') return 'HOT REACH';
-      if (tier === 'CRACK') return 'SUPER REACH';
-      if (tier === 'ONE_OFF') return '奇跡の1ズレ！！';
-      if (tier === 'NERF_HIT') return 'サイトは生存！';
+      if (tier === 'HOT') return def.errName || def.name;
+      if (tier === 'CRACK') return def.errName || def.name;
+      if (tier === 'ONE_OFF') return 'STOP: 0x00000001';
+      if (tier === 'NERF_HIT') return '1 / 770,000 達成';
       return '';
     }
     function resultSubFor(tier, def) {
       if (tier === 'NORMAL') return def.name + ' — 通常結果';
-      if (tier === 'HOT') return def.name + ' — ' + def.hitSub;
-      if (tier === 'CRACK') return def.name + ' — ' + def.hitSub;
-      if (tier === 'ONE_OFF') return '前後1番 — 奇跡の1ズレ';
-      if (tier === 'NERF_HIT') return 'メイン確率が 7,770,000 → 1,000,000 に緩和されました！';
+      if (tier === 'HOT') return def.errSub || '';
+      if (tier === 'CRACK') return def.errSub || '';
+      if (tier === 'ONE_OFF') return 'ERROR_INVALID_FUNCTION';
+      if (tier === 'NERF_HIT') return 'メイン確率 1 / 1,000,000 へ変更 — サイトは生存';
       return '';
+    }
+
+    // 「あと 4,120番 前」— 数字だけを大きく、ラベルは小さくシャープに
+    function setRemainText(info) {
+      clearEl(dom.drawResultRemain);
+      var d = dirJa(info.direction);
+      var sPre = document.createElement('span'); sPre.className = 'remain-label'; sPre.textContent = 'あと';
+      var sNum = document.createElement('span'); sNum.className = 'remain-num'; sNum.textContent = fmtNum(info.absDiff);
+      var sSuf = document.createElement('span'); sSuf.className = 'remain-label'; sSuf.textContent = '番 ' + d;
+      dom.drawResultRemain.appendChild(sPre);
+      dom.drawResultRemain.appendChild(sNum);
+      dom.drawResultRemain.appendChild(sSuf);
     }
 
     function showResultCard(tier, def, info, data) {
@@ -2226,11 +2697,42 @@
       dom.drawResultTier.textContent = resultTagFor(tier, def);
       dom.drawResultTitle.textContent = resultTitleFor(tier, def);
       dom.drawResultSub.textContent = resultSubFor(tier, def);
-      var dist = buildDistanceText(info);
-      dom.drawResultDistance.textContent = dist;
       dom.drawResultDistance.setAttribute('data-tier', tier);
       dom.drawResultDistance.setAttribute('data-show-reach', info.showReach ? 'true' : 'false');
-      if (dist) dom.drawResultDistance.classList.remove('hidden'); else dom.drawResultDistance.classList.add('hidden');
+
+      var accentCls = resultAccentClass(tier);
+      if (accentCls) {
+        dom.drawResultAccent.className = 'result-accent ' + accentCls;
+        dom.overlay.classList.add('res-clean');
+      } else {
+        dom.drawResultAccent.className = 'result-accent hidden';
+      }
+
+      if (tier === 'NORMAL') {
+        var dist = buildDistanceText(info);
+        dom.drawResultDistance.textContent = dist;
+        if (dist) dom.drawResultDistance.classList.remove('hidden'); else dom.drawResultDistance.classList.add('hidden');
+        dom.drawResultOffset.textContent = '';
+        dom.drawResultOffset.classList.add('hidden');
+        dom.drawResultRemain.textContent = '';
+        dom.drawResultRemain.classList.add('hidden');
+      } else {
+        dom.drawResultDistance.textContent = '';
+        dom.drawResultDistance.classList.add('hidden');
+        if (info.showReach && (tier === 'HOT' || tier === 'CRACK' || tier === 'ONE_OFF' || tier === 'NERF_HIT')) {
+          var sign = (info.direction === 'AFTER') ? '+' : '-';
+          dom.drawResultOffset.textContent = 'OFFSET ' + sign + fmtNum(info.absDiff);
+          dom.drawResultOffset.classList.remove('hidden');
+          setRemainText(info);
+          dom.drawResultRemain.classList.remove('hidden');
+        } else {
+          dom.drawResultOffset.textContent = '';
+          dom.drawResultOffset.classList.add('hidden');
+          clearEl(dom.drawResultRemain);
+          dom.drawResultRemain.textContent = '';
+          dom.drawResultRemain.classList.add('hidden');
+        }
+      }
       dom.drawResultCode.textContent = 'CODE #' + String((data && data.roll_code) || '0000000');
       dom.drawResultStats.textContent = 'あなたの挑戦 ' + fmtNum((data && data.player_pulls) || 0) + '回 · 累計 ' + fmtNum((data && data.total_pulls) || 0) + '回';
       dom.drawResult.classList.remove('hidden');
@@ -2365,116 +2867,72 @@
         done: '正常完了' }
     ];
 
-    // 2) HOT: 10種類 — 色変化＋ノイズ＋熱い演出（前後5%圏内）2.2〜3.0秒
+    // 2) HOT: 10種類 — 実在するWeb / OS / 通信エラー画面（前後5%圏内）2.2〜2.8秒
     var HOT_DEFS = [
-      { id: 'amber', name: 'アンバー警戒', theme: 'amber', dur: 2400, prog: 'easeOut',
-        noise: ['fx-scan'], shake: false, rgb: false,
-        statuses: [[0, 'WARNING: 熱量上昇', 'アンバー領域に接近'], [1500, 'リーチ！', '当たりが近い…！']],
-        lines: [[0, '! HEAT 41.0%'], [420, '! HEAT 58.2%'], [860, '! HEAT 77.9%'], [1300, '! HEAT 94.1%'], [1750, '!! リーチ圏内 !!']],
-        hitSub: '前後5%圏内に接近' },
-      { id: 'sunset', name: 'サンセット・オレンジ', theme: 'sunset', dur: 2500, prog: 'easeInOut',
-        noise: ['fx-shift', 'fx-flicker'], shake: false, rgb: false,
-        statuses: [[0, '残照モード起動', 'オレンジ警戒'], [1600, 'リーチ！', '夕焼けのように熱い']],
-        lines: [[0, '> SUNSET gradient ... ACTIVE'], [500, '> warm front approaching'], [1000, '> horizon glow 62%'], [1500, '> heat shimmer ... ON'], [2000, '!! REACH ZONE !!']],
-        hitSub: '熱い夕焼け警戒' },
-      { id: 'crimson', name: 'クリムゾン・ヒート', theme: 'crimson', dur: 2600, prog: 'easeIn',
-        noise: ['fx-rgb', 'fx-pulse'], shake: false, rgb: true,
-        statuses: [[0, 'クリムゾン・ヒート', '赤の奔流'], [1750, 'リーチ！', '深紅の警告']],
-        lines: [[0, '! RED ALERT LV.2'], [520, '> pressure rising'], [1040, '> core temperature: HIGH'], [1560, '> crimson pulse ... ON'], [2100, '!! リーチゾーン !!']],
-        hitSub: 'クリムゾン警報' },
-      { id: 'yellow', name: 'イエロー警告', theme: 'yellow', dur: 2450, prog: 'pulse',
-        noise: ['fx-flicker', 'fx-scan'], shake: false, rgb: false,
-        statuses: [[0, 'CAUTION — 警告', 'イエローゾーン'], [1600, 'リーチ！', '注意警報']],
-        lines: [[0, '! CAUTION: heat 55%'], [480, '! CAUTION: heat 71%'], [980, '! CAUTION: heat 88%'], [1480, '! WARN: boundary near'], [1980, '!! リーチ !!']],
-        hitSub: '警告圏内' },
-      { id: 'heatmap', name: 'ヒートマップ', theme: 'heatmap', dur: 2700, prog: 'steps4',
-        noise: ['fx-wave', 'fx-shake-sm'], shake: true, rgb: false,
-        statuses: [[0, 'ヒートマップ解析中', '温度分布を走査'], [1850, 'リーチ！', '高熱域を検出']],
-        lines: [[0, '> scan thermal map ...'], [540, '> cold [###.......] 32%'], [1080, '> warm [######....] 61%'], [1620, '> hot  [##########] 96%'], [2200, '!! 高熱スポット !!']],
-        hitSub: '高熱スポットに接近' },
-      { id: 'magma', name: 'マグマ', theme: 'magma', dur: 2800, prog: 'easeInOut',
-        noise: ['fx-pulse', 'fx-shift'], shake: false, rgb: false,
-        statuses: [[0, 'マグマ活動 活発化', '溶岩が上昇中'], [1900, 'リーチ！', '地殻が限界']],
-        lines: [[0, '! MAGMA pressure 1.2x'], [560, '! MAGMA pressure 1.9x'], [1120, '! MAGMA pressure 2.7x'], [1680, '! MAGMA pressure 3.6x'], [2250, '!! リーチ !!']],
-        hitSub: 'マグマ噴出まであと少し' },
-      { id: 'gold', name: 'ゴールドラッシュ', theme: 'gold', dur: 2550, prog: 'easeOut',
-        noise: ['fx-scan', 'fx-flicker'], shake: false, rgb: false,
-        statuses: [[0, 'ゴールドラッシュ', '金色の警報'], [1700, 'リーチ！', '金脈を検出']],
-        lines: [[0, '> GOLD vein 14%'], [510, '> GOLD vein 39%'], [1020, '> GOLD vein 71%'], [1530, '> GOLD vein 93%'], [2040, '!! リーチ !!']],
-        hitSub: '金脈に到達' },
-      { id: 'ember', name: 'エンバー', theme: 'ember', dur: 2650, prog: 'linear',
-        noise: ['fx-embers'], shake: false, rgb: false,
-        statuses: [[0, '火の粉が舞い上がる', 'エンバー散布'], [1800, 'リーチ！', '残り火が燃え上がる']],
-        lines: [[0, '> sparks rising ...'], [530, '> ember density 42%'], [1060, '> ember density 68%'], [1590, '> ember density 91%'], [2120, '!! リーチ !!']],
-        hitSub: '火の粉が集まっている' },
-      { id: 'blaze', name: 'ブレイズ', theme: 'blaze', dur: 2900, prog: 'easeIn',
-        noise: ['fx-flicker', 'fx-shift', 'fx-shake-sm'], shake: true, rgb: false,
-        statuses: [[0, 'ブレイズ燃焼開始', '炎上警報'], [2000, 'リーチ！', '炎が迫る']],
-        lines: [[0, '! BLAZE ignition'], [580, '! BLAZE level 2'], [1160, '! BLAZE level 3'], [1740, '! BLAZE level 4'], [2320, '!! リーチ !!']],
-        hitSub: '炎上まであと少し' },
-      { id: 'neon', name: 'ネオン・ヒート', theme: 'neon', dur: 3000, prog: 'easeInOut',
-        noise: ['fx-rgb', 'fx-scan', 'fx-pulse'], shake: false, rgb: true,
-        statuses: [[0, 'NEON HEAT 発熱', 'ネオン管が過熱'], [2100, 'リーチ！', 'ネオンの警報']],
-        lines: [[0, '> NEON tube boot ... OK'], [600, '> heat sync 48%'], [1200, '> heat sync 72%'], [1800, '> heat sync 95%'], [2400, '!! リーチ !!']],
-        hitSub: 'ネオン管が限界' }
+      { id: '404', name: 'HTTP 404 Not Found', err: 'err-hot-404', theme: 'err-404', dur: 2200,
+        zone: '前後5%圏内', fx: ['fx-errflick'], noise: 0, flash: 'rgba(255,255,255,.9)',
+        errName: 'HTTP 404 Not Found', errSub: 'nginx/1.25.3' },
+      { id: '500', name: 'HTTP 500 Internal Server Error', err: 'err-hot-500', theme: 'err-500', dur: 2300,
+        zone: '前後5%圏内', fx: ['fx-errscan'], noise: 0, flash: 'rgba(255,255,255,.9)',
+        errName: 'HTTP 500 Internal Server Error', errSub: 'Apache/2.4.58 (Ubuntu)' },
+      { id: '502', name: 'HTTP 502 Bad Gateway', err: 'err-hot-502', theme: 'err-502', dur: 2400,
+        zone: '前後5%圏内', fx: ['fx-errjitter'], noise: 0.08, flash: 'rgba(255,255,255,.85)',
+        errName: 'HTTP 502 Bad Gateway', errSub: 'The upstream server returned an invalid response.' },
+      { id: '503', name: 'HTTP 503 Service Unavailable', err: 'err-hot-503', theme: 'err-503', dur: 2500,
+        zone: '前後5%圏内', fx: ['fx-errflick', 'fx-errscan'], noise: 0, flash: 'rgba(255,255,255,.9)',
+        errName: 'HTTP 503 Service Unavailable', errSub: 'temporarily unable to service your request' },
+      { id: '429', name: 'HTTP 429 Too Many Requests', err: 'err-hot-429', theme: 'err-429', dur: 2600,
+        zone: '前後5%圏内', fx: ['fx-errtear'], noise: 0.07, flash: 'rgba(255,255,255,.85)',
+        errName: 'HTTP 429 Too Many Requests', errSub: 'Retry-After: 60' },
+      { id: 'timeout', name: 'ERR_CONNECTION_TIMED_OUT', err: 'err-hot-timeout', theme: 'err-timeout', dur: 2700,
+        zone: '前後5%圏内', fx: ['fx-errflick'], noise: 0, flash: 'rgba(255,255,255,.9)',
+        errName: 'ERR_CONNECTION_TIMED_OUT', errSub: 'katu-hati.github.io からの応答に時間がかかりすぎています。' },
+      { id: 'ssl', name: 'ERR_SSL_PROTOCOL_ERROR', err: 'err-hot-ssl', theme: 'err-ssl', dur: 2450,
+        zone: '前後5%圏内', fx: ['fx-errjitter', 'fx-errscan'], noise: 0, flash: 'rgba(255,255,255,.9)',
+        errName: 'ERR_SSL_PROTOCOL_ERROR', errSub: 'katu-hati.github.io から無効な応答が送信されました。' },
+      { id: 'dns', name: 'DNS_PROBE_FINISHED_NXDOMAIN', err: 'err-hot-dns', theme: 'err-dns', dur: 2650,
+        zone: '前後5%圏内', fx: ['fx-errtear', 'fx-errflick'], noise: 0, flash: 'rgba(255,255,255,.9)',
+        errName: 'DNS_PROBE_FINISHED_NXDOMAIN', errSub: 'katu-hati.github.io のサーバ IP アドレスが見つかりませんでした。' },
+      { id: 'notresponding', name: '応答していません (Not Responding)', err: 'err-hot-notresponding', theme: 'err-notresponding', dur: 2800,
+        zone: '前後5%圏内', fx: ['fx-errscan'], noise: 0.06, flash: 'rgba(255,255,255,.8)',
+        errName: '応答していません (Not Responding)', errSub: 'k777-break — Google Chrome' },
+      { id: 'safari', name: 'Safariはこのページを開けません', err: 'err-hot-safari', theme: 'err-safari', dur: 2350,
+        zone: '前後5%圏内', fx: ['fx-errflick', 'fx-errjitter'], noise: 0, flash: 'rgba(255,255,255,.85)',
+        errName: 'Safariはこのページを開けません', errSub: 'サーバが応答していないか、ページが見つかりませんでした。' }
     ];
 
-    // 3) CRACK: 8種類 — 色変化＋ヒビ割れ(SVG)＋超熱い演出 2.8〜4.0秒
+    // 3) CRACK: 8種類 — 実在する致命的クラッシュ / システム障害画面＋ヒビ割れ(SVG) 2.9〜3.8秒
     var CRACK_DEFS = [
-      { id: 'flash', name: 'フラッシュ・クラック', theme: 'crack-flash', pattern: 1, dur: 2900, prog: 'easeOut',
-        noise: ['fx-rgb', 'fx-flicker'], shake: 'lg', rgb: true, blackout: 0, countRush: false,
-        statuses: [[0, '警告：超熱領域', '極限まで接近'], [900, '閃光 — ヒビ発生', '画面が割れた'], [2000, '⚡ 超リーチ !!', '前後1,000番圏内']],
-        lines: [[0, '!! SUPER REACH DETECTED'], [420, '> impact point located'], [900, '> CRACK: screen layer 1'], [1400, '> CRACK: layer 2 / 3'], [2000, '!! THRESHOLD 1,000 !!']],
-        hitSub: '前後1,000番圏内 — フラッシュ・クラック' },
-      { id: 'heartbeat', name: 'ハートビート・レッド', theme: 'crack-red', pattern: 2, dur: 3200, prog: 'pulse',
-        noise: ['fx-pulse', 'fx-scan'], shake: 'sm', rgb: false, blackout: 0, countRush: false,
-        statuses: [[0, '鼓動 72 bpm', '心拍上昇'], [1000, '鼓動 118 bpm', '警告域'], [1900, '鼓動 176 bpm', '危険域'], [2600, '⚡ 超リーチ !!', '前後1,000番圏内']],
-        lines: [[0, '> pulse 72'], [520, '> pulse 96'], [1040, '> pulse 128'], [1560, '> pulse 164'], [2100, '!! THRESHOLD 1,000 !!']],
-        hitSub: '前後1,000番圏内 — ハートビート・レッド' },
-      { id: 'crimson', name: 'クリムゾン・パニック', theme: 'crack-crimson', pattern: 3, dur: 3400, prog: 'easeIn',
-        noise: ['fx-rgb', 'fx-shift'], shake: 'lg', rgb: true, blackout: 0, countRush: true,
-        statuses: [[0, 'クリムゾン・パニック', '制御不能'], [2500, '⚡ 超リーチ !!', '前後1,000番圏内']],
-        lines: [[0, '! PANIC: counter runaway'], [600, '! ERROR x 1,204'], [1200, '! ERROR x 4,881'], [1900, '! ERROR x 99,999'], [2600, '!! THRESHOLD 1,000 !!']],
-        hitSub: '前後1,000番圏内 — クリムゾン・パニック' },
-      { id: 'magenta', name: 'マゼンタ・ブレイク', theme: 'crack-magenta', pattern: 4, dur: 3000, prog: 'easeOut',
-        noise: ['fx-shift', 'fx-rgb', 'fx-flicker'], shake: 'lg', rgb: true, blackout: 0, countRush: false,
-        statuses: [[0, 'マゼンタ・ブレイク', '色相崩壊'], [2100, '⚡ 超リーチ !!', '前後1,000番圏内']],
-        lines: [[0, '> CHROMA shift +180°'], [520, '> MAGENTA saturation MAX'], [1100, '> signal unstable'], [1700, '> screen fracture ...'], [2200, '!! THRESHOLD 1,000 !!']],
-        hitSub: '前後1,000番圏内 — マゼンタ・ブレイク' },
-      { id: 'blackout', name: 'ブラックアウト・クラック', theme: 'crack-blackout', pattern: 5, dur: 3600, prog: 'easeIn',
-        noise: ['fx-rgb'], shake: 'lg', rgb: true, blackout: 420, countRush: false,
-        statuses: [[0, 'ブラックアウト', '…暗転…'], [900, '閃光 — ヒビ発生', '闇から割れる'], [2700, '⚡ 超リーチ !!', '前後1,000番圏内']],
-        lines: [[0, '> power ... DOWN'], [500, '> ... blackout ...'], [900, '!! LIGHTNING CRACK !!'], [1500, '> CRACK: full screen'], [2800, '!! THRESHOLD 1,000 !!']],
-        hitSub: '前後1,000番圏内 — ブラックアウト・クラック' },
-      { id: 'siren', name: 'サイレン・レッド', theme: 'crack-siren', pattern: 6, dur: 3300, prog: 'pulse',
-        noise: ['fx-flicker', 'fx-pulse'], shake: 'sm', rgb: false, blackout: 0, countRush: false,
-        statuses: [[0, 'サイレン鳴動', '赤警戒警報'], [2400, '⚡ 超リーチ !!', '前後1,000番圏内']],
-        lines: [[0, '! SIREN 300Hz'], [560, '! SIREN 420Hz'], [1120, '! SIREN 540Hz'], [1680, '! SIREN 660Hz'], [2500, '!! THRESHOLD 1,000 !!']],
-        hitSub: '前後1,000番圏内 — サイレン・レッド' },
-      { id: 'overheat', name: 'オーバーヒート', theme: 'crack-overheat', pattern: 7, dur: 3800, prog: 'easeIn',
-        noise: ['fx-scan', 'fx-flicker', 'fx-shift'], shake: 'lg', rgb: false, blackout: 0, countRush: true,
-        statuses: [[0, 'オーバーヒート', '温度上昇中'], [2900, '⚡ 超リーチ !!', '前後1,000番圏内']],
-        lines: [[0, '! TEMP 88℃'], [640, '! TEMP 121℃'], [1280, '! TEMP 204℃'], [1920, '! TEMP 388℃'], [3000, '!! THRESHOLD 1,000 !!']],
-        hitSub: '前後1,000番圏内 — オーバーヒート' },
-      { id: 'impact', name: 'インパクト・ショック', theme: 'crack-impact', pattern: 8, dur: 3100, prog: 'easeOut',
-        noise: ['fx-rgb', 'fx-shake-sm'], shake: 'lg', rgb: true, blackout: 0, countRush: false,
-        statuses: [[0, '衝撃接近', '着弾まで 0.3秒'], [800, 'IMPACT !!', '衝撃波が走る'], [2200, '⚡ 超リーチ !!', '前後1,000番圏内']],
-        lines: [[0, '!! IMPACT INCOMING'], [420, '> shockwave 1.0 Mt'], [800, '> SCREEN SHATTER'], [1500, '> shockwave expanding'], [2300, '!! THRESHOLD 1,000 !!']],
-        hitSub: '前後1,000番圏内 — インパクト・ショック' }
+      { id: 'bsod-critical', name: 'CRITICAL_PROCESS_DIED', err: 'err-crash-bsod-critical', theme: 'crash-bsod', pattern: 1,
+        dur: 3000, crackAt: 1250, noise: 0.68, zone: '前後1,000番圏内', pctId: 'err-bsod-pct',
+        errName: 'CRITICAL_PROCESS_DIED', errSub: 'Windows BSOD — 停止コード: CRITICAL_PROCESS_DIED' },
+      { id: 'bsod-inpage', name: 'KERNEL_DATA_INPAGE_ERROR', err: 'err-crash-bsod-inpage', theme: 'crash-bsod', pattern: 2,
+        dur: 3200, crackAt: 1400, noise: 0.68, zone: '前後1,000番圏内', pctId: 'err-bsod2-pct',
+        errName: 'KERNEL_DATA_INPAGE_ERROR', errSub: 'Windows BSOD — 停止コード: KERNEL_DATA_INPAGE_ERROR' },
+      { id: 'macos-panic', name: 'macOS カーネルパニック', err: 'err-crash-macos', theme: 'crash-macos', pattern: 3,
+        dur: 3400, crackAt: 1600, noise: 0.62, zone: '前後1,000番圏内',
+        errName: 'macOS カーネルパニック', errSub: '問題が起きたため、コンピュータを再起動しました。' },
+      { id: 'linux-panic', name: 'Kernel panic - not syncing', err: 'err-crash-linux', theme: 'crash-linux', pattern: 4,
+        dur: 3300, crackAt: 1750, noise: 0.62, zone: '前後1,000番圏内', reveal: { prefix: 'err-linux-l', from: 1, count: 20, start: 40, step: 85 },
+        errName: 'Kernel panic - not syncing', errSub: 'Fatal exception in interrupt' },
+      { id: 'bios-no-boot', name: 'No Bootable Device', err: 'err-crash-bios', theme: 'crash-bios', pattern: 5,
+        dur: 3100, crackAt: 1500, noise: 0.66, zone: '前後1,000番圏内',
+        errName: 'No Bootable Device', errSub: 'Reboot and Select proper Boot device' },
+      { id: 'gpu-tdr', name: 'VIDEO_TDR_FAILURE', err: 'err-crash-gpu', theme: 'crash-gpu', pattern: 6,
+        dur: 3600, crackAt: 1100, noise: 0.75, zone: '前後1,000番圏内',
+        errName: 'VIDEO_TDR_FAILURE', errSub: 'nvlddmkm.sys — GPU ドライバが応答を停止しました' },
+      { id: 'ios-panic', name: 'iOS Kernel Panic', err: 'err-crash-ios', theme: 'crash-ios', pattern: 7,
+        dur: 3100, crackAt: 1500, noise: 0.64, zone: '前後1,000番圏内',
+        errName: 'iOS Kernel Panic', errSub: 'panic(cpu 0 caller 0xfffffff0273a7b6c)' },
+      { id: 'pg-fatal', name: 'PostgreSQL FATAL: terminating connection', err: 'err-crash-pg', theme: 'crash-pg', pattern: 8,
+        dur: 3800, crackAt: 2000, noise: 0.66, zone: '前後1,000番圏内', reveal: { prefix: 'err-pg-l', from: 1, count: 5, start: 60, step: 180 },
+        swap: [1150, 'err-crash-504'],
+        errName: 'PostgreSQL FATAL: terminating connection', errSub: 'HTTP 504 Gateway Timeout' }
     ];
 
-    var ONE_OFF_DEF = { id: 'prism', name: 'プリズム・ワンオフ' };
+    var ONE_OFF_DEF = { id: 'lcd', name: 'STOP: 0x00000001', errName: 'STOP: 0x00000001', errSub: 'ERROR_INVALID_FUNCTION', zone: '前後1番' };
     var NERF_DEF = { id: 'nerf', name: '緩和イベント' };
     var BROKEN_DEF = { id: 'zero', name: '完全一致' };
-
-    function hotFlashColor(theme) {
-      if (theme === 'amber' || theme === 'gold' || theme === 'yellow') return 'rgba(255,200,60,.78)';
-      if (theme === 'crimson' || theme === 'blaze') return 'rgba(255,50,50,.8)';
-      if (theme === 'neon') return 'rgba(255,70,200,.8)';
-      if (theme === 'magma' || theme === 'ember') return 'rgba(255,90,20,.78)';
-      if (theme === 'heatmap') return 'rgba(255,120,0,.78)';
-      return 'rgba(255,130,40,.78)';
-    }
 
     // ============================================================
     //  Event timeline runner
@@ -2486,17 +2944,37 @@
       for (i = 0; i < lines.length; i++) ev.push({ t: lines[i][0], kind: 'line', text: lines[i][1], cls: lines[i][2] || '' });
       var sts = def.statuses || [];
       for (i = 0; i < sts.length; i++) ev.push({ t: sts[i][0], kind: 'status', text: sts[i][1], sub: sts[i][2] || '' });
+      var shows = def.shows || [];
+      for (i = 0; i < shows.length; i++) ev.push({ t: shows[i][0], kind: 'show', id: shows[i][1] });
+      if (def.reveal) {
+        for (i = 0; i < def.reveal.count; i++) {
+          ev.push({ t: def.reveal.start + i * def.reveal.step, kind: 'show', id: def.reveal.prefix + (def.reveal.from + i) });
+        }
+      }
+      if (def.crackAt != null) ev.push({ t: def.crackAt, kind: 'crack' });
+      if (def.swap) ev.push({ t: def.swap[0], kind: 'swap', id: def.swap[1] });
       ev.sort(function (a, b) { return a.t - b.t; });
       return ev;
     }
 
-    function applyEvent(ev) {
+    function applyEvent(ev, def) {
       if (ev.kind === 'line') {
         pushDrawLine(ts(ev.t) + ev.text, ev.cls);
         sfxTickSoft();
       } else if (ev.kind === 'status') {
         dom.drawStatus.textContent = ev.text;
         dom.drawSubstatus.textContent = ev.sub;
+      } else if (ev.kind === 'show') {
+        var el = $(ev.id);
+        if (el) el.classList.remove('hidden');
+      } else if (ev.kind === 'crack') {
+        showCrack(def.pattern);
+        startNoise(def.noise || 0.66);
+        addFx(['fx-shake-lg', 'fx-flicker']);
+        flashScreen(0.5, 220, 'rgba(255,255,255,.9)');
+        sfxCrackHit();
+      } else if (ev.kind === 'swap') {
+        showErrScreen(ev.id, dom.drawTag.textContent);
       }
     }
 
@@ -2506,7 +2984,7 @@
         var elapsed = performance.now() - t0;
         var wait = evs[i].t - elapsed;
         if (wait > 0) await sleep(wait);
-        applyEvent(evs[i]);
+        applyEvent(evs[i], def);
       }
       var remain = total - (performance.now() - t0);
       if (remain > 0) await sleep(remain);
@@ -2535,7 +3013,7 @@
     }
 
     // ============================================================
-    //  Animation: HOT (10種)
+    //  Animation: HOT (10種 — 実在のWeb/OSエラー画面 2.2〜2.8秒)
     // ============================================================
     async function animateHot(info, data) {
       var def = HOT_DEFS[info.variant - 1];
@@ -2544,32 +3022,32 @@
       dom.overlay.setAttribute('data-mode', info.mode);
       setTheme(def.theme);
       addFx(['fx-color']);
-      addFx(def.noise);
-      if (def.rgb) addFx(['fx-rgb']);
-      if (def.shake) addFx(['fx-shake-sm']);
-      dom.drawTag.textContent = 'REACH://' + def.id.toUpperCase();
+      addFx(def.fx || []);
+      showErrScreen(def.err, 'ERROR://' + def.id.toUpperCase());
+      setStatus(def.errName, def.errSub || '');
       ensureAudio();
-      sfxHotStart(def.id, info.variant);
-      runProgress(def.dur, 100, def.prog);
-      startNoise(0.36 + (info.variant % 4) * 0.05);
-      flashScreen(0.18, 160, hotFlashColor(def.theme));
+      sfxHotStart(def.id);
+      runProgress(def.dur, 100, 'linear');
+      // 一瞬の白飛び → エラー画面
+      flashScreen(0.5, 130, def.flash || 'rgba(255,255,255,.9)');
+      if (def.noise) startNoise(def.noise);
+
       await runEvents(def, def.dur, t0);
+
       stopNoise();
-      removeFx(['fx-shake-sm', 'fx-rgb', 'fx-scan', 'fx-shift', 'fx-flicker', 'fx-wave', 'fx-pulse', 'fx-embers', 'fx-zoom']);
-      // fx-color と data-theme は結果カードでも維持（オレンジ系の熱い見た目）
+      removeFx(def.fx || []);
+      removeFx(['fx-color']);
+      hideErrScreen();
       setProgressPct(100);
-      flashScreen(0.4, 220, hotFlashColor(def.theme));
-      sfxHotHit(info.variant);
-      var last = def.statuses[def.statuses.length - 1];
-      setStatus(last[1], last[2] || '');
-      pushDrawLine(ts(def.dur) + '[!!] リーチゾーン', 'danger');
+      flashScreen(0.26, 150, 'rgba(255,255,255,.85)');
+      sfxHotHit();
       showResultCard('HOT', def, info, data);
       await waitForClose();
       closeDrawer();
     }
 
     // ============================================================
-    //  Animation: CRACK (8種)
+    //  Animation: CRACK (8種 — 実在の致命的クラッシュ画面＋ヒビ割れSVG 2.9〜3.8秒)
     // ============================================================
     async function animateCrack(info, data) {
       var def = CRACK_DEFS[info.variant - 1];
@@ -2578,100 +3056,74 @@
       dom.overlay.setAttribute('data-mode', info.mode);
       setTheme(def.theme);
       addFx(['fx-color', 'fx-super']);
-      addFx(def.noise);
-      if (def.shake === 'lg') addFx(['fx-shake-lg']);
-      else if (def.shake === 'sm') addFx(['fx-shake-sm']);
-      if (def.rgb) addFx(['fx-rgb']);
-      dom.drawTag.textContent = 'CRACK://' + def.id.toUpperCase();
+      showErrScreen(def.err, 'CRASH://' + def.id.toUpperCase());
+      setStatus(def.errName, def.errSub || '');
       ensureAudio();
       sfxCrackStart(def.id);
-      runProgress(def.dur, 100, def.prog);
-
-      var rushTimer = 0;
-      if (def.blackout) {
-        addFx(['fx-blackout']);
-        await sleep(def.blackout);
-        removeFx(['fx-blackout']);
-      }
-      showCrack(def.pattern);
-      startNoise(0.72 + (info.variant % 3) * 0.06);
-      flashScreen(0.55, 260, def.id === 'magenta' ? 'rgba(255,0,220,.85)' : 'rgba(255,30,50,.8)');
-
-      if (def.countRush) {
-        var rushNum = 100;
-        rushTimer = setInterval(function () {
-          rushNum = rushNum * 2 + Math.floor(Math.random() * 97);
-          dom.drawStatus.textContent = 'ERROR ' + fmtNum(rushNum % 9999);
-          dom.drawSubstatus.textContent = 'カウント暴走 ' + fmtNum(rushNum % 1000000);
-        }, 130);
-      }
+      runProgress(def.dur, 100, 'easeIn');
+      var pctTimer = 0;
+      if (def.pctId) pctTimer = startPctCounter(def.pctId, 100, def.dur * 0.82);
 
       await runEvents(def, def.dur, t0);
-      if (rushTimer) { clearInterval(rushTimer); rushTimer = 0; }
+      if (pctTimer) { clearInterval(pctTimer); pctTimer = 0; }
 
-      // 最終ヒット：ノイズ・揺れ・RGBなどは止め、色変化＋ヒビ＋超熱演出は結果に残す
+      // 最終ヒット：ノイズ・揺れは止め、ヒビ＋クラッシュ結果を残す
       stopNoise();
-      removeFx(['fx-shake-lg', 'fx-shake-sm', 'fx-rgb', 'fx-flicker', 'fx-scan', 'fx-shift', 'fx-pulse', 'fx-wave', 'fx-embers', 'fx-zoom', 'fx-blackout']);
+      removeFx(['fx-shake-lg', 'fx-shake-sm', 'fx-rgb', 'fx-flicker', 'fx-scan', 'fx-shift', 'fx-pulse', 'fx-wave', 'fx-embers', 'fx-zoom']);
+      addFx(['fx-crack']);
       setProgressPct(100);
-      flashScreen(0.8, 300, 'rgba(255,40,60,.9)');
-      sfxCrackHit();
-      var last = def.statuses[def.statuses.length - 1];
-      setStatus(last[1], last[2] || '');
-      pushDrawLine(ts(def.dur) + '[!!] ' + last[1], 'danger');
+      hideErrScreen();
       showResultCard('CRACK', def, info, data);
       await waitForClose();
       closeDrawer();
     }
 
     // ============================================================
-    //  Animation: ONE_OFF (1種・虹色＋ヒビ＋フリーズ溜め＋ファンファーレ・約4.5秒)
+    //  Animation: ONE_OFF (1種・液晶パネル故障の虹色→フリーズ→ヒビ→STOPコード・約4.2秒)
     // ============================================================
     async function animateOneOff(info, data) {
       var t0 = performance.now();
-      openDrawer('ONE_OFF', 1, 'oneoff-prism');
+      var dur = 4200;
+      openDrawer('ONE_OFF', 1, 'oneoff-lcd');
       dom.overlay.setAttribute('data-mode', info.mode);
+      setTheme('oneoff-lcd');
       addFx(['fx-color', 'fx-rainbow', 'fx-super']);
-      dom.drawTag.textContent = 'MIRACLE://ONE_OFF';
+      showErrScreen('err-lcd', 'FAULT://LCD');
+      setStatus('STOP: 0x00000001', 'ERROR_INVALID_FUNCTION');
       ensureAudio();
       sfxOneOffStart();
-      runProgress(4500, 100, 'easeInOut');
-      pushDrawLine(ts(0) + '> PRISM core ... OVERDRIVE');
-      setStatus('PRISM OVERDRIVE', '虹色の光が溢れ出す…');
-      flashScreen(0.55, 320, 'rgba(255,255,255,0.9)');
-      await sleep(800);
+      runProgress(dur, 100, 'easeInOut');
+      flashScreen(0.6, 240, 'rgba(255,255,255,.9)');
+      await sleep(700);
 
-      // 一瞬の無音フリーズ溜め
+      // 無音フリーズ
       addFx(['fx-freeze']);
-      pushDrawLine(ts(800) + '> ... freeze ...');
-      setStatus('…', '');
+      setStatus('', '');
       await sleep(550);
       removeFx(['fx-freeze']);
 
       // ヒビ割れ＋ノイズ
-      addFx(['fx-crack', 'fx-noise', 'fx-shake-lg', 'fx-rgb']);
       showCrack(8);
-      startNoise(0.65);
-      flashScreen(0.85, 300, 'rgba(255,255,255,0.95)');
+      addFx(['fx-crack', 'fx-noise', 'fx-shake-lg']);
+      startNoise(0.66);
       sfxOneOffCrack();
-      pushDrawLine(ts(1350) + '!! ONE_OFF: 前後1番ズレを検出 !!', 'danger');
-      setStatus('ONE_OFF DETECTED', '前後1番ズレ…');
-      await sleep(750);
+      flashScreen(0.8, 260, 'rgba(255,255,255,.95)');
+      setStatus('STOP: 0x00000001', 'ERROR_INVALID_FUNCTION');
+      await sleep(1050);
 
-      // ファンファーレ＋虹色バースト
-      removeFx(['fx-shake-lg', 'fx-rgb']);
-      addFx(['fx-rainbow', 'fx-flicker', 'fx-pulse']);
-      sfxOneOffFanfare();
-      var dj = dirJa(info.direction);
-      pushDrawLine(ts(2100) + '!! 奇跡の1ズレ — あと 1番 ' + dj + ' !!', 'danger');
-      setStatus('奇跡の1ズレ！！', 'あと 1番 ' + dj);
-      await sleep(1300);
-      await sleep(1100);
-
+      // 停止コード画面へ
       stopNoise();
-      removeFx(['fx-shake-lg', 'fx-rgb', 'fx-flicker', 'fx-pulse', 'fx-freeze']);
-      addFx(['fx-color', 'fx-rainbow', 'fx-crack', 'fx-super']);
+      removeFx(['fx-shake-lg']);
+      showErrScreen('err-stop-1', 'STOP://0x00000001');
+      setStatus('STOP: 0x00000001', 'ERROR_INVALID_FUNCTION');
+      sfxStopBeep();
+      flashScreen(0.4, 180, 'rgba(0,0,0,.9)');
+      var remain = dur - (performance.now() - t0);
+      if (remain > 0) await sleep(remain);
+
       setProgressPct(100);
-      pushDrawLine(ts(4500) + '!! MIRACLE ONE OFF — あと 1番 ' + dj + ' !!', 'danger');
+      hideErrScreen();
+      addFx(['fx-color', 'fx-super', 'fx-crack']);
       showResultCard('ONE_OFF', ONE_OFF_DEF, info, data);
       await waitForClose();
       closeDrawer();
@@ -2690,7 +3142,7 @@
       sfxNerfFanfare();
       runProgress(3600, 100, 'easeOut');
       pushDrawLine(ts(0) + '> SUB MODE EXACT MATCH — 1 / 770,000');
-      setStatus('1 / 770,000 完全一致！！', '世界が緩む…');
+      setStatus('1 / 770,000 完全一致', 'メイン確率を緩和中…');
       flashScreen(0.7, 400, 'rgba(255,255,255,0.95)');
       await sleep(900);
 
@@ -2702,11 +3154,11 @@
 
       addFx(['fx-crack']);
       showCrack(1);
-      pushDrawLine(ts(1900) + '[OK] サイトは生存！ — メイン確率が 1/1,000,000 に緩和', 'ok');
-      setStatus('サイトは生存！', 'メイン確率 7,770,000 → 1,000,000');
+      pushDrawLine(ts(1900) + '[OK] サイトは生存 — メイン確率が 1/1,000,000 に緩和', 'ok');
+      setStatus('サイトは生存', 'メイン確率 7,770,000 → 1,000,000');
       await sleep(1700);
 
-      removeFx(['fx-flicker', 'fx-pulse']);
+      removeFx(['fx-flicker', 'fx-pulse', 'fx-rainbow']);
       setProgressPct(100);
       applyNerfFromPull(data);
       showResultCard('NERF_HIT', NERF_DEF, info, data);
@@ -2715,44 +3167,46 @@
     }
 
     // ============================================================
-    //  Animation: BROKEN (1種・虹色→ノイズ→エラー→永久ロック画面)
+    //  Animation: BROKEN (1種・虹色の液晶故障→激しいノイズ＆ヒビ→致命的エラー→永久ロック画面)
     // ============================================================
     async function animateBroken(info, data) {
-      openDrawer('BROKEN', 1, 'broken-zero');
+      openDrawer('BROKEN', 1, 'broken-lcd');
       dom.overlay.setAttribute('data-mode', info.mode);
+      setTheme('oneoff-lcd');
       addFx(['fx-color', 'fx-rainbow', 'fx-super']);
-      dom.drawTag.textContent = 'FATAL://BROKEN';
+      showErrScreen('err-lcd', 'FATAL://BROKEN');
+      setStatus('画面エラー', '虹色の信号崩れ…');
       ensureAudio();
       sfxBrokenRainbow();
       runProgress(3200, 100, 'easeIn');
-      pushDrawLine(ts(0) + '> PRISM core ... CRITICAL');
-      setStatus('PRISM OVERFLOW', '虹色の光が限界を超える…');
-      flashScreen(0.7, 350, 'rgba(255,255,255,0.95)');
-      await sleep(600);
+      flashScreen(0.7, 300, 'rgba(255,255,255,0.95)');
+      await sleep(520);
 
-      // 崩壊：ノイズ＋ヒビ＋RGBズレ
-      addFx(['fx-noise', 'fx-crack', 'fx-shift', 'fx-rgb', 'fx-shake-lg', 'fx-flicker']);
+      // 崩壊：激しいノイズ＋ヒビ＋RGBズレ
       showCrack(1);
+      addFx(['fx-noise', 'fx-crack', 'fx-shift', 'fx-rgb', 'fx-shake-lg', 'fx-flicker']);
       startNoise(1.0);
       sfxBrokenCollapse();
-      pushDrawLine(ts(600) + '!! SITE COLLAPSE — 完全一致 !!', 'danger');
+      pushDrawLine(ts(520) + '!! SITE COLLAPSE — 完全一致 !!', 'danger');
       setStatus('CRITICAL FAILURE', '画面が崩壊している…');
       await sleep(700);
 
-      pushDrawLine(ts(1300) + '> KERNEL PANIC', 'danger');
+      // 致命的エラー：CRITICAL_PROCESS_DIED
       showCrack(4);
-      flashScreen(0.9, 260, 'rgba(255,30,60,.95)');
+      showErrScreen('err-crash-bsod-critical', 'FATAL://BROKEN');
+      flashScreen(0.9, 240, 'rgba(255,255,255,.95)');
+      setStatus('CRITICAL_PROCESS_DIED', '完全一致!! 0番');
       await sleep(700);
 
-      // 致命的エラー
+      // 永久停止
       stopNoise();
       removeFx(['fx-shake-lg', 'fx-shift', 'fx-rgb', 'fx-flicker']);
       addFx(['fx-crack', 'fx-super', 'fx-color']);
       setProgressPct(100);
       setStatus('FATAL_ERROR: SITE_TERMINATED', '完全一致!! 0番');
-      pushDrawLine(ts(2000) + '!! 完全一致!! 0番 — FATAL_ERROR: SITE_TERMINATED !!', 'danger');
+      pushDrawLine(ts(1920) + '!! 完全一致!! 0番 — FATAL_ERROR: SITE_TERMINATED !!', 'danger');
       sfxBsod();
-      await sleep(1200);
+      await sleep(1280);
 
       resetOverlayFx();
       enterBrokenScreen({
