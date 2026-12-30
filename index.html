@@ -75,7 +75,7 @@
 
   .stage { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px 0 16px; }
   .hero { text-align: center; margin-bottom: 18px; width: 100%; }
-  .title { margin: 0; font-size: clamp(1.55rem, 6.8vw, 2.05rem); font-weight: 800; letter-spacing: .16em; color: #fff; }
+  .title { margin: 0; font-size: clamp(1.55rem, 6.8vw, 2.05rem); font-weight: 800; letter-spacing: .16em; color: #fff; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .title-dash { color: var(--cyan); margin: 0 2px; }
   .prob-block { margin-top: 6px; }
   .prob {
@@ -699,6 +699,79 @@
   .toast.ok { border-color: rgba(70, 240, 138, .65); }
   .toast.error { border-color: rgba(255, 77, 94, .75); color: #ffd7db; }
 
+  /* ---------- developer preview (hidden by default / local playback only) ---------- */
+  .dev-modal {
+    position: fixed; inset: 0; z-index: 4200; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(2, 6, 12, .72);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+  }
+  .dev-modal-card {
+    width: min(360px, 100%); box-sizing: border-box; padding: 18px 16px 14px; border-radius: 14px;
+    border: 1px solid rgba(79, 214, 255, .35); background: #0a121c; color: #eaf6ff;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
+  }
+  .dev-modal-title { font-size: .95rem; font-weight: 800; letter-spacing: .06em; }
+  .dev-modal-desc { margin-top: 6px; font-size: .74rem; color: #8ea4b8; }
+  .dev-pass-input {
+    margin-top: 12px; width: 100%; box-sizing: border-box; padding: 12px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .22); background: #050a11; color: #fff;
+    font-size: 16px; outline: none;
+  }
+  .dev-pass-input:focus { border-color: rgba(79, 214, 255, .7); }
+  .dev-modal-msg { min-height: 1.2em; margin-top: 8px; font-size: .8rem; color: #ff8f9b; font-weight: 700; }
+  .dev-modal-actions { margin-top: 6px; display: flex; gap: 8px; justify-content: flex-end; }
+  .dev-btn {
+    appearance: none; -webkit-appearance: none; border-radius: 9px; padding: 9px 12px;
+    font-size: .74rem; font-weight: 700; letter-spacing: .02em; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .08); color: #eaf6ff;
+  }
+  .dev-btn-primary { border-color: rgba(79, 214, 255, .6); background: rgba(40, 150, 200, .35); }
+  .dev-btn-lock { border-color: rgba(255, 110, 120, .5); color: #ffd7db; }
+  .dev-panel {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 4100; max-height: 62dvh; max-width: 560px; margin: 0 auto;
+    display: flex; flex-direction: column; border-radius: 16px 16px 0 0;
+    border: 1px solid rgba(79, 214, 255, .3); border-bottom: none; background: rgba(7, 14, 22, .98); color: #eaf6ff;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, .6); padding-bottom: env(safe-area-inset-bottom, 0px);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+  }
+  .dev-panel-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px;
+    padding: 10px 12px 8px; border-bottom: 1px solid rgba(255, 255, 255, .1);
+  }
+  .dev-panel-title { font-size: .62rem; letter-spacing: .06em; color: #9fd8f0; font-weight: 700; }
+  .dev-panel-head-btns { display: flex; gap: 6px; margin-left: auto; }
+  .dev-panel-list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 12px 14px; }
+  .dev-group { margin-top: 10px; }
+  .dev-group:first-child { margin-top: 0; }
+  .dev-group-label { font-size: .6rem; letter-spacing: .16em; color: #7f97ab; font-weight: 700; }
+  .dev-grid { margin-top: 5px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .dev-item {
+    appearance: none; -webkit-appearance: none; text-align: center; padding: 9px 4px; border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: #eaf6ff;
+    font-size: .7rem; font-weight: 700; line-height: 1.25; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dev-item:active { background: rgba(79, 214, 255, .25); }
+  .dev-item.dev-it-hot { border-color: rgba(255, 180, 110, .4); }
+  .dev-item.dev-it-crack { border-color: rgba(255, 90, 110, .45); }
+  .dev-item.dev-it-oneoff { border-color: rgba(255, 220, 120, .45); }
+  .dev-item.dev-it-nerfhit { border-color: rgba(255, 215, 106, .55); }
+  .dev-item.dev-it-broken { border-color: rgba(255, 60, 90, .7); color: #ffd7db; }
+  .dev-fab {
+    position: fixed; right: max(10px, env(safe-area-inset-right, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    z-index: 1900; appearance: none; -webkit-appearance: none; padding: 7px 10px; border-radius: 999px;
+    border: 1px solid rgba(79, 214, 255, .45); background: rgba(6, 14, 22, .82); color: #9fd8f0;
+    font-size: .6rem; font-weight: 800; letter-spacing: .14em; opacity: .78; cursor: pointer;
+  }
+  .dev-restore {
+    position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    z-index: 4500; appearance: none; -webkit-appearance: none; padding: 11px 16px; border-radius: 999px;
+    border: 1px solid rgba(79, 214, 255, .7); background: rgba(8, 18, 30, .96); color: #9fe6ff;
+    font-size: .78rem; font-weight: 800; letter-spacing: .03em; box-shadow: 0 8px 26px rgba(0, 0, 0, .55);
+    cursor: pointer; white-space: nowrap;
+  }
+
   @media (max-height: 640px) {
     .foot { display: none; }
     .hero { margin-bottom: 10px; }
@@ -726,7 +799,7 @@
 
     <main class="stage">
       <section class="hero">
-        <h1 class="title">k777<span class="title-dash">-</span>break</h1>
+        <h1 id="main-title" class="title">k777<span class="title-dash">-</span>break</h1>
 
         <div id="prob-main" class="prob-block">
           <div id="prob-main-normal" class="prob">1 <span class="prob-slash">/</span> 7,770,000</div>
@@ -1298,6 +1371,35 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
 
   <div id="fx-flash" aria-hidden="true"></div>
   <canvas id="fx-noise" width="128" height="72" aria-hidden="true"></canvas>
+  <!-- 開発者プレビュー: 合言葉モーダル（通常は非表示・タイトル5連打 or ?dev でのみ開く） -->
+  <div id="dev-modal" class="dev-modal hidden" role="dialog" aria-modal="true" aria-labelledby="dev-modal-title">
+    <div class="dev-modal-card">
+      <div id="dev-modal-title" class="dev-modal-title">開発者プレビュー</div>
+      <div class="dev-modal-desc">合言葉を入力してください</div>
+      <input id="dev-pass-input" class="dev-pass-input" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128" aria-label="合言葉">
+      <div id="dev-modal-msg" class="dev-modal-msg" role="alert"></div>
+      <div class="dev-modal-actions">
+        <button id="dev-modal-cancel" class="dev-btn dev-btn-ghost" type="button">キャンセル</button>
+        <button id="dev-modal-open" class="dev-btn dev-btn-primary" type="button">開く</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 開発者プレビューパネル（合言葉認証後のみ表示・完全ローカル再生） -->
+  <div id="dev-panel" class="dev-panel hidden" role="region" aria-label="開発者プレビュー">
+    <div class="dev-panel-head">
+      <div id="dev-panel-title" class="dev-panel-title">DEV PREVIEW（ローカル再生のみ・DB影響なし）</div>
+      <div class="dev-panel-head-btns">
+        <button id="dev-panel-close" class="dev-btn dev-btn-ghost" type="button">閉じる</button>
+        <button id="dev-panel-lock" class="dev-btn dev-btn-lock" type="button">ロック（認証解除）</button>
+      </div>
+    </div>
+    <div id="dev-panel-list" class="dev-panel-list"></div>
+  </div>
+
+  <button id="dev-fab" class="dev-fab hidden" type="button" aria-label="開発者プレビューを開く">DEV</button>
+  <button id="dev-restore" class="dev-restore hidden" type="button">プレビューを終了（元に戻す）</button>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <noscript>
@@ -1321,6 +1423,14 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
     var LS_NICK = 'k777_nickname';
     var LS_SOUND = 'k777_sound';
     var LS_MODE = 'k777_mode';
+    // 開発者プレビュー: 合言葉はソルト付きSHA-256ハッシュのみで判定（平文は保持しない）
+    var DEV_SALT = 'k777v2_salt_9f3a81e2c4b7';
+    var DEV_HASH = '7b1e9deb7abdd1fad4bb7cf2498b7eb2d55867028febe6743f7611bd44c4407b';
+    var DEV_SS_KEY = 'k777_dev_auth';
+    var DEV_TAP_COUNT = 5;
+    var DEV_TAP_GAP_MS = 1500;
+    var DEV_DUMMY_TOTAL = 34567;
+    var DEV_DUMMY_PLAYER = 12;
     // 使用可能文字: ひらがな・カタカナ・漢字・々・ー・半角英字・半角数字（1〜16文字）
     var NICK_RE = /^[ぁ-ゖァ-ヺ一-龯々ーA-Za-z0-9]{1,16}$/;
     var RANGE_MAIN = 7770000;
@@ -1408,7 +1518,19 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
       brokenNerfNote: $('broken-nerf-note'),
       brokenRanking: $('broken-ranking'),
       brokenShare: $('broken-share'),
-      toast: $('toast')
+      toast: $('toast'),
+      mainTitle: $('main-title'),
+      devModal: $('dev-modal'),
+      devModalMsg: $('dev-modal-msg'),
+      devModalCancel: $('dev-modal-cancel'),
+      devModalOpen: $('dev-modal-open'),
+      devPassInput: $('dev-pass-input'),
+      devPanel: $('dev-panel'),
+      devPanelClose: $('dev-panel-close'),
+      devPanelLock: $('dev-panel-lock'),
+      devPanelList: $('dev-panel-list'),
+      devFab: $('dev-fab'),
+      devRestore: $('dev-restore')
     };
     var crackSvgs = [$('crack-svg-1'), $('crack-svg-2'), $('crack-svg-3'), $('crack-svg-4'), $('crack-svg-5'), $('crack-svg-6'), $('crack-svg-7'), $('crack-svg-8')];
 
@@ -1438,6 +1560,12 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
     var isBrokenShown = false;
     var onlineKnown = false;
     var appLog = [];
+    // 開発者プレビュー（認証は sessionStorage のみ・プレビューは完全ローカル）
+    var devSession = { active: false, panelBuilt: false, panelOpen: false };
+    var devPreview = { active: false, tier: null, variant: null, brokenActive: false };
+    var devAuthBusy = false;
+    var devTapCount = 0;
+    var devTapLast = 0;
 
     // ============================================================
     //  Small helpers
@@ -2068,6 +2196,7 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
     // ============================================================
     function refreshStatus() {
       if (pulling) return Promise.resolve();
+      if (devSession.active) return Promise.resolve();
       var seq = ++statusSeq;
       return callRpc('k777_get_status', { p_limit: 50 }).then(function (data) {
         if (seq !== statusSeq) return;
@@ -2347,6 +2476,7 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
         if (ranking && ranking.length) renderBrokenRanking(ranking);
         renderBrokenNerfNote();
         updateShareLink();
+        updateDevRestore();
         return;
       }
       isBrokenShown = true;
@@ -2376,6 +2506,7 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
       updateShareLink();
       startBrokenNoise();
       logEvent('[FATAL] SITE TERMINATED — DESTROYED BY ' + (brokenState.broken_by || '?') + ' (pull #' + (onPull ? fmtNum(onPull) : '?') + ')');
+      updateDevRestore();
     }
 
     // ============================================================
@@ -2397,6 +2528,7 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
 
     function onRegisterSubmit(ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
+      if (devSession.active) return;
       if (busyRegister) return;
       if (dbState !== 'ready') {
         setRegisterError(dbState === 'missing'
@@ -2464,6 +2596,7 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
     }
 
     function tryRestoreSession() {
+      if (devSession.active) return;
       var token = lsGet(LS_TOKEN);
       var nick = lsGet(LS_NICK);
       if (!token || !nick || !sb) return;
@@ -3162,7 +3295,8 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
 
       removeFx(['fx-flicker', 'fx-pulse', 'fx-rainbow']);
       setProgressPct(100);
-      applyNerfFromPull(data);
+      // 開発者プレビューでは実 state.is_nerfed / メイン画面の横線を書き換えない
+      if (!(data && data._devPreview)) applyNerfFromPull(data);
       showResultCard('NERF_HIT', NERF_DEF, info, data);
       await waitForClose();
       closeDrawer();
@@ -3233,6 +3367,7 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
     //  Pull
     // ============================================================
     function onPullClick() {
+      if (devSession.active) return;
       if (pulling || !session || isBrokenShown || dbState !== 'ready') return;
       pulling = true;
       updateControls();
@@ -3306,6 +3441,312 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
           showToast('抽選の通信に失敗しました。もう一度お試しください。', 'error');
         }
       });
+    }
+
+    // ============================================================
+    //  Developer preview (local playback only — never calls Supabase RPC)
+    // ============================================================
+    function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+    function ssSet(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+    function ssRemove(k) { try { window.sessionStorage.removeItem(k); } catch (e) {} }
+
+    function devHasQuery() {
+      var href = '';
+      try { href = String(window.location.href || ''); } catch (e) { href = ''; }
+      return /[?&]dev(?:[=&]|#|$)/.test(href);
+    }
+
+    function devSha256Hex(text) {
+      try {
+        if (!window.crypto || !window.crypto.subtle || typeof window.crypto.subtle.digest !== 'function' || typeof TextEncoder === 'undefined') {
+          return Promise.reject(new Error('NO_SUBTLE'));
+        }
+        var bytes = new TextEncoder().encode(DEV_SALT + text);
+        return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+          var arr = new Uint8Array(buf);
+          var hex = '';
+          for (var i = 0; i < arr.length; i++) hex += ('0' + arr[i].toString(16)).slice(-2);
+          return hex.toLowerCase();
+        });
+      } catch (e) {
+        return Promise.reject(new Error('NO_SUBTLE'));
+      }
+    }
+
+    function onTitleTap() {
+      if (devSession.active) return;
+      var now = performance.now();
+      if (devTapCount > 0 && (now - devTapLast) <= DEV_TAP_GAP_MS) devTapCount += 1;
+      else devTapCount = 1;
+      devTapLast = now;
+      if (devTapCount >= DEV_TAP_COUNT) {
+        devTapCount = 0;
+        devTapLast = 0;
+        openDevModal();
+      }
+    }
+
+    function openDevModal() {
+      devTapCount = 0;
+      devTapLast = 0;
+      dom.devModalMsg.textContent = '';
+      dom.devPassInput.value = '';
+      dom.devModal.classList.remove('hidden');
+      try { dom.devPassInput.focus(); } catch (e) {}
+    }
+
+    function closeDevModal() {
+      dom.devModal.classList.add('hidden');
+      dom.devPassInput.value = '';
+      dom.devModalMsg.textContent = '';
+      devAuthBusy = false;
+    }
+
+    function onDevOpenClick() {
+      if (devAuthBusy) return;
+      var input = String(dom.devPassInput.value || '');
+      devAuthBusy = true;
+      dom.devModalMsg.textContent = '確認中...';
+      devSha256Hex(input).then(function (hex) {
+        devAuthBusy = false;
+        if (hex === String(DEV_HASH).toLowerCase()) {
+          unlockDevSession();
+        } else {
+          dom.devModalMsg.textContent = '違います';
+          dom.devPassInput.value = '';
+          try { dom.devPassInput.focus(); } catch (e) {}
+        }
+      }).catch(function () {
+        devAuthBusy = false;
+        dom.devModalMsg.textContent = 'この環境では認証できません（HTTPSで開いてください）';
+      });
+    }
+
+    var DEV_NORMAL_LABELS = ['簡易スキャン', 'ファイル確認', 'メモリ点検', 'キャッシュ照合', '時計同期', '応答チェック', '設定読込', '接続確認', 'ログ記録', '標準完了'];
+    var DEV_HOT_LABELS = ['404', '500', '502', '503', '429', 'Timeout', 'SSL', 'DNS', '応答なし', 'Safari'];
+    var DEV_CRACK_LABELS = ['BSOD1', 'BSOD2', 'macOS', 'Linux', 'BIOS', 'GPU', 'iOS', 'PG→504'];
+
+    function devMakeButton(it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dev-item' + (it.cls ? ' ' + it.cls : '');
+      b.textContent = it.label;
+      b.setAttribute('data-dev-tier', it.tier);
+      b.setAttribute('data-dev-variant', String(it.variant));
+      b.setAttribute('data-dev-dir', it.dir || '');
+      b.setAttribute('data-dev-id', it.id);
+      if (it.id) b.id = 'dev-btn-' + it.id;
+      b.addEventListener('click', function () { runDevPreview(it.tier, it.variant, it.dir || ''); });
+      return b;
+    }
+
+    function buildDevPanel() {
+      if (devSession.panelBuilt) return;
+      devSession.panelBuilt = true;
+      var list = dom.devPanelList;
+      clearEl(list);
+      var i;
+      function addGroup(label, items) {
+        var g = document.createElement('div');
+        g.className = 'dev-group';
+        var gl = document.createElement('div');
+        gl.className = 'dev-group-label';
+        gl.textContent = label;
+        var grid = document.createElement('div');
+        grid.className = 'dev-grid';
+        for (var k = 0; k < items.length; k++) grid.appendChild(devMakeButton(items[k]));
+        g.appendChild(gl);
+        g.appendChild(grid);
+        list.appendChild(g);
+      }
+      var normalItems = [];
+      for (i = 1; i <= 10; i++) normalItems.push({ tier: 'NORMAL', variant: i, label: 'NORMAL ' + i + ' ' + DEV_NORMAL_LABELS[i - 1], cls: 'dev-it-normal', id: 'normal-' + i });
+      var hotItems = [];
+      for (i = 1; i <= 10; i++) hotItems.push({ tier: 'HOT', variant: i, label: 'HOT ' + i + ' ' + DEV_HOT_LABELS[i - 1], cls: 'dev-it-hot', id: 'hot-' + i });
+      var crackItems = [];
+      for (i = 1; i <= 8; i++) crackItems.push({ tier: 'CRACK', variant: i, label: 'CRACK ' + i + ' ' + DEV_CRACK_LABELS[i - 1], cls: 'dev-it-crack', id: 'crack-' + i });
+      addGroup('NORMAL 1–10', normalItems);
+      addGroup('HOT 1–10', hotItems);
+      addGroup('CRACK 1–8', crackItems);
+      addGroup('SPECIAL', [
+        { tier: 'ONE_OFF', variant: 1, dir: 'BEFORE', label: 'ONE_OFF (前)', cls: 'dev-it-oneoff', id: 'oneoff-before' },
+        { tier: 'ONE_OFF', variant: 1, dir: 'AFTER', label: 'ONE_OFF (後)', cls: 'dev-it-oneoff', id: 'oneoff-after' },
+        { tier: 'NERF_HIT', variant: 1, dir: '', label: 'NERF_HIT', cls: 'dev-it-nerfhit', id: 'nerf-hit' },
+        { tier: 'BROKEN', variant: 1, dir: '', label: 'BROKEN', cls: 'dev-it-broken', id: 'broken' }
+      ]);
+    }
+
+    function openDevPanel() {
+      if (!devSession.active) return;
+      buildDevPanel();
+      dom.devPanel.classList.remove('hidden');
+      dom.devFab.classList.add('hidden');
+      devSession.panelOpen = true;
+    }
+
+    function closeDevPanel() {
+      dom.devPanel.classList.add('hidden');
+      devSession.panelOpen = false;
+      if (devSession.active) dom.devFab.classList.remove('hidden');
+    }
+
+    function toggleDevPanel() {
+      if (!devSession.active) return;
+      if (devSession.panelOpen) closeDevPanel();
+      else openDevPanel();
+    }
+
+    function unlockDevSession() {
+      devSession.active = true;
+      devAuthBusy = false;
+      ssSet(DEV_SS_KEY, '1');
+      closeDevModal();
+      buildDevPanel();
+      dom.devFab.classList.remove('hidden');
+      openDevPanel();
+      logEvent('[DEV] preview unlocked (local only)');
+    }
+
+    function lockDevSession() {
+      if (devPreview.brokenActive) exitBrokenPreview(true);
+      devSession.active = false;
+      devAuthBusy = false;
+      ssRemove(DEV_SS_KEY);
+      closeDevPanel();
+      dom.devFab.classList.add('hidden');
+      dom.devPanel.classList.add('hidden');
+      logEvent('[DEV] preview locked');
+      refreshStatus();
+      tryRestoreSession();
+    }
+
+    function updateDevRestore() {
+      var show = !!(isBrokenShown && devPreview.brokenActive);
+      if (show) dom.devRestore.classList.remove('hidden');
+      else dom.devRestore.classList.add('hidden');
+    }
+
+    function devDummyData(tier, variant, dir) {
+      var center = CENTER_MAIN;
+      var absDiff;
+      var direction;
+      if (tier === 'HOT') { absDiff = 4120; direction = 'BEFORE'; }
+      else if (tier === 'CRACK') { absDiff = 412; direction = 'AFTER'; }
+      else if (tier === 'ONE_OFF') { absDiff = 1; direction = (dir === 'AFTER') ? 'AFTER' : 'BEFORE'; }
+      else if (tier === 'BROKEN' || tier === 'NERF_HIT') { absDiff = 0; direction = 'EXACT'; }
+      else { absDiff = 1234567; direction = 'BEFORE'; }
+      var diff = (absDiff === 0) ? 0 : ((direction === 'AFTER') ? absDiff : -absDiff);
+      var rollNum = center + diff;
+      if (rollNum < 1) rollNum = 1;
+      if (rollNum > RANGE_MAIN) rollNum = RANGE_MAIN;
+      var rollCode = String(rollNum);
+      while (rollCode.length < 7) rollCode = '0' + rollCode;
+      var data = {
+        ok: true,
+        result: tier,
+        roll_code: rollCode,
+        diff: diff,
+        abs_diff: absDiff,
+        direction: direction,
+        variant: variant,
+        show_reach: (absDiff >= 1 && absDiff <= REACH_LIMIT),
+        mode: 'main',
+        main_odds: RANGE_MAIN,
+        is_broken: false, broken_by: null, broken_at: null, broken_on_pull: null,
+        is_nerfed: false, nerfed_by: null, nerfed_at: null, nerfed_on_pull: null,
+        total_pulls: DEV_DUMMY_TOTAL,
+        player_pulls: DEV_DUMMY_PLAYER,
+        _devPreview: true
+      };
+      if (tier === 'BROKEN') {
+        data.is_broken = true;
+        data.broken_by = 'DEV_PREVIEW';
+        data.broken_at = new Date().toISOString();
+        data.broken_on_pull = DEV_DUMMY_TOTAL;
+      } else if (tier === 'NERF_HIT') {
+        data.mode = 'sub';
+        data.main_odds = 1000000;
+        data.is_nerfed = true;
+        data.nerfed_by = 'DEV_PREVIEW';
+        data.nerfed_at = new Date().toISOString();
+        data.nerfed_on_pull = 17289;
+      }
+      return data;
+    }
+
+    function runDevPreview(tier, variant, dir) {
+      if (!devSession.active || devPreview.active || pulling) return;
+      if (tier !== 'NORMAL' && tier !== 'HOT' && tier !== 'CRACK' && tier !== 'ONE_OFF' && tier !== 'NERF_HIT' && tier !== 'BROKEN') return;
+      var v = Math.floor(Number(variant) || 1);
+      if (tier === 'NORMAL' || tier === 'HOT') { if (v < 1) v = 1; if (v > 10) v = 10; }
+      else if (tier === 'CRACK') { if (v < 1) v = 1; if (v > 8) v = 8; }
+      else v = 1;
+      devPreview.active = true;
+      devPreview.tier = tier;
+      devPreview.variant = v;
+      devPreview.brokenActive = (tier === 'BROKEN');
+      pulling = true;
+      updateControls();
+      closeDevPanel();
+      closeDrawer();
+      var data = devDummyData(tier, v, dir);
+      var info = normalizePullData(data);
+      logEvent('[DEV] PREVIEW ' + tier + ' #' + info.variant + ' (local only)');
+      var p = runPullAnimation(data, info);
+      Promise.resolve(p).then(function () {
+        pulling = false;
+        devPreview.active = false;
+        updateControls();
+        updateDevRestore();
+      }).catch(function (e) {
+        pulling = false;
+        devPreview.active = false;
+        if (tier === 'BROKEN') devPreview.brokenActive = false;
+        updateControls();
+        updateDevRestore();
+        try { closeDrawer(); } catch (e2) {}
+        logEvent('[DEV] preview error: ' + (e && e.message ? e.message : e));
+      });
+    }
+
+    function exitBrokenPreview(silent) {
+      if (!devPreview.brokenActive) return;
+      devPreview.brokenActive = false;
+      isBrokenShown = false;
+      brokenState = null;
+      if (brokenNoiseRAF) { cancelAnimationFrame(brokenNoiseRAF); brokenNoiseRAF = 0; }
+      if (brokenGlitchTimer) { clearTimeout(brokenGlitchTimer); brokenGlitchTimer = 0; }
+      if (brokenGlitchOffTimer) { clearTimeout(brokenGlitchOffTimer); brokenGlitchOffTimer = 0; }
+      dom.brokenNoise.classList.remove('on');
+      dom.brokenScreen.classList.remove('show', 'burst', 'noise-live');
+      dom.brokenScreen.classList.add('hidden');
+      dom.brokenScreen.setAttribute('aria-hidden', 'true');
+      dom.body.classList.remove('broken-mode');
+      dom.app.classList.remove('hidden');
+      updateDevRestore();
+      renderOdds();
+      if (session) renderUserCard();
+      updateControls();
+      if (latestStatus) {
+        try {
+          var realSt = latestStatus.state || {};
+          if (realSt.is_broken) enterBrokenScreen(realSt, latestStatus.ranking || []);
+          else applyStatus(latestStatus);
+        } catch (e) {}
+      }
+      if (!silent) showToast('プレビューを終了しました', 'ok');
+    }
+
+    function initDevPreview() {
+      if (ssGet(DEV_SS_KEY) === '1') {
+        devSession.active = true;
+        buildDevPanel();
+        dom.devFab.classList.remove('hidden');
+      }
+      if (devHasQuery()) {
+        if (devSession.active) openDevPanel();
+        else openDevModal();
+      }
     }
 
     // ============================================================
@@ -3398,11 +3839,25 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden) refreshStatus();
       });
+      dom.mainTitle.addEventListener('click', onTitleTap);
+      dom.devModalCancel.addEventListener('click', closeDevModal);
+      dom.devModalOpen.addEventListener('click', onDevOpenClick);
+      dom.devPassInput.addEventListener('keydown', function (ev) {
+        if (ev && ev.key === 'Enter') {
+          if (ev.preventDefault) ev.preventDefault();
+          onDevOpenClick();
+        }
+      });
+      dom.devPanelClose.addEventListener('click', closeDevPanel);
+      dom.devPanelLock.addEventListener('click', lockDevSession);
+      dom.devFab.addEventListener('click', toggleDevPanel);
+      dom.devRestore.addEventListener('click', function () { exitBrokenPreview(false); });
 
       renderOdds();
       setTab('rank');
       logEvent('[BOOT] k777-break v2.0.0');
 
+      initDevPreview();
       initSupabase();
       initPresence();
       updateControls();
