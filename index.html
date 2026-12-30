@@ -399,6 +399,8 @@
   .err-page { position: absolute; inset: 0; overflow: hidden; }
   #draw-overlay.err-mode .draw-inner { display: none; }
   #draw-overlay.res-clean .draw-head, #draw-overlay.res-clean .draw-progress, #draw-overlay.res-clean .draw-log, #draw-overlay.res-clean .draw-status-wrap { display: none; }
+  /* result card stays readable: cracked glass sits behind the card */
+  #draw-overlay.result-on #fx-crack { z-index: 1; opacity: .5; }
 
   /* subtle real-screen artifacts (minimal flicker / jitter / tear / scan) */
   #draw-overlay.fx-errflick { animation: errFlick .16s steps(2) infinite; }
@@ -461,8 +463,8 @@
 
   /* 10) iOS Safari */
   .err-safari { background: #f2f2f7; color: #1c1c1e; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; display: flex; align-items: center; justify-content: center; text-align: center; padding: 28px; }
-  .err-safari-box { width: min(300px, 86vw); }
-  .err-safari-title { font-size: clamp(1.05rem, 4.8vw, 1.25rem); font-weight: 700; letter-spacing: .01em; }
+  .err-safari-box { width: min(360px, 88vw); }
+  .err-safari-title { font-size: clamp(1rem, 4.3vw, 1.15rem); font-weight: 700; letter-spacing: .01em; word-break: keep-all; }
   .err-safari-sub { margin-top: 8px; font-size: clamp(.8rem, 3.4vw, .92rem); color: #6c6c70; line-height: 1.55; }
   .err-safari-btn { display: inline-block; margin-top: 20px; padding: 10px 30px; border-radius: 12px; background: #fff; border: 1px solid #d1d1d6; color: #0a84ff; font-size: .95rem; font-weight: 600; }
 
@@ -2876,13 +2878,13 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
         zone: '前後5%圏内', fx: ['fx-errscan'], noise: 0, flash: 'rgba(255,255,255,.9)',
         errName: 'HTTP 500 Internal Server Error', errSub: 'Apache/2.4.58 (Ubuntu)' },
       { id: '502', name: 'HTTP 502 Bad Gateway', err: 'err-hot-502', theme: 'err-502', dur: 2400,
-        zone: '前後5%圏内', fx: ['fx-errjitter'], noise: 0.08, flash: 'rgba(255,255,255,.85)',
+        zone: '前後5%圏内', fx: ['fx-errjitter'], noise: 0, flash: 'rgba(255,255,255,.85)',
         errName: 'HTTP 502 Bad Gateway', errSub: 'The upstream server returned an invalid response.' },
       { id: '503', name: 'HTTP 503 Service Unavailable', err: 'err-hot-503', theme: 'err-503', dur: 2500,
         zone: '前後5%圏内', fx: ['fx-errflick', 'fx-errscan'], noise: 0, flash: 'rgba(255,255,255,.9)',
         errName: 'HTTP 503 Service Unavailable', errSub: 'temporarily unable to service your request' },
       { id: '429', name: 'HTTP 429 Too Many Requests', err: 'err-hot-429', theme: 'err-429', dur: 2600,
-        zone: '前後5%圏内', fx: ['fx-errtear'], noise: 0.07, flash: 'rgba(255,255,255,.85)',
+        zone: '前後5%圏内', fx: ['fx-errtear'], noise: 0, flash: 'rgba(255,255,255,.85)',
         errName: 'HTTP 429 Too Many Requests', errSub: 'Retry-After: 60' },
       { id: 'timeout', name: 'ERR_CONNECTION_TIMED_OUT', err: 'err-hot-timeout', theme: 'err-timeout', dur: 2700,
         zone: '前後5%圏内', fx: ['fx-errflick'], noise: 0, flash: 'rgba(255,255,255,.9)',
@@ -2894,7 +2896,7 @@ ERROR_INVALID_FUNCTION (0x00000001)</div>
         zone: '前後5%圏内', fx: ['fx-errtear', 'fx-errflick'], noise: 0, flash: 'rgba(255,255,255,.9)',
         errName: 'DNS_PROBE_FINISHED_NXDOMAIN', errSub: 'katu-hati.github.io のサーバ IP アドレスが見つかりませんでした。' },
       { id: 'notresponding', name: '応答していません (Not Responding)', err: 'err-hot-notresponding', theme: 'err-notresponding', dur: 2800,
-        zone: '前後5%圏内', fx: ['fx-errscan'], noise: 0.06, flash: 'rgba(255,255,255,.8)',
+        zone: '前後5%圏内', fx: ['fx-errscan'], noise: 0, flash: 'rgba(255,255,255,.8)',
         errName: '応答していません (Not Responding)', errSub: 'k777-break — Google Chrome' },
       { id: 'safari', name: 'Safariはこのページを開けません', err: 'err-hot-safari', theme: 'err-safari', dur: 2350,
         zone: '前後5%圏内', fx: ['fx-errflick', 'fx-errjitter'], noise: 0, flash: 'rgba(255,255,255,.85)',
